@@ -22,6 +22,8 @@ class GroqClient(LLMClient):
     _backoff_factor = 1.5  # Multiplier for each consecutive rate limit
     _max_backoff = 30.0  # Maximum seconds to wait
     _consecutive_rate_limits = 0  # Counter for consecutive rate limits
+    _max_request_attempts = 4
+    _transient_status_codes = {429, 500, 502, 503, 504}
 
     def __init__(self, api_key=None):
         """
@@ -106,6 +108,66 @@ class GroqClient(LLMClient):
             "rate_limit": GroqClient._rate_limit,
             "rate_window_seconds": GroqClient._rate_window
         }
+
+    def _request_with_retry(self, payload):
+        """Send one Groq request, retrying bounded transient API failures."""
+        last_error = None
+
+        for attempt in range(1, self._max_request_attempts + 1):
+            self._wait_for_rate_limit()
+
+            try:
+                response = requests.post(
+                    self.api_url,
+                    json=payload,
+                    headers=self.headers
+                )
+                response.raise_for_status()
+                return response
+            except requests.exceptions.RequestException as error:
+                last_error = error
+                error_response = getattr(error, "response", None)
+                status_code = (
+                    error_response.status_code
+                    if error_response is not None
+                    else None
+                )
+                can_retry = (
+                    status_code in self._transient_status_codes
+                    and attempt < self._max_request_attempts
+                )
+
+                if not can_retry:
+                    raise
+
+                if status_code == 429:
+                    retry_after = error_response.headers.get("retry-after")
+                    try:
+                        wait_time = float(retry_after) if retry_after else 5.0
+                    except (ValueError, TypeError):
+                        wait_time = 5.0
+
+                    GroqClient._rate_limit_hits += 1
+                    GroqClient._total_wait_time += wait_time
+                    print(
+                        "Groq API rate limit exceeded. "
+                        f"Waiting {wait_time:.1f} seconds before retry "
+                        f"{attempt + 1}/{self._max_request_attempts}."
+                    )
+                else:
+                    wait_time = min(
+                        self._backoff_base * (2 ** (attempt - 1)),
+                        self._max_backoff
+                    )
+                    print(
+                        f"Groq API temporarily unavailable (HTTP {status_code}). "
+                        f"Waiting {wait_time:.1f} seconds before retry "
+                        f"{attempt + 1}/{self._max_request_attempts}."
+                    )
+
+                time.sleep(wait_time)
+
+        raise last_error
     
     def generate(self, model, prompt, system=None, context=None):
         """
@@ -120,9 +182,6 @@ class GroqClient(LLMClient):
         Returns:
             dict: Response from the model including generated text
         """
-        # Apply rate limiting
-        self._wait_for_rate_limit()
-        
         messages = []
         
         # Add system message if provided
@@ -141,8 +200,7 @@ class GroqClient(LLMClient):
         }
         
         try:
-            response = requests.post(self.api_url, json=payload, headers=self.headers)
-            response.raise_for_status()
+            response = self._request_with_retry(payload)
             
             response_data = response.json()
             text_response = response_data["choices"][0]["message"]["content"]
@@ -153,35 +211,8 @@ class GroqClient(LLMClient):
             }
             
         except requests.exceptions.RequestException as e:
-            # Check if this is a rate limit error (HTTP 429)
-            if hasattr(e, 'response') and e.response.status_code == 429:
-                # Check for retry-after header
-                retry_after = e.response.headers.get('retry-after')
-                if retry_after:
-                    try:
-                        wait_time = float(retry_after)
-                        print(f"Groq API rate limit exceeded. Server requested wait time: {wait_time} seconds")
-                    except (ValueError, TypeError):
-                        # If header exists but can't be converted to float, use default
-                        wait_time = 5.0
-                        print(f"Groq API rate limit exceeded. Using default wait time: {wait_time} seconds")
-                else:
-                    # Default if no retry-after header
-                    wait_time = 5.0
-                    print(f"Groq API rate limit exceeded. No retry-after header. Using default wait time: {wait_time} seconds")
-                
-                # Update statistics
-                GroqClient._rate_limit_hits += 1
-                GroqClient._total_wait_time += wait_time
-                
-                # Wait before retrying
-                time.sleep(wait_time)
-                
-                # Retry the request (recursive call)
-                return self.generate(model, prompt, system, context)
-            else:
-                print(f"Error calling Groq API: {str(e)}")
-                return {"response": f"Error communicating with Groq: {str(e)}", "context": None}
+            print(f"Error calling Groq API after retries: {str(e)}")
+            return {"response": f"Error communicating with Groq: {str(e)}", "context": None}
         
     def chat(self, model, messages, stream=False):
         """
@@ -195,19 +226,27 @@ class GroqClient(LLMClient):
         Returns:
             dict: Response from the model
         """
-        # Apply rate limiting
-        self._wait_for_rate_limit()
-        
         # Format messages for the Groq API
         formatted_messages = []
         
-        # Check if we need to enhance the system message for conversation formatting
-        # This is important for full conversation generation to ensure proper JSON structure
-        needs_json_format = False
-        for msg in messages:
-            if msg.get("role") == "system" and "questionnaire" in msg.get("content", "").lower() and "conversation" in msg.get("content", "").lower():
-                needs_json_format = True
-                break
+        # Only enable JSON reinforcement when the caller explicitly requests a
+        # structured full-conversation response. Patient and assistant prompts
+        # naturally mention "questionnaire" and "conversation", so those words
+        # alone are not a reliable signal.
+        json_request_markers = (
+            "valid json array",
+            "json array of objects",
+            "each object must have 'role' and 'content'",
+            'each object must have "role" and "content"',
+            "return only a raw json array",
+        )
+        needs_json_format = any(
+            any(
+                marker in msg.get("content", "").lower()
+                for marker in json_request_markers
+            )
+            for msg in messages
+        )
         
         # Add improved system message for JSON formatting if needed
         if needs_json_format:
@@ -265,8 +304,7 @@ class GroqClient(LLMClient):
             print("Warning: Streaming not yet implemented for Groq client")
             
         try:
-            response = requests.post(self.api_url, json=payload, headers=self.headers)
-            response.raise_for_status()
+            response = self._request_with_retry(payload)
             
             response_data = response.json()
             text_response = response_data["choices"][0]["message"]["content"]
@@ -283,32 +321,5 @@ class GroqClient(LLMClient):
             }
             
         except requests.exceptions.RequestException as e:
-            # Check if this is a rate limit error (HTTP 429)
-            if hasattr(e, 'response') and e.response.status_code == 429:
-                # Check for retry-after header
-                retry_after = e.response.headers.get('retry-after')
-                if retry_after:
-                    try:
-                        wait_time = float(retry_after)
-                        print(f"Groq API rate limit exceeded. Server requested wait time: {wait_time} seconds")
-                    except (ValueError, TypeError):
-                        # If header exists but can't be converted to float, use default
-                        wait_time = 5.0
-                        print(f"Groq API rate limit exceeded. Using default wait time: {wait_time} seconds")
-                else:
-                    # Default if no retry-after header
-                    wait_time = 5.0
-                    print(f"Groq API rate limit exceeded. No retry-after header. Using default wait time: {wait_time} seconds")
-                
-                # Update statistics
-                GroqClient._rate_limit_hits += 1
-                GroqClient._total_wait_time += wait_time
-                
-                # Wait before retrying
-                time.sleep(wait_time)
-                
-                # Retry the request (recursive call)
-                return self.chat(model, messages, stream)
-            else:
-                print(f"Error calling Groq API: {str(e)}")
-                return {"response": f"Error communicating with Groq: {str(e)}", "context": None} 
+            print(f"Error calling Groq API after retries: {str(e)}")
+            return {"response": f"Error communicating with Groq: {str(e)}", "context": None}

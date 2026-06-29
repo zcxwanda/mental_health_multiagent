@@ -44,7 +44,7 @@ class LLMClient(ABC):
         Factory method to create an LLM client instance.
         
         Args:
-            provider_name (str): Provider name ("ollama", "groq", or "openai")
+            provider_name (str): Provider name ("ollama", "groq", "openai", or "gemini")
             **kwargs: Additional arguments to pass to the client constructor
             
         Returns:
@@ -59,5 +59,15 @@ class LLMClient(ABC):
         elif provider_name.lower() == "openai":
             from utils.openai_client import OpenAIClient
             return OpenAIClient(**kwargs)
+        elif provider_name.lower() == "gemini":
+            from utils.openai_client import OpenAIClient
+            kwargs.setdefault(
+                "api_base",
+                "https://generativelanguage.googleapis.com/v1beta/openai/"
+            )
+            return OpenAIClient(**kwargs)
         else:
-            raise ValueError(f"Unknown provider: {provider_name}. Supported providers: ollama, groq, openai") 
+            raise ValueError(
+                f"Unknown provider: {provider_name}. "
+                "Supported providers: ollama, groq, openai, gemini"
+            )

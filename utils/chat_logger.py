@@ -295,7 +295,8 @@ class ChatLogger:
                   questionnaire_name: str = "unknown",
                   metadata: Optional[Dict[str, Any]] = None,
                   log_path: Optional[str] = None,
-                  timing_metrics: Optional[Dict[str, float]] = None) -> str:
+                  timing_metrics: Optional[Dict[str, float]] = None,
+                  clinical_observation: Optional[str] = None) -> str:
         """
         Save a chat log to a JSON file.
         
@@ -306,6 +307,8 @@ class ChatLogger:
             metadata: Additional metadata to include
             log_path: Optional explicit path for the log file
             timing_metrics: Optional timing metrics for performance analysis
+            clinical_observation: Free-text clinical observation generated
+                before the final diagnosis
             
         Returns:
             Path to the saved log file
@@ -338,6 +341,11 @@ class ChatLogger:
             "conversation": validated_conversation,
             "diagnosis": cleaned_diagnosis,
         }
+
+        if clinical_observation:
+            log_data["clinical_observation"] = self.clean_diagnosis(
+                clinical_observation
+            )
         
         # Add metadata if provided
         if metadata:

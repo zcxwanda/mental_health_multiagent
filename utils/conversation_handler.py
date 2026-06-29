@@ -485,11 +485,31 @@ class ConversationHandler:
 
             # For non-interactive mode - continue with AI patient
             # Get patient's response to the current question
-            patient_response = self.patient.respond_to_question(current_question)
-            self.conversation_log.append({
+            # The first assistant message is an introduction, not one of the
+            # questionnaire items. Keep the patient's acknowledgement in the
+            # log, but exclude it from resistance activation and rate metrics.
+            is_pre_assessment = self.assistant.current_question_idx == 0
+            patient_response = self.patient.respond_to_question(
+                current_question,
+                resistance_eligible=not is_pre_assessment,
+                question_index=(
+                    self.assistant.current_question_idx
+                    if not is_pre_assessment
+                    else None
+                )
+            )
+            patient_message = {
                 "role": "patient",
-                "content": patient_response
-            })
+                "content": patient_response,
+            }
+            generation_metadata = getattr(
+                self.patient,
+                "last_generation_metadata",
+                None
+            )
+            if generation_metadata:
+                patient_message["_generation"] = generation_metadata.copy()
+            self.conversation_log.append(patient_message)
             
             if not disable_output:
                 print(f"Patient: {patient_response}")

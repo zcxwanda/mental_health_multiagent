@@ -57,7 +57,8 @@ def load_questions_from_json(file_path):
 def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama", assistant_model="qwen3:4b", 
                     patient_provider="ollama", patient_model="qwen3:4b", full_conversation=False, disable_output=False, logs_dir=None,
                     log_filename=None, refresh_cache=False, no_save=False, state_file=None, disable_rag=False, disable_rag_evaluation=False,
-                    groq_api_key=None, openai_api_key=None):
+                    groq_api_key=None, openai_api_key=None, gemini_api_key=None,
+                    resistance_subcategory=None, resistance_intensity=None):
     """
     Run a simulated mental health assessment conversation between an AI assistant and an AI patient.
     
@@ -79,6 +80,9 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
         disable_rag_evaluation: Whether to disable RAG evaluation but keep document retrieval
         groq_api_key: API key for Groq (if using Groq provider)
         openai_api_key: API key for OpenAI (if using OpenAI provider)
+        gemini_api_key: API key for Gemini (if using Gemini provider)
+        resistance_subcategory: Resistance sub-category profile to use for the patient
+        resistance_intensity: Resistance intensity profile to use for the patient
         
     Returns:
         Dict containing conversation results
@@ -173,6 +177,8 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
         assistant_provider_options["api_key"] = groq_api_key
     elif assistant_provider == "openai":
         assistant_provider_options["api_key"] = openai_api_key
+    elif assistant_provider == "gemini":
+        assistant_provider_options["api_key"] = gemini_api_key
     
     # Set up provider options for the patient
     patient_provider_options = {}
@@ -182,6 +188,8 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
         patient_provider_options["api_key"] = groq_api_key
     elif patient_provider == "openai":
         patient_provider_options["api_key"] = openai_api_key
+    elif patient_provider == "gemini":
+        patient_provider_options["api_key"] = gemini_api_key
     
     # Initialize agents
     debug_log("Initializing assistant agent")
@@ -205,7 +213,9 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
             provider=patient_provider,
             provider_options=patient_provider_options,
             model=patient_model, 
-            profile_name=patient_profile
+            profile_name=patient_profile,
+            resistance_subcategory=resistance_subcategory,
+            resistance_intensity=resistance_intensity
         )
         debug_log("Patient agent initialized successfully")
     except Exception as e:
@@ -285,15 +295,45 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
             "assistant_model": assistant_model,
             "patient_model": patient_model,
             "patient_profile": patient_profile or "default",
+            "resistance_subcategory": resistance_subcategory,
+            "resistance_intensity": resistance_intensity,
             "question_count": len(questions),
             "duration": duration,
             "full_conversation": full_conversation
         }
+        if resistance_subcategory and not full_conversation:
+            metadata["resistance_activation"] = {
+                "target_range": list(patient.resistance_activation_range),
+                "sampled_target_rate": round(patient.resistance_target_rate, 4),
+                "activated_turns": sum(patient.resistance_activation_history),
+                "patient_turns": len(questions),
+                "eligible_turns": len(patient.resistance_activation_history),
+                "rate_denominator": (
+                    "profile_positive_eligible_turns"
+                    if resistance_subcategory
+                    in patient.REFRAMING_SUBCATEGORIES
+                    else "all_questionnaire_turns"
+                ),
+                "observed_activation_rate": (
+                    round(
+                        sum(patient.resistance_activation_history)
+                        / len(patient.resistance_activation_history),
+                        4
+                    )
+                    if patient.resistance_activation_history
+                    else 0.0
+                )
+            }
         
         # Extract timing metrics if available (FullConversationHandler)
         timing_metrics = None
         if hasattr(conversation, 'timing_metrics'):
             timing_metrics = conversation.timing_metrics
+        clinical_observation = getattr(
+            assistant,
+            "last_clinical_observation",
+            None
+        ) if not full_conversation else None
         
         # Save using specified log_filename if provided
         try:
@@ -304,6 +344,7 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
                     questionnaire_name=questionnaire_name,
                     metadata=metadata,
                     timing_metrics=timing_metrics,
+                    clinical_observation=clinical_observation,
                     log_path=log_filename
                 )
                 if not disable_output:
@@ -314,7 +355,8 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
                     diagnosis,
                     questionnaire_name=questionnaire_name,
                     metadata=metadata,
-                    timing_metrics=timing_metrics
+                    timing_metrics=timing_metrics,
+                    clinical_observation=clinical_observation
                 )
                 if not disable_output:
                     print(f"\nConversation saved to: {log_path}")
@@ -331,7 +373,9 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
 
 def process_batch_with_optimization(batch_size, questions, questionnaire_name, patient_profile=None, assistant_provider="ollama", assistant_model="qwen3:4b", 
                   patient_provider="ollama", patient_model="qwen3:4b", full_conversation=False, disable_rag=False, disable_rag_evaluation=False,
-                  groq_api_key=None, openai_api_key=None, logs_dir=None, randomize_profiles=False):
+                  groq_api_key=None, openai_api_key=None, gemini_api_key=None,
+                  logs_dir=None, randomize_profiles=False,
+                  resistance_subcategory=None, resistance_intensity=None):
     """
     Optimized batch processor that pre-initializes shared resources once instead of per conversation.
     
@@ -349,8 +393,11 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
         disable_rag_evaluation: Whether to disable just RAG evaluation
         groq_api_key: API key for Groq
         openai_api_key: API key for OpenAI
+        gemini_api_key: API key for Gemini
         logs_dir: Directory to save logs
         randomize_profiles: Whether to randomize patient profiles
+        resistance_subcategory: Resistance sub-category profile to use for the patient
+        resistance_intensity: Resistance intensity profile to use for the patient
         
     Returns:
         Dictionary with batch results
@@ -390,6 +437,8 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
         assistant_provider_options["api_key"] = groq_api_key
     elif assistant_provider == "openai":
         assistant_provider_options["api_key"] = openai_api_key
+    elif assistant_provider == "gemini":
+        assistant_provider_options["api_key"] = gemini_api_key
     
     # Set up shared provider options for the patient
     patient_provider_options = {}
@@ -399,6 +448,8 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
         patient_provider_options["api_key"] = groq_api_key
     elif patient_provider == "openai":
         patient_provider_options["api_key"] = openai_api_key
+    elif patient_provider == "gemini":
+        patient_provider_options["api_key"] = gemini_api_key
     
     # Define optimized conversation runner that uses pre-loaded resources
     def optimized_conversation_runner(pdf_path, patient_profile=None, log_filename=None, **kwargs):
@@ -442,7 +493,9 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
                     provider=patient_provider,
                     provider_options=patient_provider_options,
                     model=patient_model, 
-                    profile_name=patient_profile
+                    profile_name=patient_profile,
+                    resistance_subcategory=resistance_subcategory,
+                    resistance_intensity=resistance_intensity
                 )
                 
                 conversation = ConversationHandler(assistant, patient, disable_rag_evaluation=disable_rag_evaluation)
@@ -474,6 +527,11 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
                 timing_metrics = None
                 if hasattr(conversation, 'timing_metrics'):
                     timing_metrics = conversation.timing_metrics
+                clinical_observation = getattr(
+                    assistant,
+                    "last_clinical_observation",
+                    None
+                ) if not full_conversation else None
                 
                 # Save the log
                 log_path = chat_logger.save_chat(
@@ -482,6 +540,7 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
                     questionnaire_name=questionnaire_name,
                     metadata=metadata,
                     timing_metrics=timing_metrics,
+                    clinical_observation=clinical_observation,
                     log_path=log_filename
                 )
                 debug_log(f"Conversation saved to: {log_path}")
@@ -536,6 +595,7 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
             disable_output=True,
             groq_api_key=groq_api_key,
             openai_api_key=openai_api_key,
+            gemini_api_key=gemini_api_key,
             full_conversation=full_conversation,
             disable_rag_evaluation=disable_rag_evaluation
         )
@@ -567,14 +627,15 @@ def main():
                         help=f"Directory containing questionnaires (default: {DEFAULT_QUESTIONNAIRES_DIR})")
     
     # LLM provider options
-    parser.add_argument('--assistant_provider', type=str, default="ollama", choices=["ollama", "groq", "openai"],
+    parser.add_argument('--assistant_provider', type=str, default="ollama", choices=["ollama", "groq", "openai", "gemini"],
                         help="LLM provider to use for the assistant (default: ollama)")
-    parser.add_argument('--patient_provider', type=str, default="ollama", choices=["ollama", "groq", "openai"],
+    parser.add_argument('--patient_provider', type=str, default="ollama", choices=["ollama", "groq", "openai", "gemini"],
                         help="LLM provider to use for the patient (default: ollama)")
     parser.add_argument('--ollama_url', type=str, default="http://localhost:11434", 
                         help="URL for the Ollama API (default: http://localhost:11434)")
     parser.add_argument('--groq_api_key', type=str, help="API key for Groq (can also be set via GROQ_API_KEY env var)")
     parser.add_argument('--openai_api_key', type=str, help="API key for OpenAI (can also be set via OPENAI_API_KEY env var)")
+    parser.add_argument('--gemini_api_key', type=str, help="API key for Gemini (can also be set via GEMINI_API_KEY env var)")
     
     # Model options
     parser.add_argument('--assistant_model', type=str, default="qwen3:4b", 
@@ -584,6 +645,10 @@ def main():
     
     # Other options remain the same
     parser.add_argument('--patient_profile', type=str, help="Profile to use for the patient")
+    parser.add_argument('--resistance_subcategory', type=str,
+                        help="Resistance sub-category profile to add to the patient")
+    parser.add_argument('--resistance_intensity', type=str,
+                        help="Resistance intensity profile to add to the patient")
     parser.add_argument('--refresh_cache', action='store_true', help="Refresh the document cache")
     parser.add_argument('--no-save', action='store_true', help="Don't save conversation logs")
     parser.add_argument('--logs-dir', type=str, default=DEFAULT_LOGS_DIR,
@@ -809,6 +874,11 @@ def main():
             if not assistant_provider_options["api_key"]:
                 print("Error: OpenAI API key required. Set with --openai_api_key or OPENAI_API_KEY environment variable.")
                 sys.exit(1)
+        elif args.assistant_provider == "gemini":
+            assistant_provider_options["api_key"] = args.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+            if not assistant_provider_options["api_key"]:
+                print("Error: Gemini API key required. Set with --gemini_api_key or GEMINI_API_KEY environment variable.")
+                sys.exit(1)
         
         # Set up provider options for the patient
         patient_provider_options = {}
@@ -823,6 +893,11 @@ def main():
             patient_provider_options["api_key"] = args.openai_api_key or os.environ.get("OPENAI_API_KEY")
             if not patient_provider_options["api_key"]:
                 print("Error: OpenAI API key required. Set with --openai_api_key or OPENAI_API_KEY environment variable.")
+                sys.exit(1)
+        elif args.patient_provider == "gemini":
+            patient_provider_options["api_key"] = args.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+            if not patient_provider_options["api_key"]:
+                print("Error: Gemini API key required. Set with --gemini_api_key or GEMINI_API_KEY environment variable.")
                 sys.exit(1)
         
         print(f"Starting batch generation of {args.batch} conversations")
@@ -849,8 +924,11 @@ def main():
                 disable_rag_evaluation=args.disable_rag_evaluation,
                 groq_api_key=args.groq_api_key or os.environ.get("GROQ_API_KEY"),
                 openai_api_key=args.openai_api_key or os.environ.get("OPENAI_API_KEY"),
+                gemini_api_key=args.gemini_api_key or os.environ.get("GEMINI_API_KEY"),
                 logs_dir=args.logs_dir,
-                randomize_profiles=args.randomize_profiles
+                randomize_profiles=args.randomize_profiles,
+                resistance_subcategory=args.resistance_subcategory,
+                resistance_intensity=args.resistance_intensity
             )
             
             print(f"Batch processing completed: {batch_result['count']} conversations")
@@ -908,6 +986,11 @@ def main():
         if not assistant_provider_options["api_key"]:
             print("Error: OpenAI API key required. Set with --openai_api_key or OPENAI_API_KEY environment variable.")
             sys.exit(1)
+    elif args.assistant_provider == "gemini":
+        assistant_provider_options["api_key"] = args.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+        if not assistant_provider_options["api_key"]:
+            print("Error: Gemini API key required. Set with --gemini_api_key or GEMINI_API_KEY environment variable.")
+            sys.exit(1)
     
     patient_provider_options = {}
     if args.patient_provider == "ollama":
@@ -921,6 +1004,11 @@ def main():
         patient_provider_options["api_key"] = args.openai_api_key or os.environ.get("OPENAI_API_KEY")
         if not patient_provider_options["api_key"]:
             print("Error: OpenAI API key required. Set with --openai_api_key or OPENAI_API_KEY environment variable.")
+            sys.exit(1)
+    elif args.patient_provider == "gemini":
+        patient_provider_options["api_key"] = args.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+        if not patient_provider_options["api_key"]:
+            print("Error: Gemini API key required. Set with --gemini_api_key or GEMINI_API_KEY environment variable.")
             sys.exit(1)
     
     if args.full_conversation:
@@ -948,7 +1036,9 @@ def main():
             provider=args.patient_provider,
             provider_options=patient_provider_options,
             model=args.patient_model, 
-            profile_name=patient_profile
+            profile_name=patient_profile,
+            resistance_subcategory=args.resistance_subcategory,
+            resistance_intensity=args.resistance_intensity
         )
     
     # Initialize the chat logger
@@ -1006,21 +1096,54 @@ def main():
                 "assistant_model": args.assistant_model,
                 "patient_model": args.patient_model,
                 "patient_profile": patient_profile or "default",
+                "resistance_subcategory": args.resistance_subcategory,
+                "resistance_intensity": args.resistance_intensity,
                 "question_count": len(questions),
                 "full_conversation": args.full_conversation
             }
+            if args.resistance_subcategory and not args.full_conversation:
+                metadata["resistance_activation"] = {
+                    "target_range": list(patient.resistance_activation_range),
+                    "sampled_target_rate": round(patient.resistance_target_rate, 4),
+                    "activated_turns": sum(patient.resistance_activation_history),
+                    "patient_turns": len(questions),
+                    "eligible_turns": len(
+                        patient.resistance_activation_history
+                    ),
+                    "rate_denominator": (
+                        "profile_positive_eligible_turns"
+                        if args.resistance_subcategory
+                        in patient.REFRAMING_SUBCATEGORIES
+                        else "all_questionnaire_turns"
+                    ),
+                    "observed_activation_rate": (
+                        round(
+                            sum(patient.resistance_activation_history)
+                            / len(patient.resistance_activation_history),
+                            4
+                        )
+                        if patient.resistance_activation_history
+                        else 0.0
+                    )
+                }
             
             # Extract timing metrics if available (FullConversationHandler)
             timing_metrics = None
             if hasattr(conversation, 'timing_metrics'):
                 timing_metrics = conversation.timing_metrics
+            clinical_observation = getattr(
+                assistant,
+                "last_clinical_observation",
+                None
+            ) if not args.full_conversation else None
             
             log_path = chat_logger.save_chat(
                 conversation.get_conversation_log(),
                 diagnosis,
                 questionnaire_name=selected_name,
                 metadata=metadata,
-                timing_metrics=timing_metrics
+                timing_metrics=timing_metrics,
+                clinical_observation=clinical_observation
             )
             print(f"\nConversation saved to: {log_path}")
             print(f"You can find all conversation logs in: {chat_logger.log_dir}")
