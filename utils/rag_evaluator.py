@@ -18,6 +18,8 @@ def is_library_available(library_name):
     """Check if a library is available without importing it"""
     return importlib.util.find_spec(library_name) is not None
 
+DEEPEVAL_IMPORT_ERROR = None
+
 # Check for deepeval availability
 if is_library_available("deepeval"):
     try:
@@ -25,14 +27,12 @@ if is_library_available("deepeval"):
         from deepeval.test_case import LLMTestCase
         from deepeval.metrics import ContextualRelevancyMetric, FaithfulnessMetric, AnswerRelevancyMetric
         DEEPEVAL_AVAILABLE = True
-        print("deepeval library successfully loaded.")
-    except (ImportError, ModuleNotFoundError) as e:
+    except Exception as e:
         DEEPEVAL_AVAILABLE = False
-        print(f"Error importing deepeval modules: {str(e)}")
+        DEEPEVAL_IMPORT_ERROR = str(e)
 else:
     DEEPEVAL_AVAILABLE = False
-    print("deepeval library not found in the Python environment.")
-    print("To enable RAG evaluation, install with: pip install deepeval")
+    DEEPEVAL_IMPORT_ERROR = "deepeval library not found"
 
 class RAGEvaluator:
     """
@@ -49,7 +49,7 @@ class RAGEvaluator:
         self.model = model
         self.is_available = DEEPEVAL_AVAILABLE
         if not self.is_available:
-            print("RAG evaluation will be disabled due to missing dependencies")
+            print(f"RAG evaluation disabled: {DEEPEVAL_IMPORT_ERROR}")
     
     def evaluate_contextual_relevancy(self, 
                                     query: str, 

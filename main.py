@@ -295,6 +295,16 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
             "assistant_model": assistant_model,
             "patient_model": patient_model,
             "patient_profile": patient_profile or "default",
+            "resistance_dimension": getattr(
+                patient,
+                "resistance_dimension",
+                None
+            ) if resistance_subcategory and not full_conversation else None,
+            "resistance_category": getattr(
+                patient,
+                "resistance_category",
+                None
+            ) if resistance_subcategory and not full_conversation else None,
             "resistance_subcategory": resistance_subcategory,
             "resistance_intensity": resistance_intensity,
             "question_count": len(questions),
@@ -776,26 +786,32 @@ def main():
                 print(f"Auto-selected: {selected_name} ({len(questions)} questions)")
             else:
                 # Let user choose from available questionnaires in interactive mode
-                print("\nAvailable questionnaires:")
                 questionnaire_names = list(questionnaires.keys())
-                
-                for i, name in enumerate(questionnaire_names, 1):
-                    print(f"{i}. {name} ({len(questionnaires[name])} questions)")
-                
-                try:
-                    choice = int(input("\nSelect a questionnaire (number): "))
-                    if 1 <= choice <= len(questionnaire_names):
-                        selected_name = questionnaire_names[choice-1]
-                        questions = questionnaires[selected_name]
-                        print(f"Selected: {selected_name} ({len(questions)} questions)\n")
-                    else:
+
+                if len(questionnaire_names) == 1:
+                    selected_name = questionnaire_names[0]
+                    questions = questionnaires[selected_name]
+                    print(f"Auto-selected: {selected_name} ({len(questions)} questions)")
+                else:
+                    print("\nAvailable questionnaires:")
+
+                    for i, name in enumerate(questionnaire_names, 1):
+                        print(f"{i}. {name} ({len(questionnaires[name])} questions)")
+
+                    try:
+                        choice = int(input("\nSelect a questionnaire (number): "))
+                        if 1 <= choice <= len(questionnaire_names):
+                            selected_name = questionnaire_names[choice-1]
+                            questions = questionnaires[selected_name]
+                            print(f"Selected: {selected_name} ({len(questions)} questions)\n")
+                        else:
+                            print("Invalid selection. Using first questionnaire.")
+                            selected_name = questionnaire_names[0]
+                            questions = questionnaires[selected_name]
+                    except (ValueError, IndexError):
                         print("Invalid selection. Using first questionnaire.")
                         selected_name = questionnaire_names[0]
                         questions = questionnaires[selected_name]
-                except (ValueError, IndexError):
-                    print("Invalid selection. Using first questionnaire.")
-                    selected_name = questionnaire_names[0]
-                    questions = questionnaires[selected_name]
     
     if not questions:
         print("No questions found in the selected questionnaire.")
@@ -1096,6 +1112,16 @@ def main():
                 "assistant_model": args.assistant_model,
                 "patient_model": args.patient_model,
                 "patient_profile": patient_profile or "default",
+                "resistance_dimension": getattr(
+                    patient,
+                    "resistance_dimension",
+                    None
+                ) if args.resistance_subcategory and not args.full_conversation else None,
+                "resistance_category": getattr(
+                    patient,
+                    "resistance_category",
+                    None
+                ) if args.resistance_subcategory and not args.full_conversation else None,
                 "resistance_subcategory": args.resistance_subcategory,
                 "resistance_intensity": args.resistance_intensity,
                 "question_count": len(questions),

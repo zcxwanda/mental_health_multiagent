@@ -17,9 +17,9 @@ class LLMEvaluatorFactory:
         Create an LLM evaluator with the specified backend.
         
         Args:
-            provider: LLM provider ('ollama', 'groq', or 'openai')
+            provider: LLM provider ('ollama', 'groq', 'openai', or 'gemini')
             model: Model name to use
-            api_key: API key for cloud providers like Groq or OpenAI
+            api_key: API key for cloud providers like Groq, OpenAI, or Gemini
             api_url: URL for the API (optional)
             
         Returns:
@@ -88,6 +88,31 @@ class LLMEvaluatorFactory:
             
             # Create the evaluator with the OpenAI client and model
             return LLMEvaluator(client=openai_client, model=openai_model)
+
+        elif provider.lower() == "gemini":
+            # Gemini exposes an OpenAI-compatible chat completions endpoint.
+            from utils.openai_client import OpenAIClient
+
+            gemini_api_key = api_key or os.environ.get("GEMINI_API_KEY")
+            if not gemini_api_key:
+                raise ValueError("Gemini API key not provided and GEMINI_API_KEY environment variable not set")
+
+            gemini_api_url = api_url or "https://generativelanguage.googleapis.com/v1beta/openai/"
+            gemini_client = OpenAIClient(api_key=gemini_api_key, api_base=gemini_api_url)
+
+            gemini_model_mapping = {
+                "qwen3:4b": "gemini-2.5-flash",
+                "qwen2.5:7b": "gemini-2.5-flash",
+                "qwen2.5:72b": "gemini-2.5-pro",
+                "llama3:8b": "gemini-2.5-flash",
+                "llama3:70b": "gemini-2.5-pro",
+                "gemini": "gemini-2.5-flash",
+                "flash": "gemini-2.5-flash",
+                "pro": "gemini-2.5-pro"
+            }
+
+            gemini_model = gemini_model_mapping.get(model, model)
+            return LLMEvaluator(client=gemini_client, model=gemini_model)
         
         else:
             raise ValueError(f"Unsupported provider: {provider}")
@@ -121,5 +146,12 @@ class LLMEvaluatorFactory:
                 "requires_api_key": True,
                 "default_url": "https://api.openai.com/v1",
                 "recommended_models": ["gpt-4.1-mini", "gpt-4.1", "gpt-4.1-nano"]
+            },
+            "gemini": {
+                "name": "Gemini",
+                "description": "Google Gemini API through the OpenAI-compatible endpoint",
+                "requires_api_key": True,
+                "default_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+                "recommended_models": ["gemini-2.5-flash", "gemini-2.5-pro"]
             }
-        } 
+        }

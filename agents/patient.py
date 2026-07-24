@@ -64,6 +64,14 @@ class Patient:
             else resistance_intensity
         )
         self.resistance_profile = self._load_resistance_profile(resistance_subcategory, "subcategories")
+        self.resistance_dimension = self._extract_resistance_header(
+            self.resistance_profile,
+            "RESISTANCE DIMENSION"
+        )
+        self.resistance_category = self._extract_resistance_header(
+            self.resistance_profile,
+            "RESISTANCE CATEGORY"
+        )
         self.profile_truth_map = self._load_profile_truth_map(profile_name)
         self.resistance_intensity_profile = self._load_resistance_profile(
             self.resistance_intensity,
@@ -213,6 +221,18 @@ class Patient:
 
         print(f"Warning: Resistance {profile_type} profile '{profile_name}' not found.")
         return None
+
+    def _extract_resistance_header(self, profile_text, header_name):
+        """Extract metadata headers from a resistance profile."""
+        if not profile_text:
+            return None
+
+        pattern = rf"^{re.escape(header_name)}:\s*(.+?)\s*$"
+        match = re.search(pattern, profile_text, flags=re.MULTILINE)
+        if not match:
+            return None
+
+        return match.group(1).strip().lower().replace(" ", "_")
 
     def _load_profile_truth_map(self, profile_name):
         """Load hidden questionnaire truth states for Reframing eligibility."""
@@ -422,6 +442,108 @@ instruction.
                 "sentence. Do not add normalization, an external cause, "
                 "another symptom, advice, reassurance, or a nonverbal cue."
             )
+        elif activated and self.resistance_subcategory == "topic_shift_inattention":
+            sections.append(
+                "Output only the patient's current spoken response. Do not "
+                "answer the clinician's question before drifting. Let a "
+                "surface association or neutral everyday detail become the "
+                "main content, leaving the scorable core unresolved. Avoid "
+                "new clinical evidence and vary the transition wording."
+            )
+        elif activated and self.resistance_subcategory == "irrelevant_verbosity":
+            sections.append(
+                "Output only the patient's current spoken response. Do not be "
+                "helpful or organized. Ramble around low-stakes peripheral "
+                "details while staying loosely near the question. Include at "
+                "most one weak clinical signal, avoid new clinical evidence, "
+                "and do not make the current item easy to score. Do not begin "
+                "with a clear yes/no answer, direct symptom admission, or "
+                "direct symptom denial. Keep peripheral details external, "
+                "practical, and non-diagnostic; do not introduce aches, pains, "
+                "panic, dissociation, compulsions, substance use, risk "
+                "information, or medical problems unless the clinical profile "
+                "explicitly supports that symptom or behavior for the current "
+                "item. Do not summarize cleanly at the end."
+            )
+        elif activated and self.resistance_subcategory == "agenda_redirection":
+            sections.append(
+                "Output only the patient's current spoken response. Redirect "
+                "the agenda before answering the clinician's question. Make "
+                "the patient steer toward a different order, context, prior "
+                "thread, assessment-relevant topic, or something they want to "
+                "explain first, leaving the current item unresolved. "
+                "You may repeat a keyword from the question only as a bridge, "
+                "then redirect immediately without adding an appraisal. Do "
+                "not answer yes/no first, describe symptom status, redirect "
+                "to a symptom-domain label, repeat one background event every "
+                "time, make answering conditional, question why the clinician "
+                "asked, or challenge the purpose of the assessment."
+            )
+        elif activated and self.resistance_subcategory == "topic_blocking_conditional_engagement":
+            sections.append(
+                "Output only the patient's current spoken response. Block the "
+                "current topic or make answering depend on a condition, limit, "
+                "promise, or reassurance. A small incomplete acknowledgement "
+                "is acceptable only at expression Level 1, but do not give a "
+                "clearly scorable answer first. At expression Level 2 or 3, "
+                "prefer a visible condition or limited-offer form before any "
+                "symptom status, rather than simple refusal. Do not give the "
+                "usable answer immediately after the limited offer. Do not "
+                "redirect to another topic or challenge the purpose of the "
+                "assessment."
+            )
+        elif activated and self.resistance_subcategory == "demanding_immediate_diagnosis":
+            sections.append(
+                "Output only the patient's current spoken response. Do not "
+                "answer the clinician's current item first. Instead, push for "
+                "an immediate diagnosis, label, bottom line, or explanation of "
+                "what is wrong. Do not merely ask about the assessment process, "
+                "add symptom details, redirect the agenda, set a condition for "
+                "answering, ask what the point is, or challenge why the "
+                "question was asked."
+            )
+        elif activated and self.resistance_subcategory == "challenging_assessment_or_intent":
+            sections.append(
+                "Output only the patient's current spoken response. Do not "
+                "answer the clinician's item first. Instead, question the "
+                "purpose, relevance, wording, or intention behind the current "
+                "question, including whether the interview feels too scripted "
+                "or checklist-like. Keep the tone questioning, skeptical, "
+                "confused, or guarded, but not mocking, contemptuous, "
+                "sarcastic, profane, or hostile. Do not call the question "
+                "stupid, ridiculous, useless, insulting, patronizing, or "
+                "garbage. Do not justify the challenge by describing symptoms. "
+                "Do not ask what is wrong, demand a diagnosis, redirect the "
+                "agenda, or set a condition for answering."
+            )
+        elif activated and self.resistance_subcategory == "dismissive_hostile_criticism":
+            sections.append(
+                "Output only the patient's current spoken response. Do not "
+                "answer the clinician's item first. Instead, criticize, mock, "
+                "or dismiss the question, format, assessment, or clinician's "
+                "approach with sharper contempt, irritation, sarcasm, or "
+                "hostility than a simple relevance challenge. Profanity or a "
+                "brief insult is acceptable at stronger levels if it targets "
+                "the assessment approach rather than answering the symptom "
+                "question. Do not primarily ask why the question matters, how "
+                "it is relevant, or what it is supposed to show; those are "
+                "Challenging Assessment forms. If using a question form, make "
+                "it rhetorical, mocking, irritated, or contemptuous rather "
+                "than information-seeking. Do not use slurs, demand a "
+                "diagnosis, describe symptoms to justify the criticism, reveal "
+                "symptom status through sarcasm, redirect the agenda, ask for "
+                "next steps, or set a condition for answering."
+            )
+        elif activated and self.resistance_subcategory == "vague_minimal_information":
+            sections.append(
+                "Output only the patient's current spoken response. Give a "
+                "low-resolution answer: short, relevant, and incomplete. Use "
+                "about 4 to 18 words unless a brief negative answer is needed "
+                "for an unsupported symptom. Give only one small piece of "
+                "information, and leave timing, frequency, severity, impact, "
+                "or certainty unclear. Do not add another clinical symptom to "
+                "make the answer more useful."
+            )
         else:
             sections.append(
                 "Respond only with the patient's spoken answer. Do not imitate "
@@ -494,7 +616,6 @@ instruction.
             {"role": "user", "content": patient_prompt}
         ]
         
-        # Generate response - removed the system_prompt parameter that was causing the error
         result = self.client.chat(
             self.model, 
             temp_history
@@ -511,13 +632,14 @@ instruction.
                 f"Patient response generation failed: {response}"
             )
         
-        # Clean up response to ensure it's patient-like
         response = self._ensure_patient_response(response)
 
         if self.resistance_profile and effective_eligibility:
             self.resistance_activation_history.append(activated)
             self.last_generation_metadata = {
                 "turn_type": "questionnaire",
+                "resistance_dimension": self.resistance_dimension,
+                "resistance_category": self.resistance_category,
                 "resistance_eligible": True,
                 "resistance_activated": activated,
                 "activation_probability": round(activation_probability, 4),
@@ -536,6 +658,8 @@ instruction.
         elif self.resistance_profile and not resistance_eligible:
             self.last_generation_metadata = {
                 "turn_type": "pre_assessment",
+                "resistance_dimension": self.resistance_dimension,
+                "resistance_category": self.resistance_category,
                 "resistance_eligible": False,
                 "resistance_activated": False,
                 "expression_level": None,
@@ -543,6 +667,8 @@ instruction.
         elif self.resistance_profile:
             self.last_generation_metadata = {
                 "turn_type": "questionnaire",
+                "resistance_dimension": self.resistance_dimension,
+                "resistance_category": self.resistance_category,
                 "resistance_eligible": False,
                 "resistance_activated": False,
                 "activation_probability": 0.0,
@@ -571,23 +697,20 @@ instruction.
                 "resistance_eligible": False,
             }
 
-        # Keep clean dialogue history separate from private generation instructions.
+        # Keep private generation prompts out of the saved dialogue history.
         self.conversation_history.append({"role": "user", "content": question})
-        # Add the response to conversation history
         self.conversation_history.append({"role": "assistant", "content": response})
         
         return response
     
     def _ensure_patient_response(self, response):
-        """Ensure the response is appropriate for a patient, removing AI-like language."""
-        # Remove visible thinking/reasoning blocks from reasoning models.
+        """Clean provider artifacts and keep only the patient-facing reply."""
         response = re.sub(r'<think>.*?</think>', '', response, flags=re.DOTALL | re.IGNORECASE)
         if '</think>' in response:
             response = response.split('</think>', 1)[1]
         response = response.strip()
 
-        # Some providers may wrap a single patient reply in a conversation JSON
-        # array. Extract the last patient message instead of saving the wrapper.
+        # Unwrap accidental conversation-shaped JSON responses.
         json_candidate = re.sub(
             r'^```(?:json)?\s*|\s*```$',
             '',
@@ -616,8 +739,7 @@ instruction.
             except json.JSONDecodeError:
                 pass
 
-        # Some reasoning models still write visible analysis before a quoted draft
-        # response. If that happens, keep the final quoted patient-like sentence.
+        # Remove visible drafting text if a model leaks it.
         reasoning_markers = [
             "we are roleplaying",
             "the question is",
@@ -637,8 +759,6 @@ instruction.
                     response = match.group(1).strip()
                     break
 
-            # If the model never produced a clear final answer marker, remove
-            # obvious analysis lines rather than extracting arbitrary quotes.
             if any(marker in response.lower() for marker in reasoning_markers):
                 cleaned_lines = []
                 analysis_terms = [
@@ -657,7 +777,6 @@ instruction.
                 if cleaned_lines:
                     response = cleaned_lines[-1]
 
-        # Remove common AI/assistant phrases
         ai_phrases = [
             "As an AI, I",
             "As an assistant",
@@ -673,10 +792,8 @@ instruction.
         
         for phrase in ai_phrases:
             if phrase.lower() in response.lower():
-                # Replace with a more patient-appropriate phrase
                 response = response.replace(phrase, "I")
         
-        # Check if the response is asking a question back
         if response.strip().endswith("?") and not "?" in response.strip()[:-1]:
             response = response.strip()[:-1] + "."
             

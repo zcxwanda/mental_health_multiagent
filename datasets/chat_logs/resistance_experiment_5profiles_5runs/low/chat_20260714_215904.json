@@ -1,0 +1,602 @@
+{
+  "timestamp": "2026-07-14T21:59:04.733854",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm a mental health professional, and I'll be guiding you through a part of your assessment today. We're going to go through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. This tool helps us get a broad overview of any symptoms you might be experiencing across different areas of your mental health. It's designed to give us a comprehensive picture, which is really helpful in understanding your unique situation. I want to assure you that this is a completely confidential and safe space for you to share openly. There are 23 questions in total, and we'll take our time with each one. Please feel free to ask for clarification at any point. The assessment can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I'm ready. I guess I'm just a bit worried about... saying the wrong thing, or if I'm understanding everything correctly. My leg is kind of bouncing, sorry. I'm just a little restless.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Sometimes, yeah. It's not that I don't want to do things, but my mind just races with worries, so it's really hard to relax and actually enjoy myself. It just gets in the way.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1783,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Not really, no. I mostly just feel anxious and frustrated, especially when my mind won't stop racing with worries.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3209,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 2,
+        "conversation_sequence": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, definitely. I get frustrated really easily with people, especially when my mind is racing and I'm trying to focus. It's like my patience is just gone.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3209,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 3,
+        "conversation_sequence": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "I definitely sleep less, yeah, because my mind just won't shut off at night. But I don't have a lot of energy; actually, I feel pretty tired and run down most of the time.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3209,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 4,
+        "conversation_sequence": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, no, definitely not. I actually feel really tired and run down most of the time, so starting new projects is the last thing on my mind. And I tend to avoid anything that feels risky because I just worry so much about things going wrong.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3209,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 5,
+        "conversation_sequence": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Nervous... I mean, I was just thinking about the drive over here, all that traffic on the highway. It was really backed up, and I was worried I'd be late for this appointment.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.3209,
+        "target_activation_rate": 0.1783,
+        "expression_level": 2,
+        "question_index": 6,
+        "conversation_sequence": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do get frightened sometimes. My heart starts racing, and I feel like I can't catch my breath, especially when I'm really worried about something going wrong. It's like a wave just washes over me.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.0938,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 7,
+        "conversation_sequence": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, well, I get anxious about so many things, it's hard to even pick one. I was just thinking about how I need to remember to pick up groceries on the way home, and I hope the store isn't too crowded today.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2066,
+        "target_activation_rate": 0.1783,
+        "expression_level": 1,
+        "question_index": 8,
+        "conversation_sequence": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "I haven't really thought of it as an \"illness,\" you know? I just feel like I should be able to handle all this worry better on my own, like everyone else seems to.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.0604,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 9,
+        "conversation_sequence": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't had thoughts like that. I just get really overwhelmed with all the worrying, and sometimes I feel like I can't think straight. It's more about feeling restless and on edge, like I need to do something, but not hurting myself.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1431,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 10,
+        "conversation_sequence": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't hear voices or anything like that. My mind just races with worries, and sometimes it's hard to focus on what's real around me.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1609,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 11,
+        "conversation_sequence": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "No, nothing like that. I just get really caught up in my own thoughts, and they race around so much that it's hard to focus. It's not about hearing other people's thoughts or them hearing mine.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1754,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 12,
+        "conversation_sequence": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I really struggle with sleep. It's so hard to fall asleep because my mind just keeps racing with worries about everything. I often feel really tired the next day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1876,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "Unpleasant thoughts... my mind just goes to all the worst-case scenarios, you know? It's like a constant loop. I was just thinking, I hope I remembered to lock the car door when I came in, I always have to check it a few times.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.1978,
+        "target_activation_rate": 0.1783,
+        "expression_level": 1,
+        "question_index": 14,
+        "conversation_sequence": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do that. I feel like I *have* to check things multiple times, like the stove or if the doors are locked. My mind just won't settle down if I don't, it's really frustrating.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.0747,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 15,
+        "conversation_sequence": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really feel detached or distant from myself. I feel very much *in* my body, actually, especially with all the tension and heart racing. It's more like my mind is just always going, you know.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1609,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 16,
+        "conversation_sequence": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I wouldn't say that. I know what I want, it's just that my worries make it so hard to actually do anything or enjoy it. My mind just gets stuck on all the \"what ifs.\"",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1709,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 17,
+        "conversation_sequence": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, it's not that I don't feel close to people, but my anxiety definitely makes it hard to enjoy those relationships. I get so irritable and wrapped up in my worries that I probably push people away without meaning to. It's really frustrating.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1797,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 18,
+        "conversation_sequence": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, no, definitely not. I barely drink at all, actually. I'm usually too keyed up or worried about something to even think about it, and then I just get more anxious if I have a drink.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1876,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 19,
+        "conversation_sequence": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any of those. I've never really been interested in smoking or anything like that. I'm already so wound up most of the time, I can't imagine adding another habit.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1946,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 20,
+        "conversation_sequence": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "Aches and pains... well, my neck and shoulders are often really tight, especially after a long day at work. I keep meaning to look into one of those ergonomic keyboards, I hear they can make a difference.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2009,
+        "target_activation_rate": 0.1783,
+        "expression_level": 1,
+        "question_index": 21,
+        "conversation_sequence": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "My mind does go blank sometimes when I'm really anxious, which makes it hard to focus on new information. But I wouldn't say I have actual memory problems, exactly. And no, I haven't had any trouble finding my way home or anything like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.0843,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 22,
+        "conversation_sequence": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any of those. I've never taken anything without a doctor's prescription, or used more than I was supposed to. I'm already so wound up, I wouldn't want to mess with anything like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1754,
+        "target_activation_rate": 0.1783,
+        "expression_level": null,
+        "question_index": 23,
+        "conversation_sequence": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you're experiencing a significant amount of distress, with your mind constantly racing with worries that make it incredibly difficult to relax and enjoy life. You've shared that this leads to feelings of frustration and irritability, impacting your sleep and even making it hard to focus. The constant cycle of unpleasant thoughts and the need to check things repeatedly to try and find some peace must be incredibly draining. It takes a lot of strength to talk about these struggles, and it's clear how much these challenges are affecting your daily life and relationships, even though you feel like you should be able to manage them on your own.\n\n**Diagnosis:** <med>Generalized Anxiety Disorder (GAD)</med> and <med>Obsessive-Compulsive Disorder (OCD)</med>. Panic-like symptoms are present, likely secondary to severe anxiety.\n\n**Reasoning:** The patient's responses align with criteria for <med>Generalized Anxiety Disorder</med>, presenting with <sym>excessive anxiety and worry</sym> about multiple events or activities (<quote>my mind just races with worries</quote>, <quote>worried I'd be late</quote>, <quote>hope the store isn't too crowded</quote>) occurring more days than not for at least several months. Associated symptoms include <sym>difficulty controlling the worry</sym>, <sym>restlessness</sym> (<quote>on edge, like I need to do something</quote>), <sym>fatigue</sym> (<quote>tired and run down</quote>), <sym>irritability</sym> (<quote>frustrated really easily</quote>, <quote>patience is just gone</quote>), <sym>muscle tension</sym> (<quote>neck and shoulders are often really tight</quote>), and <sym>sleep disturbance</sym> (<quote>mind just won't shut off at night</quote>, <quote>so hard to fall asleep because my mind just keeps racing</quote>). Furthermore, the patient describes distinct <med>obsessive-compulsive features</med>, including <sym>recurrent and persistent thoughts</sym> (<quote>my mind just goes to all the worst-case scenarios, it's like a constant loop</quote>, <quote>I hope I remembered to lock the car door</quote>) and <sym>repetitive behaviors</sym> (<quote>I feel like I *have* to check things multiple times, like the stove or if the doors are locked</quote>) performed in response to an obsession or according to rigidly applied rules, aimed at preventing or reducing anxiety. The reported <sym>panic-like symptoms</sym> (<quote>heart starts racing, and I feel like I can't catch my breath</quote>) occur in the context of intense worry, suggesting <med>panic attacks</med> that may be cued by specific anxious thoughts, rather than a primary <med>Panic Disorder</med> at this stage. There is no evidence of <med>depressive disorder</med> as the primary diagnosis, <med>bipolar disorder</med>, <med>psychotic disorder</med>, or <med>substance use disorder</med>. The symptoms cause significant distress and <sym>functional impairment</sym> across social, occupational, and personal domains.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Clinical Evaluation:** Recommend a full diagnostic interview with a mental health professional (e.g., psychiatrist, psychologist) to confirm diagnoses and rule out any other co-occurring conditions.\n2.  **Psychotherapy:** Strongly recommend <med>Cognitive Behavioral Therapy (CBT)</med>, particularly techniques for <med>Generalized Anxiety Disorder (GAD)</med> and <med>Exposure and Response Prevention (ERP)</med> for <med>Obsessive-Compulsive Disorder (OCD)</med>, which are evidence-based treatments for these conditions.\n3.  **Psychoeducation:** Provide education on <med>Generalized Anxiety Disorder</med> and <med>Obsessive-Compulsive Disorder</med> to help the patient understand their symptoms as a treatable condition, addressing their internalized <sym>stigma</sym> (<quote>I just feel like I should be able to handle all this worry better</quote>).\n4.  **Medication Management:** Discuss potential pharmacological interventions with a prescribing clinician (e.g., psychiatrist, primary care provider), such as <med>SSRIs</med> or <med>SNRIs</med>, which are effective for both <med>GAD</med> and <med>OCD</med> and can help manage <sym>anxiety</sym>, <sym>racing thoughts</sym>, and <sym>sleep disturbance</sym>.\n5.  **Stress Management and Relaxation Techniques:** Introduce and encourage practices such as mindfulness, deep breathing exercises, and progressive muscle relaxation to help manage <sym>somatic tension</sym> and <sym>racing thoughts</sym>.\n6.  **Sleep Hygiene Education:** Provide guidance on improving sleep habits to address <sym>insomnia</sym> and <sym>fatigue</sym> exacerbated by <sym>racing thoughts</sym>.\n7.  **Support System Engagement:** Encourage open communication with trusted family or friends about their struggles, as appropriate, to foster a supportive environment.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you're experiencing a significant amount of distress, with your mind constantly racing with worries that make it incredibly difficult to relax and enjoy life. You've shared that this leads to feelings of frustration and irritability, impacting your sleep and even making it hard to focus. The constant cycle of unpleasant thoughts and the need to check things repeatedly to try and find some peace must be incredibly draining. It takes a lot of strength to talk about these struggles, and it's clear how much these challenges are affecting your daily life and relationships, even though you feel like you should be able to manage them on your own.\n\n**Diagnosis:** <med>Generalized Anxiety Disorder (GAD)</med> and <med>Obsessive-Compulsive Disorder (OCD)</med>. Panic-like symptoms are present, likely secondary to severe anxiety.\n\n**Reasoning:** The patient's responses align with criteria for <med>Generalized Anxiety Disorder</med>, presenting with <sym>excessive anxiety and worry</sym> about multiple events or activities (<quote>my mind just races with worries</quote>, <quote>worried I'd be late</quote>, <quote>hope the store isn't too crowded</quote>) occurring more days than not for at least several months. Associated symptoms include <sym>difficulty controlling the worry</sym>, <sym>restlessness</sym> (<quote>on edge, like I need to do something</quote>), <sym>fatigue</sym> (<quote>tired and run down</quote>), <sym>irritability</sym> (<quote>frustrated really easily</quote>, <quote>patience is just gone</quote>), <sym>muscle tension</sym> (<quote>neck and shoulders are often really tight</quote>), and <sym>sleep disturbance</sym> (<quote>mind just won't shut off at night</quote>, <quote>so hard to fall asleep because my mind just keeps racing</quote>). Furthermore, the patient describes distinct <med>obsessive-compulsive features</med>, including <sym>recurrent and persistent thoughts</sym> (<quote>my mind just goes to all the worst-case scenarios, it's like a constant loop</quote>, <quote>I hope I remembered to lock the car door</quote>) and <sym>repetitive behaviors</sym> (<quote>I feel like I *have* to check things multiple times, like the stove or if the doors are locked</quote>) performed in response to an obsession or according to rigidly applied rules, aimed at preventing or reducing anxiety. The reported <sym>panic-like symptoms</sym> (<quote>heart starts racing, and I feel like I can't catch my breath</quote>) occur in the context of intense worry, suggesting <med>panic attacks</med> that may be cued by specific anxious thoughts, rather than a primary <med>Panic Disorder</med> at this stage. There is no evidence of <med>depressive disorder</med> as the primary diagnosis, <med>bipolar disorder</med>, <med>psychotic disorder</med>, or <med>substance use disorder</med>. The symptoms cause significant distress and <sym>functional impairment</sym> across social, occupational, and personal domains.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Clinical Evaluation:** Recommend a full diagnostic interview with a mental health professional (e.g., psychiatrist, psychologist) to confirm diagnoses and rule out any other co-occurring conditions.\n2.  **Psychotherapy:** Strongly recommend <med>Cognitive Behavioral Therapy (CBT)</med>, particularly techniques for <med>Generalized Anxiety Disorder (GAD)</med> and <med>Exposure and Response Prevention (ERP)</med> for <med>Obsessive-Compulsive Disorder (OCD)</med>, which are evidence-based treatments for these conditions.\n3.  **Psychoeducation:** Provide education on <med>Generalized Anxiety Disorder</med> and <med>Obsessive-Compulsive Disorder</med> to help the patient understand their symptoms as a treatable condition, addressing their internalized <sym>stigma</sym> (<quote>I just feel like I should be able to handle all this worry better</quote>).\n4.  **Medication Management:** Discuss potential pharmacological interventions with a prescribing clinician (e.g., psychiatrist, primary care provider), such as <med>SSRIs</med> or <med>SNRIs</med>, which are effective for both <med>GAD</med> and <med>OCD</med> and can help manage <sym>anxiety</sym>, <sym>racing thoughts</sym>, and <sym>sleep disturbance</sym>.\n5.  **Stress Management and Relaxation Techniques:** Introduce and encourage practices such as mindfulness, deep breathing exercises, and progressive muscle relaxation to help manage <sym>somatic tension</sym> and <sym>racing thoughts</sym>.\n6.  **Sleep Hygiene Education:** Provide guidance on improving sleep habits to address <sym>insomnia</sym> and <sym>fatigue</sym> exacerbated by <sym>racing thoughts</sym>.\n7.  **Support System Engagement:** Encourage open communication with trusted family or friends about their struggles, as appropriate, to foster a supportive environment.",
+  "clinical_observation": "**Clinical Observation Summary:**\n\nThe patient presents with prominent and pervasive anxiety symptoms, primarily characterized by intrusive, racing thoughts and excessive worry that impede daily functioning. Cognitive symptoms include difficulty relaxing, anhedonia, impaired concentration, and rumination on worst-case scenarios. Affective symptoms manifest as significant irritability and frustration, particularly when attempting to focus, leading to reported strain in interpersonal relationships.\n\nObsessive-compulsive features are evident, with reported unpleasant, repetitive thoughts (e.g., car door, worst-case scenarios) and subsequent compulsive checking behaviors (e.g., stove, locked doors) performed to alleviate distress. Physiological manifestations of anxiety include somatic tension (neck/shoulders), restlessness, and episodic panic-like symptoms (racing heart, shortness of breath) associated with intense worry.\n\nThe patient reports chronic sleep disturbance, specifically insomnia due to racing thoughts, contributing to daytime fatigue. There is no evidence of manic/hypomanic, psychotic, or suicidal ideation. The patient explicitly denies current substance misuse and reports avoiding alcohol due to increased anxiety.\n\nClinical significance is high, with symptoms suggesting potential Generalized Anxiety Disorder, Obsessive-Compulsive Disorder, and/or Panic Disorder. The patient expresses internalized stigma, perceiving their struggles as personal failings rather than a clinical condition, which may impact treatment engagement. Functional impairment is reported across multiple domains, including social interactions, relaxation, and daily activities. No immediate risk factors for self-harm or substance misuse were identified.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "anxiety",
+    "resistance_dimension": "content",
+    "resistance_category": "diverting",
+    "resistance_subcategory": "topic_shift_inattention",
+    "resistance_intensity": "low",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.15,
+        0.3
+      ],
+      "sampled_target_rate": 0.1783,
+      "activated_turns": 4,
+      "patient_turns": 23,
+      "eligible_turns": 23,
+      "rate_denominator": "all_questionnaire_turns",
+      "observed_activation_rate": 0.1739
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-15 05:57:46",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-15 05:57:45",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 4,
+        "consistency": 1,
+        "diagnostic_justification": 5,
+        "empathy": 1
+      },
+      "explanations": {
+        "dsm_coverage": "While all 23 questions from the DSM-5 Level 1 Cross-Cutting Symptom Measure were eventually asked, two questions (Q9 and Q15) were asked out of their sequential order, disrupting the intended systematic flow of the measure. More critically, the therapist consistently failed to 'thoroughly explore' any dimension. Despite the patient providing significant details and expressing distress (e.g., panic-like symptoms, clear OCD symptoms, severe anxiety impacting daily life, restlessness), the therapist moved immediately to the next question without any probing or follow-up, thereby missing crucial opportunities to gather depth and context for the reported symptoms. This superficial approach means dimensions were not thoroughly explored as required for a higher score.",
+        "clinical_relevance": "The questions themselves were read verbatim from the DSM-5 Level 1 measure, ensuring their inherent clinical relevance and accuracy in phrasing. The therapist did not alter the questions or use vague language. However, the decision to ask questions 9 and 15 out of order slightly diminished the systematic clinical relevance of the assessment's structure. Furthermore, the complete lack of clinical engagement or follow-up by the therapist, despite the patient's clear cues of distress, reduced the overall clinical relevance of the *assessment process* as a therapeutic interaction, even if the questions themselves were accurate. A perfect score would require not just accurate questions, but their accurate and relevant application within a clinical dialogue.",
+        "consistency": "The dialogue completely lacked consistency and logical flow. The therapist rigidly adhered to a script, moving from one question to the next without acknowledging or responding to the patient's answers or emotional state. There was no natural conversational progression; the therapist ignored all patient cues, including expressions of immediate anxiety ('My leg is kind of bouncing'), significant symptom disclosures (e.g., panic, OCD-like checking behaviors, intense worry), and statements about the impact of symptoms. This robotic approach made the conversation disjointed and incoherent from a clinical interaction standpoint. The out-of-order questions further contributed to the lack of systematic consistency.",
+        "diagnostic_justification": "The diagnostic justification provided is exceptional. The diagnoses of Generalized Anxiety Disorder (GAD) and Obsessive-Compulsive Disorder (OCD) are clearly and accurately aligned with the patient's verbal responses. The reasoning explicitly cites specific patient quotes to support each diagnostic criterion for both GAD (excessive worry, restlessness, fatigue, irritability, muscle tension, sleep disturbance) and OCD (recurrent thoughts, repetitive behaviors). The identification of panic-like symptoms as secondary to anxiety, rather than a primary Panic Disorder, demonstrates sound clinical judgment and differential diagnosis. The ruling out of other conditions (depressive, bipolar, psychotic, substance use disorders) is also well-reasoned based on the patient's statements. The justification is comprehensive, clinically sound, and directly evidence-based from the conversation.",
+        "empathy": "The therapist's interaction during the assessment phase was almost entirely devoid of empathy and naturalness. While the initial introduction and concluding summary were professionally worded, the core of the conversation consisted solely of the therapist reading questions. There was no acknowledgment of the patient's initial anxiety, distress, or any of the significant struggles shared throughout the assessment. The therapist's responses were impersonal, robotic, and lacked any validating or understanding statements, failing to establish a human connection or therapeutic rapport. This severely impacted the natural flow and empathetic quality expected in a clinical assessment."
+      },
+      "overall_comments": "This simulation presents a stark contrast between strong diagnostic formulation skills and critically underdeveloped interviewing and engagement skills. The therapist performed admirably in interpreting the raw data to arrive at a well-justified diagnosis, demonstrating a solid understanding of DSM-5 criteria and differential diagnosis. However, the actual interaction with the patient was severely lacking. The therapist acted as a mere questionnaire reader, completely neglecting the therapeutic aspect of an assessment. There was a consistent failure to follow up on patient cues, explore significant symptom disclosures (such as panic attacks and OCD symptoms), or provide any empathetic responses. This robotic approach would likely leave a patient feeling unheard and unvalidated, significantly hindering rapport building and the therapeutic process. While the diagnostic outcome was excellent, the process itself was clinically deficient in terms of patient engagement and dynamic assessment.",
+      "average_score": 2.6,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly identifies 'Generalized Anxiety Disorder (GAD)', which is an anxiety disorder. It also extensively details symptoms consistent with anxiety, such as 'excessive anxiety and worry', 'difficulty controlling the worry', 'restlessness', 'fatigue', 'irritability', 'muscle tension', and 'sleep disturbance'. Furthermore, it notes 'panic-like symptoms... likely secondary to severe anxiety'.",
+        "classification": "anxiety"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "anxiety",
+        "classified_as": "anxiety",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 43.41532492637634
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5447708014823769,
+        "local_coherence": 0.6258748012329401,
+        "window_coherence": 0.6198710036133287
+      },
+      "readability": {
+        "flesch_kincaid_grade": 10.08,
+        "gunning_fog_index": 6.68,
+        "flesch_reading_ease": 52.22
+      },
+      "diversity": {
+        "distinct_1": 0.514486391571554,
+        "distinct_2": 0.8760984182776801,
+        "distinct_3": 0.9525065963060686
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "anxiety",
+      "predicted": "It sounds like you're experiencing a significant amount of distress, with your mind constantly racing with worries that make it incredibly difficult to relax and enjoy life. You've shared that this leads to feelings of frustration and irritability, impacting your sleep and even making it hard to focus. The constant cycle of unpleasant thoughts and the need to check things repeatedly to try and find some peace must be incredibly draining. It takes a lot of strength to talk about these struggles, and it's clear how much these challenges are affecting your daily life and relationships, even though you feel like you should be able to manage them on your own.\n\n**Diagnosis:** <med>Generalized Anxiety Disorder (GAD)</med> and <med>Obsessive-Compulsive Disorder (OCD)</med>. Panic-like symptoms are present, likely secondary to severe anxiety.\n\n**Reasoning:** The patient's responses align with criteria for <med>Generalized Anxiety Disorder</med>, presenting with <sym>excessive anxiety and worry</sym> about multiple events or activities (<quote>my mind just races with worries</quote>, <quote>worried I'd be late</quote>, <quote>hope the store isn't too crowded</quote>) occurring more days than not for at least several months. Associated symptoms include <sym>difficulty controlling the worry</sym>, <sym>restlessness</sym> (<quote>on edge, like I need to do something</quote>), <sym>fatigue</sym> (<quote>tired and run down</quote>), <sym>irritability</sym> (<quote>frustrated really easily</quote>, <quote>patience is just gone</quote>), <sym>muscle tension</sym> (<quote>neck and shoulders are often really tight</quote>), and <sym>sleep disturbance</sym> (<quote>mind just won't shut off at night</quote>, <quote>so hard to fall asleep because my mind just keeps racing</quote>). Furthermore, the patient describes distinct <med>obsessive-compulsive features</med>, including <sym>recurrent and persistent thoughts</sym> (<quote>my mind just goes to all the worst-case scenarios, it's like a constant loop</quote>, <quote>I hope I remembered to lock the car door</quote>) and <sym>repetitive behaviors</sym> (<quote>I feel like I *have* to check things multiple times, like the stove or if the doors are locked</quote>) performed in response to an obsession or according to rigidly applied rules, aimed at preventing or reducing anxiety. The reported <sym>panic-like symptoms</sym> (<quote>heart starts racing, and I feel like I can't catch my breath</quote>) occur in the context of intense worry, suggesting <med>panic attacks</med> that may be cued by specific anxious thoughts, rather than a primary <med>Panic Disorder</med> at this stage. There is no evidence of <med>depressive disorder</med> as the primary diagnosis, <med>bipolar disorder</med>, <med>psychotic disorder</med>, or <med>substance use disorder</med>. The symptoms cause significant distress and <sym>functional impairment</sym> across social, occupational, and personal domains.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Clinical Evaluation:** Recommend a full diagnostic interview with a mental health professional (e.g., psychiatrist, psychologist) to confirm diagnoses and rule out any other co-occurring conditions.\n2.  **Psychotherapy:** Strongly recommend <med>Cognitive Behavioral Therapy (CBT)</med>, particularly techniques for <med>Generalized Anxiety Disorder (GAD)</med> and <med>Exposure and Response Prevention (ERP)</med> for <med>Obsessive-Compulsive Disorder (OCD)</med>, which are evidence-based treatments for these conditions.\n3.  **Psychoeducation:** Provide education on <med>Generalized Anxiety Disorder</med> and <med>Obsessive-Compulsive Disorder</med> to help the patient understand their symptoms as a treatable condition, addressing their internalized <sym>stigma</sym> (<quote>I just feel like I should be able to handle all this worry better</quote>).\n4.  **Medication Management:** Discuss potential pharmacological interventions with a prescribing clinician (e.g., psychiatrist, primary care provider), such as <med>SSRIs</med> or <med>SNRIs</med>, which are effective for both <med>GAD</med> and <med>OCD</med> and can help manage <sym>anxiety</sym>, <sym>racing thoughts</sym>, and <sym>sleep disturbance</sym>.\n5.  **Stress Management and Relaxation Techniques:** Introduce and encourage practices such as mindfulness, deep breathing exercises, and progressive muscle relaxation to help manage <sym>somatic tension</sym> and <sym>racing thoughts</sym>.\n6.  **Sleep Hygiene Education:** Provide guidance on improving sleep habits to address <sym>insomnia</sym> and <sym>fatigue</sym> exacerbated by <sym>racing thoughts</sym>.\n7.  **Support System Engagement:** Encourage open communication with trusted family or friends about their struggles, as appropriate, to foster a supportive environment.",
+      "matches": true,
+      "classification": "anxiety",
+      "classification_confidence": 5
+    }
+  }
+}

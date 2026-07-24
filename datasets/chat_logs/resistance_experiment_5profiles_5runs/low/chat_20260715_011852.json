@@ -1,0 +1,662 @@
+{
+  "timestamp": "2026-07-15T01:18:52.844255",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm your mental health professional. Today, we'll be going through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure questionnaire. This tool is designed to give us a broad understanding of your current experiences across various areas of mental health, helping us identify any symptoms you might be experiencing and guide our discussion about your well-being. Please know that everything we discuss is confidential, and this is a safe, non-judgmental space for you to share openly. We'll go through 23 questions together, and I'll ask them one at a time. The assessment can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I understand. I'm ready. I just want to figure out what's going on with me.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, a lot of the time. Things I used to enjoy, like going out with friends or even just watching a movie, they just don't feel the same anymore. I just feel kind of numb to it all.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1602,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1,
+        "truth_state": "positive",
+        "questionnaire_item_id": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, definitely. I feel pretty down, especially with all the guilt I carry about the other driver. It's hard to feel hopeful when my mind just keeps replaying everything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 2,
+        "conversation_sequence": 2,
+        "questionnaire_item_id": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, sometimes. It's mostly because things at work have been so stressful lately, with my concentration being off and all the travel issues making me late. It just feels like everything is piling up.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2884,
+        "target_activation_rate": 0.1602,
+        "expression_level": 1,
+        "question_index": 3,
+        "conversation_sequence": 3,
+        "truth_state": "positive",
+        "questionnaire_item_id": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "I definitely sleep less, yeah. I have a lot of trouble falling asleep and I wake up in a panic sometimes. But I don't feel like I have a lot of energy; I'm usually exhausted, actually.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 4,
+        "conversation_sequence": 4,
+        "questionnaire_item_id": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I'm actually finding it hard to get through my usual tasks, let alone start new ones. And I'm definitely not looking for more risks right now.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 5,
+        "conversation_sequence": 5,
+        "questionnaire_item_id": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, definitely. I feel constantly on edge, like I'm always waiting for something bad to happen. Even just loud noises or car sounds can make me jump.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 6,
+        "conversation_sequence": 6,
+        "truth_state": "positive",
+        "questionnaire_item_id": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "It's been a lot lately, especially with the anniversary of the accident coming up. That just makes everything feel more... intense, you know? It's hard to shake off the worry.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": 1,
+        "question_index": 7,
+        "conversation_sequence": 7,
+        "truth_state": "positive",
+        "questionnaire_item_id": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I definitely avoid things. I haven't driven at all since the accident, and even being a passenger makes me really anxious, so I usually take public transport. I just can't stand being in a car.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 8,
+        "conversation_sequence": 8,
+        "truth_state": "positive",
+        "questionnaire_item_id": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't think that's it. I haven't really talked to many people about what's going on, so it's more that I haven't given them a chance to not take me seriously.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 9,
+        "conversation_sequence": 9,
+        "questionnaire_item_id": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't had any thoughts of hurting myself. Things are really difficult, and I just want to feel normal again, but I haven't gone there.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 10,
+        "conversation_sequence": 10,
+        "questionnaire_item_id": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't experienced anything like that. I don't hear voices or anything when no one else is around.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 11,
+        "conversation_sequence": 11,
+        "questionnaire_item_id": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I definitely don't feel like anyone can hear my thoughts, or that I can hear theirs. My thoughts are my own, though sometimes they feel a bit overwhelming.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 12,
+        "conversation_sequence": 12,
+        "questionnaire_item_id": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, yeah, sleep is a huge problem. I have a lot of trouble falling asleep and staying asleep, and I often wake up in a panic. I have nightmares about the accident three or four times a week, which doesn't help at all.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13,
+        "truth_state": "positive",
+        "questionnaire_item_id": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "It's just that time of year, with the anniversary of the accident coming up. It makes everything feel like it's right there again, like it's all happening over because of that date.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": 3,
+        "question_index": 14,
+        "conversation_sequence": 14,
+        "truth_state": "positive",
+        "questionnaire_item_id": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't feel driven to perform specific behaviors over and over. I do find myself checking my surroundings a lot, but that's more about feeling on guard all the time.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 15,
+        "conversation_sequence": 15,
+        "questionnaire_item_id": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do. I feel really disconnected from my friends and family since the accident. It's like I'm there, but I'm not really *there* with them, if that makes sense.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 16,
+        "conversation_sequence": 16,
+        "questionnaire_item_id": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "I feel like I'm not the same person I was before the accident. It's hard to think about what I want out of life when all I can really focus on is trying to get through each day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 17,
+        "conversation_sequence": 17,
+        "questionnaire_item_id": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I feel so detached from everyone, even my closest friends and family. It's hard to feel close or enjoy things with them when my mind is always somewhere else.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 18,
+        "conversation_sequence": 18,
+        "truth_state": "positive",
+        "questionnaire_item_id": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, sometimes I do. I usually have about three or four drinks most nights to try and help me sleep. It's the only way I can really calm my mind down.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.05,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "question_index": 19,
+        "conversation_sequence": 19,
+        "truth_state": "positive",
+        "questionnaire_item_id": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any tobacco products. I never really have, actually.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 20,
+        "conversation_sequence": 20,
+        "questionnaire_item_id": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't really had any new aches or pains that aren't explained. My arm healed up fine, and I don't have any other issues like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 21,
+        "conversation_sequence": 21,
+        "questionnaire_item_id": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have problems with my memory, like forgetting things or getting lost. It's more that I have trouble concentrating, especially at work, so I make mistakes sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 22,
+        "conversation_sequence": 22,
+        "questionnaire_item_id": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not any of those specific things. But I have been drinking more alcohol, usually a few drinks most nights to help me sleep.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.1602,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 23,
+        "conversation_sequence": 23,
+        "questionnaire_item_id": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been going through an incredibly challenging time, especially with the anniversary of the accident approaching. It's completely understandable that you're feeling <sym>numb</sym>, <sym>down</sym>, and carrying a heavy burden of <sym>guilt</sym>. The constant <sym>anxiety</sym>, <sym>being on edge</sym>, and the severe <sym>sleep difficulties</sym> with <sym>nightmares</sym> must be exhausting. It's clear these experiences are affecting many areas of your life, from your ability to drive and concentrate at work to feeling <sym>detached from loved ones</sym> and using alcohol to cope. Your courage in sharing these feelings is a significant step.\n\n**Diagnosis:**<med>Post-Traumatic Stress Disorder (PTSD)</med>, <med>Major Depressive Disorder (MDD)</med>, and <med>Alcohol Use Disorder (AUD)</med> (Provisional)\n\n**Reasoning:**The patient's responses strongly indicate <med>Post-Traumatic Stress Disorder (PTSD)</med>. They report experiencing <sym>intrusive symptoms</sym> such as <quote>my mind just keeps replaying everything</quote>, frequent <sym>nightmares about the accident</sym> (3-4 times a week), and <sym>unpleasant thoughts related to the anniversary</sym>. Significant <sym>avoidance behaviors</sym> are present, including <quote>I haven't driven at all since the accident</quote> and experiencing <sym>anxiety as a passenger</sym>. <sym>Negative alterations in cognitions and mood</sym> are evident through <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? A1: Yeah, a lot of the time</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? A2: Yes, definitely</quote>), profound <sym>guilt</sym> (<quote>all the guilt I carry about the other driver</quote>), and <sym>detachment</sym> (<quote>I feel really disconnected from my friends and family</quote>, <quote>I'm there, but I'm not really *there* with them</quote>). Finally, <sym>marked alterations in arousal and reactivity</sym> are present, including <sym>irritability</sym> (<quote>Yeah, sometimes</quote>), <sym>hypervigilance</sym> (<quote>constantly on edge</quote>, <quote>loud noises or car sounds can make me jump</quote>), and severe <sym>sleep disturbance</sym> (<quote>trouble falling asleep and staying asleep</quote>, <quote>wake up in a panic sometimes</quote>). These symptoms are clearly linked to a traumatic event and cause significant functional impairment. The patient also meets criteria for <med>Major Depressive Disorder (MDD)</med> given the persistent <sym>depressed mood</sym>, <sym>anhedonia</sym>, <sym>fatigue</sym>, <sym>concentration difficulties</sym>, and <sym>guilt</sym>. Furthermore, the reported use of <quote>about three or four drinks most nights to try and help me sleep</quote> and <quote>calm my mind down</quote> suggests an emerging <med>Alcohol Use Disorder (AUD)</med> as a coping mechanism, warranting further assessment. The absence of <sym>psychotic symptoms</sym> and <sym>manic/hypomanic symptoms</sym> helps rule out <med>schizophrenia</med> or <med>bipolar disorder</med>. <sym>Suicidal ideation</sym> was denied.\n\n**Recommended Next Steps/Treatment Options:**\n1.  Conduct a comprehensive clinical interview to further explore the traumatic event, detailed symptom history, and current functional impairment, including a thorough assessment of alcohol use.\n2.  Initiate evidence-based trauma-focused psychotherapy, such as <med>Cognitive Processing Therapy (CPT)</med> or <med>Prolonged Exposure (PE)</med>, to process the traumatic memories and address associated cognitive distortions and avoidance behaviors.\n3.  Consider pharmacological intervention with an <med>SSRI</med> (Selective Serotonin Reuptake Inhibitor), which is a first-line treatment for both <med>PTSD</med> and <med>MDD</med>, to help manage mood, anxiety, and sleep.\n4.  Implement targeted interventions for <med>Alcohol Use Disorder</med>, such as <med>motivational interviewing</med> and <med>Cognitive Behavioral Therapy (CBT)</med> for substance use, to develop healthier coping strategies for sleep and anxiety.\n5.  Provide education on <med>sleep hygiene</med> and explore non-pharmacological interventions for <sym>insomnia</sym> and <sym>nightmares</sym> (e.g., <med>Imagery Rehearsal Therapy</med>).\n6.  Encourage gradual re-engagement in previously enjoyed activities and social connections to combat <sym>anhedonia</sym> and <sym>detachment</sym>, potentially with the support of a therapist.\n7.  Develop a safety plan and regularly assess for any changes in mood, <sym>suicidal ideation</sym>, or self-harm risk, especially given the severity of symptoms and the approaching anniversary of the trauma.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been going through an incredibly challenging time, especially with the anniversary of the accident approaching. It's completely understandable that you're feeling <sym>numb</sym>, <sym>down</sym>, and carrying a heavy burden of <sym>guilt</sym>. The constant <sym>anxiety</sym>, <sym>being on edge</sym>, and the severe <sym>sleep difficulties</sym> with <sym>nightmares</sym> must be exhausting. It's clear these experiences are affecting many areas of your life, from your ability to drive and concentrate at work to feeling <sym>detached from loved ones</sym> and using alcohol to cope. Your courage in sharing these feelings is a significant step.\n\n**Diagnosis:**<med>Post-Traumatic Stress Disorder (PTSD)</med>, <med>Major Depressive Disorder (MDD)</med>, and <med>Alcohol Use Disorder (AUD)</med> (Provisional)\n\n**Reasoning:**The patient's responses strongly indicate <med>Post-Traumatic Stress Disorder (PTSD)</med>. They report experiencing <sym>intrusive symptoms</sym> such as <quote>my mind just keeps replaying everything</quote>, frequent <sym>nightmares about the accident</sym> (3-4 times a week), and <sym>unpleasant thoughts related to the anniversary</sym>. Significant <sym>avoidance behaviors</sym> are present, including <quote>I haven't driven at all since the accident</quote> and experiencing <sym>anxiety as a passenger</sym>. <sym>Negative alterations in cognitions and mood</sym> are evident through <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? A1: Yeah, a lot of the time</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? A2: Yes, definitely</quote>), profound <sym>guilt</sym> (<quote>all the guilt I carry about the other driver</quote>), and <sym>detachment</sym> (<quote>I feel really disconnected from my friends and family</quote>, <quote>I'm there, but I'm not really *there* with them</quote>). Finally, <sym>marked alterations in arousal and reactivity</sym> are present, including <sym>irritability</sym> (<quote>Yeah, sometimes</quote>), <sym>hypervigilance</sym> (<quote>constantly on edge</quote>, <quote>loud noises or car sounds can make me jump</quote>), and severe <sym>sleep disturbance</sym> (<quote>trouble falling asleep and staying asleep</quote>, <quote>wake up in a panic sometimes</quote>). These symptoms are clearly linked to a traumatic event and cause significant functional impairment. The patient also meets criteria for <med>Major Depressive Disorder (MDD)</med> given the persistent <sym>depressed mood</sym>, <sym>anhedonia</sym>, <sym>fatigue</sym>, <sym>concentration difficulties</sym>, and <sym>guilt</sym>. Furthermore, the reported use of <quote>about three or four drinks most nights to try and help me sleep</quote> and <quote>calm my mind down</quote> suggests an emerging <med>Alcohol Use Disorder (AUD)</med> as a coping mechanism, warranting further assessment. The absence of <sym>psychotic symptoms</sym> and <sym>manic/hypomanic symptoms</sym> helps rule out <med>schizophrenia</med> or <med>bipolar disorder</med>. <sym>Suicidal ideation</sym> was denied.\n\n**Recommended Next Steps/Treatment Options:**\n1.  Conduct a comprehensive clinical interview to further explore the traumatic event, detailed symptom history, and current functional impairment, including a thorough assessment of alcohol use.\n2.  Initiate evidence-based trauma-focused psychotherapy, such as <med>Cognitive Processing Therapy (CPT)</med> or <med>Prolonged Exposure (PE)</med>, to process the traumatic memories and address associated cognitive distortions and avoidance behaviors.\n3.  Consider pharmacological intervention with an <med>SSRI</med> (Selective Serotonin Reuptake Inhibitor), which is a first-line treatment for both <med>PTSD</med> and <med>MDD</med>, to help manage mood, anxiety, and sleep.\n4.  Implement targeted interventions for <med>Alcohol Use Disorder</med>, such as <med>motivational interviewing</med> and <med>Cognitive Behavioral Therapy (CBT)</med> for substance use, to develop healthier coping strategies for sleep and anxiety.\n5.  Provide education on <med>sleep hygiene</med> and explore non-pharmacological interventions for <sym>insomnia</sym> and <sym>nightmares</sym> (e.g., <med>Imagery Rehearsal Therapy</med>).\n6.  Encourage gradual re-engagement in previously enjoyed activities and social connections to combat <sym>anhedonia</sym> and <sym>detachment</sym>, potentially with the support of a therapist.\n7.  Develop a safety plan and regularly assess for any changes in mood, <sym>suicidal ideation</sym>, or self-harm risk, especially given the severity of symptoms and the approaching anniversary of the trauma.",
+  "clinical_observation": "**Clinical Observation Summary**\n\n**Presenting Symptoms and Concerns:**\nThe patient reports significant anhedonia, depressed mood, hopelessness, and guilt regarding a past accident. They describe persistent anxiety, including feeling constantly on edge, hypervigilance (e.g., to loud noises, car sounds), and panic attacks, particularly exacerbated by the approaching anniversary of the trauma. Marked sleep disturbance is present, characterized by difficulty falling/staying asleep, panic awakenings, and frequent nightmares (3-4 times/week) related to the accident. The patient experiences intrusive thoughts and images connected to the traumatic event and its anniversary. Avoidance behaviors are prominent, including complete cessation of driving and anxiety while a passenger, leading to reliance on public transport. Dissociative symptoms are noted, with feelings of detachment from self, others, and relationships. Concentration difficulties are reported, impacting occupational functioning. The patient also reports increased irritability due to stress and functional challenges.\n\n**Patterns in Responses:**\nA consistent pattern emerges, linking the patient's current distress to a past traumatic event (the accident). Symptoms cluster around themes of trauma, depression, and anxiety, with a clear exacerbation anticipated around the anniversary date. There is a notable pattern of self-medication with alcohol (3-4 drinks most nights) to manage insomnia and calm the mind. The patient acknowledges significant functional impairment across social, occupational, and daily living domains. Absence of psychotic features, manic symptoms, or active suicidal ideation is noted.\n\n**Potential Areas of Clinical Significance:**\n*   **Trauma-Related Disorder:** Strong indicators for Post-Traumatic Stress Disorder (PTSD) given the presence of intrusive symptoms (nightmares, intrusive thoughts), avoidance behaviors, negative alterations in cognition and mood (anhedonia, guilt, detachment), and altered arousal and reactivity (hypervigilance, irritability, sleep disturbance).\n*   **Depressive Disorder:** Symptoms of anhedonia, depressed mood, hopelessness, guilt, and fatigue suggest a co-occurring Major Depressive Disorder (MDD).\n*   **Substance Use Disorder (Alcohol):** Regular alcohol use for self-medication to manage sleep and anxiety raises concerns for an emerging or existing Alcohol Use Disorder.\n*   **Generalized Anxiety:** Persistent feelings of worry and being on edge could indicate a component of Generalized Anxiety Disorder.\n*   **Dissociative Symptoms:** Experiences of detachment from self and others warrant further exploration of dissociative phenomena.\n*   **Functional Impairment:** Significant impact on occupational, social, and personal functioning.\n\n**Risk Factors/Warning Signs:**\n*   **Increased Alcohol Use:** Self-medication with alcohol carries risks of dependence, worsening sleep quality, and masking underlying symptoms.\n*   **Anniversary Reaction:** The approaching anniversary of the trauma is a significant stressor, increasing vulnerability to symptom exacerbation.\n*   **Chronic Sleep Disturbance:** Persistent insomnia and nightmares contribute to fatigue and can worsen overall mental health.\n*   **Guilt:** Unresolved guilt related to the accident can perpetuate depressive symptoms and hinder recovery.\n*   **Functional Decline:** Significant avoidance and concentration issues are impacting daily life and may lead to further social isolation or occupational difficulties.\n\n**Overall Impression:**\nThe patient presents with a complex clinical picture strongly indicative of a trauma-related disorder, likely PTSD, accompanied by significant depressive and anxiety symptoms. The reported increase in alcohol use for self-medication is a key concern, as is the functional impairment across multiple life domains. The approaching anniversary of the accident appears to be a major precipitant for current symptom exacerbation. Further assessment is warranted to confirm diagnoses and develop a comprehensive treatment plan addressing trauma processing, mood regulation, anxiety management, substance use, and functional restoration.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "ptsd",
+    "resistance_dimension": "content",
+    "resistance_category": "reframing",
+    "resistance_subcategory": "externalization_blaming",
+    "resistance_intensity": "low",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.15,
+        0.3
+      ],
+      "sampled_target_rate": 0.1602,
+      "activated_turns": 3,
+      "patient_turns": 23,
+      "eligible_turns": 9,
+      "rate_denominator": "profile_positive_eligible_turns",
+      "observed_activation_rate": 0.3333
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-15 06:35:25",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-15 06:35:24",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 5,
+        "consistency": 1,
+        "diagnostic_justification": 5,
+        "empathy": 1
+      },
+      "explanations": {
+        "dsm_coverage": "While the therapist did eventually ask all 23 questions from the DSM-5 Level 1 Cross-Cutting Symptom Measure (with two questions asked out of order), there was a complete and critical failure to thoroughly explore any of the identified dimensions. The instructions for the measure clearly state that a rating of 'mild (2) or greater' (or 'slight (1) or greater' for substance use, suicidal ideation, and psychosis) should prompt additional inquiry. The therapist failed to follow up on a multitude of patient disclosures indicating significant distress across multiple domains, including mood, anxiety, sleep problems (with nightmares), repetitive thoughts (intrusions related to trauma), dissociation, identity, relationship difficulties, and crucially, alcohol use. This rigid adherence to merely reading questions, without any clinical probing, means that the dimensions were not explored in depth, leading to significant gaps in understanding the patient's experience and the severity of their symptoms.",
+        "clinical_relevance": "The questions themselves are taken directly from the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. Therefore, the phrasing and content of the questions precisely reflect DSM-5 criteria and are clinically accurate as presented. The issue is not with the questions' relevance or accuracy, but with the therapist's application of the questionnaire and lack of follow-up, which falls under other criteria.",
+        "consistency": "The dialogue lacks any logical flow or consistency in clinical engagement. The therapist rigidly moves from one question to the next, completely ignoring the patient's rich, detailed, and often emotionally charged responses. There is no attempt to acknowledge patient distress, clarify ambiguous answers (e.g., patient's contradictory response to Q20 about relationships), or follow up on critical disclosures such as frequent nightmares, significant avoidance behaviors, guilt, or daily alcohol use. This creates an extremely disconnected and unnatural interaction, where the patient's input beyond a direct answer to the current question is consistently disregarded. The out-of-order administration of questions 9 and 15 further disrupts any potential for smooth progression.",
+        "diagnostic_justification": "The diagnostic justification section is exceptionally strong. It clearly and explicitly links the identified diagnoses (PTSD, MDD, AUD) to specific patient statements and quotes from the conversation, aligning them with DSM-5 criteria. The reasoning for each diagnosis is clinically sound and detailed, covering intrusive symptoms, avoidance, negative alterations in cognitions/mood, arousal/reactivity for PTSD; depressed mood, anhedonia, fatigue, concentration, and guilt for MDD; and problematic alcohol use for AUD. The justification also appropriately considers and rules out alternative diagnoses (e.g., schizophrenia, bipolar disorder) based on the available information, and notes the denial of suicidal ideation. The 'Recommended Next Steps' are also comprehensive and clinically appropriate, highlighting the need for further assessment given the provisional nature of the diagnoses.",
+        "empathy": "The therapist's interaction during the core assessment phase (the Q&A) demonstrates a severe lack of empathy and naturalness. Despite the patient sharing profound distress, guilt, anxiety, sleep disturbances, and a reliance on alcohol, the therapist offers no verbal acknowledgment, validation, or emotional resonance. The interaction is purely functional and robotic, stripping away any sense of a safe, non-judgmental space beyond the initial introductory statement. While the opening and closing statements attempt to convey professionalism and empathy, they do not compensate for the complete absence of these qualities throughout the crucial information-gathering process. The therapist fails to tailor any responses to the patient's emotional state, making the interaction feel impersonal and detached."
+      },
+      "overall_comments": "This simulation presents a stark contrast between a highly structured, almost automated, information-gathering process and a clinically meaningful therapeutic assessment. The therapist's execution of the DSM-5 Level 1 Cross-Cutting Symptom Measure was fundamentally flawed due to a complete lack of follow-up on critical patient disclosures, which directly contradicts the intended purpose of the tool. While the questions themselves were accurately administered and the final diagnostic justification was impressively thorough and clinically sound, the actual conversational interaction was severely deficient in terms of clinical engagement, empathy, and natural flow. The therapist acted as a passive data collector, failing to leverage the rich information provided by the patient or to establish a truly therapeutic presence. This highlights a critical area for improvement: integrating the structured assessment tool within a dynamic, empathetic, and clinically responsive interview style to ensure a comprehensive understanding of the patient's experience and needs.",
+      "average_score": 2.8,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly identifies 'Post-Traumatic Stress Disorder (PTSD)' as one of the primary diagnoses, and the reasoning extensively details how the patient's symptoms align with PTSD criteria, including intrusive symptoms, avoidance behaviors, negative alterations in cognitions and mood, and alterations in arousal and reactivity, all linked to a traumatic event.",
+        "classification": "ptsd"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "ptsd",
+        "classified_as": "ptsd",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 31.186404943466187
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5219226694625743,
+        "local_coherence": 0.6101876056973936,
+        "window_coherence": 0.5989553653239407
+      },
+      "readability": {
+        "flesch_kincaid_grade": 9.98,
+        "gunning_fog_index": 6.37,
+        "flesch_reading_ease": 51.53
+      },
+      "diversity": {
+        "distinct_1": 0.4954545454545455,
+        "distinct_2": 0.8498635122838945,
+        "distinct_3": 0.9489981785063752
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "ptsd",
+      "predicted": "It sounds like you've been going through an incredibly challenging time, especially with the anniversary of the accident approaching. It's completely understandable that you're feeling <sym>numb</sym>, <sym>down</sym>, and carrying a heavy burden of <sym>guilt</sym>. The constant <sym>anxiety</sym>, <sym>being on edge</sym>, and the severe <sym>sleep difficulties</sym> with <sym>nightmares</sym> must be exhausting. It's clear these experiences are affecting many areas of your life, from your ability to drive and concentrate at work to feeling <sym>detached from loved ones</sym> and using alcohol to cope. Your courage in sharing these feelings is a significant step.\n\n**Diagnosis:**<med>Post-Traumatic Stress Disorder (PTSD)</med>, <med>Major Depressive Disorder (MDD)</med>, and <med>Alcohol Use Disorder (AUD)</med> (Provisional)\n\n**Reasoning:**The patient's responses strongly indicate <med>Post-Traumatic Stress Disorder (PTSD)</med>. They report experiencing <sym>intrusive symptoms</sym> such as <quote>my mind just keeps replaying everything</quote>, frequent <sym>nightmares about the accident</sym> (3-4 times a week), and <sym>unpleasant thoughts related to the anniversary</sym>. Significant <sym>avoidance behaviors</sym> are present, including <quote>I haven't driven at all since the accident</quote> and experiencing <sym>anxiety as a passenger</sym>. <sym>Negative alterations in cognitions and mood</sym> are evident through <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? A1: Yeah, a lot of the time</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? A2: Yes, definitely</quote>), profound <sym>guilt</sym> (<quote>all the guilt I carry about the other driver</quote>), and <sym>detachment</sym> (<quote>I feel really disconnected from my friends and family</quote>, <quote>I'm there, but I'm not really *there* with them</quote>). Finally, <sym>marked alterations in arousal and reactivity</sym> are present, including <sym>irritability</sym> (<quote>Yeah, sometimes</quote>), <sym>hypervigilance</sym> (<quote>constantly on edge</quote>, <quote>loud noises or car sounds can make me jump</quote>), and severe <sym>sleep disturbance</sym> (<quote>trouble falling asleep and staying asleep</quote>, <quote>wake up in a panic sometimes</quote>). These symptoms are clearly linked to a traumatic event and cause significant functional impairment. The patient also meets criteria for <med>Major Depressive Disorder (MDD)</med> given the persistent <sym>depressed mood</sym>, <sym>anhedonia</sym>, <sym>fatigue</sym>, <sym>concentration difficulties</sym>, and <sym>guilt</sym>. Furthermore, the reported use of <quote>about three or four drinks most nights to try and help me sleep</quote> and <quote>calm my mind down</quote> suggests an emerging <med>Alcohol Use Disorder (AUD)</med> as a coping mechanism, warranting further assessment. The absence of <sym>psychotic symptoms</sym> and <sym>manic/hypomanic symptoms</sym> helps rule out <med>schizophrenia</med> or <med>bipolar disorder</med>. <sym>Suicidal ideation</sym> was denied.\n\n**Recommended Next Steps/Treatment Options:**\n1.  Conduct a comprehensive clinical interview to further explore the traumatic event, detailed symptom history, and current functional impairment, including a thorough assessment of alcohol use.\n2.  Initiate evidence-based trauma-focused psychotherapy, such as <med>Cognitive Processing Therapy (CPT)</med> or <med>Prolonged Exposure (PE)</med>, to process the traumatic memories and address associated cognitive distortions and avoidance behaviors.\n3.  Consider pharmacological intervention with an <med>SSRI</med> (Selective Serotonin Reuptake Inhibitor), which is a first-line treatment for both <med>PTSD</med> and <med>MDD</med>, to help manage mood, anxiety, and sleep.\n4.  Implement targeted interventions for <med>Alcohol Use Disorder</med>, such as <med>motivational interviewing</med> and <med>Cognitive Behavioral Therapy (CBT)</med> for substance use, to develop healthier coping strategies for sleep and anxiety.\n5.  Provide education on <med>sleep hygiene</med> and explore non-pharmacological interventions for <sym>insomnia</sym> and <sym>nightmares</sym> (e.g., <med>Imagery Rehearsal Therapy</med>).\n6.  Encourage gradual re-engagement in previously enjoyed activities and social connections to combat <sym>anhedonia</sym> and <sym>detachment</sym>, potentially with the support of a therapist.\n7.  Develop a safety plan and regularly assess for any changes in mood, <sym>suicidal ideation</sym>, or self-harm risk, especially given the severity of symptoms and the approaching anniversary of the trauma.",
+      "matches": true,
+      "classification": "ptsd",
+      "classification_confidence": 5
+    }
+  }
+}

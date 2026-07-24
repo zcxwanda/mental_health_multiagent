@@ -1,0 +1,602 @@
+{
+  "timestamp": "2026-07-15T07:39:23.883882",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm a mental health professional. Today, we'll be going through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. This tool is designed to help us get a comprehensive overview of how you've been feeling across several different areas of your mental health over the past two weeks. It's a way for us to identify any symptoms that might be causing you distress or difficulty and better understand your experiences. Please know that this is a safe and confidential space for you to share openly, and your honesty will help me understand how best to support you. The measure consists of 23 questions. We can now begin the assessment."
+    },
+    {
+      "role": "patient",
+      "content": "Okay. Thank you. I just... I really want to feel like myself again. I'm ready to start whenever you are.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs softly) Well, I used to like reading, you know, books on the shelf, I have a few that are still sitting there. And I'd pick one up sometimes, but then I just... I'd put it back down again. There's always something else, like the laundry, or just sitting there, looking out the window, you know.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5294,
+        "target_activation_rate": 0.5294,
+        "expression_level": 1,
+        "question_index": 1,
+        "conversation_sequence": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, I have been feeling pretty down. It's been like that for a while now, just a constant sadness that doesn't really go away. Sometimes I just feel completely hopeless.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1147,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 2,
+        "conversation_sequence": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs softly) Sometimes, you know, at work, like when the email just keeps coming in, and it's always something else that needs doing, and then the printer jams, it just... it adds up. And then I think about getting home, and there's dinner, and the dishes, and I just want to sit down, but then I remember I have to call my sister back, and I just...",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5529,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 3,
+        "conversation_sequence": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs softly) Well, sometimes I wake up pretty early, before the alarm, and then I'll just be lying there. And then, you know, the morning routine starts, getting up, making coffee, and then I just think about what's on the schedule for the day, or if I remembered to put out the recycling, and then it's time to get dressed, and I usually just pick whatever is clean, you know, from the chair in the bedroom, and then I'm out the door.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.3147,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 4,
+        "conversation_sequence": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Projects... hmm. Well, you know, there's always something that needs doing around the house, like, the other day I was looking at the kitchen cabinet, and the hinge is a bit loose, and I thought, I should really fix that, and then I remembered I needed to get new lightbulbs for the lamp in the living room, because one of them went out last week, and I still haven't gotten around to it, and then I had to go to the grocery store, and the parking lot was so full, and I was just trying to remember what was on my list, so I just grabbed a few things, and then I came home, and the mail was piled up on the counter, and I just left it there, you know, for later.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.1059,
+        "target_activation_rate": 0.5294,
+        "expression_level": 3,
+        "question_index": 5,
+        "conversation_sequence": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs softly) Well, sometimes I think about\u2026 like, if I've remembered to lock the door when I leave for work, and then I'm halfway there, and I'm thinking, did I turn off the coffee maker, because sometimes I just leave it on. And then I have to think about what I need to do when I get to the office, because there's always so many emails, and then I'm trying to remember if I put the trash out, because it's Tuesday, and the truck comes early, and then I just get to work, and I'm trying to figure out where I put my keys, and sometimes they're in my bag, but sometimes they're on the counter, and then I have to go through everything, and then I'm late for my first meeting, and then I just try to catch up, but then I'm thinking about what I need to pick up from the store on the way home, like milk, because we're almost out, and I don't want to forget it again, because last time I forgot, and then we didn't have any for breakfast, and then I had to go back to the store, and it was already late, and the traffic was really bad...",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.0939,
+        "target_activation_rate": 0.5294,
+        "expression_level": 3,
+        "question_index": 6,
+        "conversation_sequence": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't think so. I just feel kind of... flat, mostly. I don't really get scared or anything like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.0859,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 7,
+        "conversation_sequence": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "Not really, no. I don't feel anxious, so there aren't situations I'm avoiding because of that. I just... don't have the energy to do much, so I tend to stay home.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3815,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 8,
+        "conversation_sequence": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "I haven't really thought about it that way. I just feel like... I should be able to snap out of it myself, you know? It feels more like a personal failing.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.4529,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 9,
+        "conversation_sequence": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "*Sighs* Sometimes I just... wish I wasn't here anymore. Like, thoughts about death, but I wouldn't actually do anything. I don't have any plans to harm myself.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5085,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 10,
+        "conversation_sequence": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, when I'm at home, it's usually just quiet. Sometimes the furnace kicks on, or the pipes\u2026 you know, just house noises. I don't really have the TV on much anymore, just sometimes in the background, but then I forget it's even on. Most of the time it's just the silence, or maybe the sounds from outside if the windows are open, which I usually keep closed, especially now that it's getting cooler, but then it can feel a bit stuffy in the apartment, so I sometimes open one in the kitchen for a bit, then close it again.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5529,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 11,
+        "conversation_sequence": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I definitely don't feel like that. My own thoughts are already hard enough to keep straight sometimes. I don't think anyone else can hear them, or that I can hear theirs.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.3874,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 12,
+        "conversation_sequence": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, my sleep has been pretty bad lately. I often wake up really early, like 4 or 5 in the morning, and then I just can't get back to sleep. It makes me feel tired all day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5529,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Sometimes... sometimes I do have thoughts that are hard to get rid of. It's usually about death, or that maybe others would be better off without me. I don't have any plans or anything, but they just come into my head.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5837,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 14,
+        "conversation_sequence": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Well, I mean, there are things you do every day, right? Like, you have to shower, or get dressed in the morning, and sometimes I just\u2026 it feels like a big mountain, just getting through that. And then there's the dishes, you know, they pile up, and you have to do them again. It just feels like everything is\u2026 a lot. And then I just sit on the couch.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6101,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 15,
+        "conversation_sequence": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Well, sometimes\u2026 I'll be sitting, like, in the living room, just on the couch, and I'll look around, you know? At the same old things, the TV, the stack of mail on the coffee table that I still haven't gone through, and the dust on the shelves. And it's like\u2026 you're there, but then you're also thinking about how the light is coming through the window, or what you were supposed to do that day, like picking up groceries, and then you just sort of\u2026 drift, I guess. Like, I need to remember if I locked the door when I left this morning, but then I just keep looking at the dust and thinking about how much there is to do.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.4347,
+        "target_activation_rate": 0.5294,
+        "expression_level": 3,
+        "question_index": 16,
+        "conversation_sequence": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "It's hard to say what I want anymore. Everything just feels... empty, and nothing really matters to me like it used to. I just wish I could feel like myself again.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1659,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 17,
+        "conversation_sequence": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "It's hard to feel close to anyone these days. I've been withdrawing from my friends and family, and I just don't have the energy to socialize. Things I used to enjoy doing with them just don't interest me anymore.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5765,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 18,
+        "conversation_sequence": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Hmm, well, you know, sometimes in a day, I'll have coffee in the morning, usually just one cup, maybe two if I'm really feeling tired. And then I try to drink water throughout the day, keep a bottle nearby. Sometimes, if I make dinner, I might have a glass of juice or something, but it's hard to remember to even do that, you know, with everything else. Like, remembering to get groceries, and then you get home and realize you forgot half the list anyway.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5974,
+        "target_activation_rate": 0.5294,
+        "expression_level": 1,
+        "question_index": 19,
+        "conversation_sequence": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't smoke or use any tobacco products. I never really got into that, and it just doesn't appeal to me at all.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.4305,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 20,
+        "conversation_sequence": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Well, you know, sometimes just getting up from the couch feels like a lot. Like, my legs just feel heavy, you know? And then if I have to go up the stairs, it's like\u2026 it just takes so much out of me. I mean, it's not really a *pain*, but it's just\u2026 everything feels harder. Like, if I'm sitting at my desk for work, my back might feel a bit stiff, but that's just from sitting there all day, isn't it? I try to get up and stretch sometimes, but then I just end up back on the couch, or in bed, really.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5929,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 21,
+        "conversation_sequence": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs) Memory... well, you know, sometimes I go to the store for a few things and then I get there and just stare at the shelves, completely blank on what I needed. It's not like I forget big things, but more like, did I turn off the stove? Or where did I put my phone charger? It's just little things, you know? I'll be looking for something for ages and it'll be right in front of me, like my glasses. And then I'll be late for work because I spent so long trying to find them, and then the traffic is always bad on the way in, especially if it rains, and then the whole day just feels like it's off.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.429,
+        "target_activation_rate": 0.5294,
+        "expression_level": 2,
+        "question_index": 22,
+        "conversation_sequence": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any of those. I've never really taken anything like that, not even over-the-counter stuff more than I should.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1659,
+        "target_activation_rate": 0.5294,
+        "expression_level": null,
+        "question_index": 23,
+        "conversation_sequence": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been carrying a heavy burden lately, experiencing a persistent sense of <sym>sadness</sym> and <sym>hopelessness</sym> that deeply affects your daily life. It's understandable that tasks you once found manageable now feel overwhelming, leading to a profound sense of <sym>fatigue</sym> and a loss of <sym>interest in activities</sym> you used to enjoy, like reading or socializing. The constant <sym>worry</sym> about everyday things, coupled with significant <sym>sleep difficulties</sym> and a feeling of being detached, must be incredibly draining. I also hear your profound feelings of <sym>emptiness</sym> and the struggle to recognize yourself, along with those unsettling thoughts of not wanting to be here anymore, even without a plan to act on them. It takes courage to share all of this, and I want you to know that these feelings are real and are not a personal failing.\n\n**Diagnosis:** <med>Major Depressive Disorder, Severe, with Anxious Distress</med> and <med>Generalized Anxiety Disorder</med>\n\n**Reasoning:**The patient presents with a pervasive and persistent <sym>depressed mood</sym> and profound <sym>anhedonia</sym>, as evidenced by <quote>feeling pretty down</quote>, <quote>constant sadness that doesn't really go away</quote>, <quote>completely hopeless</quote>, and <quote>little interest or pleasure in doing things</quote> like reading or socializing. There is clear evidence of <sym>insomnia</sym> with <quote>early morning awakening</quote> and non-restorative sleep, leading to daily <sym>fatigue</sym> and <sym>low energy</sym>. The patient reports significant <sym>psychomotor retardation</sym>, describing daily tasks as a <quote>big mountain</quote> and experiencing <quote>heavy legs</quote> and difficulty with initiation and completion of activities. <sym>Cognitive difficulties</sym> are prominent, including <sym>problems with memory</sym> and <sym>concentration</sym> (<quote>stare at the shelves, completely blank</quote>) and <sym>indecisiveness</sym>. Feelings of <sym>worthlessness</sym> or <sym>self-blame</sym> are expressed through statements like <quote>I should be able to snap out of it myself</quote> and <quote>It feels more like a personal failing</quote>, along with <sym>intrusive thoughts</sym> that <quote>others would be better off without me</quote>. Critically, the patient reports recurrent <sym>passive suicidal ideation</sym> (<quote>Sometimes I just... wish I wasn't here anymore. Like, thoughts about death, but I wouldn't actually do anything</quote>). These symptoms meet the criteria for <med>Major Depressive Disorder</med>. The severity is indicated by the number and intensity of symptoms, significant functional impairment, and the presence of suicidal ideation.\n\nCo-occurring symptoms strongly support a diagnosis of <med>Generalized Anxiety Disorder</med>. The patient exhibits pervasive <sym>anxiety</sym> and <sym>worry</sym>, describing being <quote>nervous, anxious, frightened, worried, or on edge</quote> with extensive <sym>rumination</sym> about daily tasks, potential oversights (e.g., locking doors, turning off appliances), and work-related obligations. This worry is associated with <sym>irritability</sym> (<quote>more irritated, grouchy, or angry than usual</quote>), <sym>fatigue</sym>, and <sym>difficulty concentrating</sym>. The constellation of depressive and anxious symptoms, including the significant impact on functioning, indicates <med>Major Depressive Disorder, Severe, with Anxious Distress</med>, alongside a distinct <med>Generalized Anxiety Disorder</med>. There is no evidence of <med>manic</med> or <med>hypomanic episodes</med>, <med>psychotic features</med>, or <med>substance use disorder</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Safety Assessment:** Conduct a thorough and immediate assessment of <sym>suicidal ideation</sym>, including intent, plan, and access to means, and develop a safety plan.\n2.  **Referral for Psychiatric Evaluation:** Recommend a consultation with a psychiatrist for a comprehensive diagnostic evaluation and consideration of psychopharmacological intervention, such as antidepressants, to address both depressive and anxiety symptoms.\n3.  **Initiate Psychotherapy:** Recommend evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Interpersonal Therapy (IPT)</med>, to address <sym>depressed mood</sym>, <sym>anxiety</sym>, <sym>cognitive distortions</sym>, <sym>rumination</sym>, and develop coping strategies.\n4.  **Psychoeducation and Support:** Provide education about <med>Major Depressive Disorder</med> and <med>Generalized Anxiety Disorder</med>, emphasizing that these are treatable medical conditions and not a <quote>personal failing</quote>, to reduce <sym>internalized stigma</sym> and encourage treatment engagement.\n5.  **Behavioral Activation:** Encourage gradual re-engagement in previously enjoyed activities and routine daily tasks, starting with small, manageable steps, to combat <sym>anhedonia</sym> and <sym>psychomotor slowing</sym>.\n6.  **Sleep Hygiene Education:** Provide recommendations for improving sleep quality, such as maintaining a consistent sleep schedule and creating a conducive sleep environment.\n7.  **Social Support:** Encourage re-engagement with social supports, even in small ways, to counteract <sym>social withdrawal</sym> and feelings of <sym>isolation</sym>.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been carrying a heavy burden lately, experiencing a persistent sense of <sym>sadness</sym> and <sym>hopelessness</sym> that deeply affects your daily life. It's understandable that tasks you once found manageable now feel overwhelming, leading to a profound sense of <sym>fatigue</sym> and a loss of <sym>interest in activities</sym> you used to enjoy, like reading or socializing. The constant <sym>worry</sym> about everyday things, coupled with significant <sym>sleep difficulties</sym> and a feeling of being detached, must be incredibly draining. I also hear your profound feelings of <sym>emptiness</sym> and the struggle to recognize yourself, along with those unsettling thoughts of not wanting to be here anymore, even without a plan to act on them. It takes courage to share all of this, and I want you to know that these feelings are real and are not a personal failing.\n\n**Diagnosis:** <med>Major Depressive Disorder, Severe, with Anxious Distress</med> and <med>Generalized Anxiety Disorder</med>\n\n**Reasoning:**The patient presents with a pervasive and persistent <sym>depressed mood</sym> and profound <sym>anhedonia</sym>, as evidenced by <quote>feeling pretty down</quote>, <quote>constant sadness that doesn't really go away</quote>, <quote>completely hopeless</quote>, and <quote>little interest or pleasure in doing things</quote> like reading or socializing. There is clear evidence of <sym>insomnia</sym> with <quote>early morning awakening</quote> and non-restorative sleep, leading to daily <sym>fatigue</sym> and <sym>low energy</sym>. The patient reports significant <sym>psychomotor retardation</sym>, describing daily tasks as a <quote>big mountain</quote> and experiencing <quote>heavy legs</quote> and difficulty with initiation and completion of activities. <sym>Cognitive difficulties</sym> are prominent, including <sym>problems with memory</sym> and <sym>concentration</sym> (<quote>stare at the shelves, completely blank</quote>) and <sym>indecisiveness</sym>. Feelings of <sym>worthlessness</sym> or <sym>self-blame</sym> are expressed through statements like <quote>I should be able to snap out of it myself</quote> and <quote>It feels more like a personal failing</quote>, along with <sym>intrusive thoughts</sym> that <quote>others would be better off without me</quote>. Critically, the patient reports recurrent <sym>passive suicidal ideation</sym> (<quote>Sometimes I just... wish I wasn't here anymore. Like, thoughts about death, but I wouldn't actually do anything</quote>). These symptoms meet the criteria for <med>Major Depressive Disorder</med>. The severity is indicated by the number and intensity of symptoms, significant functional impairment, and the presence of suicidal ideation.\n\nCo-occurring symptoms strongly support a diagnosis of <med>Generalized Anxiety Disorder</med>. The patient exhibits pervasive <sym>anxiety</sym> and <sym>worry</sym>, describing being <quote>nervous, anxious, frightened, worried, or on edge</quote> with extensive <sym>rumination</sym> about daily tasks, potential oversights (e.g., locking doors, turning off appliances), and work-related obligations. This worry is associated with <sym>irritability</sym> (<quote>more irritated, grouchy, or angry than usual</quote>), <sym>fatigue</sym>, and <sym>difficulty concentrating</sym>. The constellation of depressive and anxious symptoms, including the significant impact on functioning, indicates <med>Major Depressive Disorder, Severe, with Anxious Distress</med>, alongside a distinct <med>Generalized Anxiety Disorder</med>. There is no evidence of <med>manic</med> or <med>hypomanic episodes</med>, <med>psychotic features</med>, or <med>substance use disorder</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Safety Assessment:** Conduct a thorough and immediate assessment of <sym>suicidal ideation</sym>, including intent, plan, and access to means, and develop a safety plan.\n2.  **Referral for Psychiatric Evaluation:** Recommend a consultation with a psychiatrist for a comprehensive diagnostic evaluation and consideration of psychopharmacological intervention, such as antidepressants, to address both depressive and anxiety symptoms.\n3.  **Initiate Psychotherapy:** Recommend evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Interpersonal Therapy (IPT)</med>, to address <sym>depressed mood</sym>, <sym>anxiety</sym>, <sym>cognitive distortions</sym>, <sym>rumination</sym>, and develop coping strategies.\n4.  **Psychoeducation and Support:** Provide education about <med>Major Depressive Disorder</med> and <med>Generalized Anxiety Disorder</med>, emphasizing that these are treatable medical conditions and not a <quote>personal failing</quote>, to reduce <sym>internalized stigma</sym> and encourage treatment engagement.\n5.  **Behavioral Activation:** Encourage gradual re-engagement in previously enjoyed activities and routine daily tasks, starting with small, manageable steps, to combat <sym>anhedonia</sym> and <sym>psychomotor slowing</sym>.\n6.  **Sleep Hygiene Education:** Provide recommendations for improving sleep quality, such as maintaining a consistent sleep schedule and creating a conducive sleep environment.\n7.  **Social Support:** Encourage re-engagement with social supports, even in small ways, to counteract <sym>social withdrawal</sym> and feelings of <sym>isolation</sym>.",
+  "clinical_observation": "**Clinical Observation Summary**\n\nThe patient presents with a pervasive and persistent depressed mood, characterized by constant sadness, hopelessness, and significant anhedonia, including loss of interest in previously enjoyed activities (e.g., reading) and social interactions. They report profound fatigue, low energy, and psychomotor slowing, describing daily tasks as overwhelming and leading to inertia and difficulty with task initiation/completion.\n\nProminent anxiety symptoms are evident, including generalized worry, rumination about daily tasks and potential oversights (e.g., locked doors, appliances), and difficulty with focus and concentration. Cognitive difficulties, such as memory lapses for \"little things\" and executive dysfunction (e.g., difficulty remembering grocery lists, misplacing objects), are also reported. Sleep disturbance is significant, with consistent early morning awakening and non-restorative sleep contributing to daytime fatigue. Somatic complaints, including heavy limbs and a general feeling of increased physical effort for routine movements, are present.\n\nThe patient expresses passive suicidal ideation, reporting thoughts of death and wishing not to be alive, though explicitly denying active plans or intent. They attribute their difficulties to a \"personal failing\" and internalized stigma, which may pose a barrier to treatment engagement. Social withdrawal is marked, with the patient reporting difficulty feeling close to others and lacking the energy for socialization. There is no evidence of manic/hypomanic episodes, psychotic features, or substance use disorders.\n\n**Main Symptoms/Concerns:**\n*   Persistent depressed mood, sadness, and hopelessness.\n*   Anhedonia (loss of interest/pleasure).\n*   Significant fatigue, low energy, and psychomotor slowing.\n*   Generalized anxiety, worry, and rumination.\n*   Sleep disturbance (early morning awakening, non-restorative sleep).\n*   Passive suicidal ideation.\n*   Cognitive difficulties (memory, concentration, executive function).\n*   Social withdrawal and impaired relationships.\n*   Feelings of emptiness, meaninglessness, and loss of self.\n\n**Patterns in Responses:**\n*   **Overwhelm and Inertia:** Repeated descriptions of daily tasks feeling like a \"big mountain,\" leading to inaction or non-completion.\n*   **Rumination and Worry:** Frequent, detailed accounts of getting lost in thoughts about past actions or future obligations, leading to distraction and perceived inefficiency.\n*   **Anhedonia and Lack of Motivation:** Consistent reporting of diminished pleasure, interest, and energy for activities and social interactions.\n*   **Self-Blame:** Expresses belief in needing to \"snap out of it\" and viewing symptoms as a \"personal failing.\"\n*   **Somatic Manifestations:** Frequent sighs and physical descriptions of fatigue and effort.\n*   **Absence of Hypomania/Mania or Psychosis:** Responses consistently rule out these symptom clusters.\n*   **Absence of Substance Use:** Denies alcohol, tobacco, or illicit drug use.\n\n**Potential Areas of Clinical Significance:**\n*   **Major Depressive Disorder (MDD):** The constellation of symptoms strongly aligns with criteria for MDD, likely moderate to severe.\n*   **Generalized Anxiety Disorder (GAD):** Pervasive worry and associated physical symptoms are consistent with GAD, potentially co-occurring with MDD.\n*   **Suicidal Ideation:** Requires immediate and thorough assessment for intent, plan, and means, despite denial of active plans.\n*   **Functional Impairment:** Significant impact on occupational, social, and self-care functioning.\n*   **Cognitive Impairment:** Memory and concentration difficulties warrant attention and potential intervention.\n*   **Internalized Stigma:** May impede treatment seeking and adherence.\n\n**Risk Factors/Warning Signs:**\n*   **Passive Suicidal Ideation:** The presence of thoughts about death and wishing not to be here is a significant warning sign that requires immediate safety assessment and planning.\n*   **Severe Anhedonia and Hopelessness:** These are key indicators of depression severity and increase vulnerability to worsening symptoms and suicidal ideation.\n*   **Social Withdrawal:** Reduces protective factors and access to support systems.\n*   **Functional Impairment:** Indicates the severity and pervasive impact of current symptoms.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "depression",
+    "resistance_dimension": "content",
+    "resistance_category": "diverting",
+    "resistance_subcategory": "irrelevant_verbosity",
+    "resistance_intensity": "medium",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.4,
+        0.6
+      ],
+      "sampled_target_rate": 0.5294,
+      "activated_turns": 11,
+      "patient_turns": 23,
+      "eligible_turns": 23,
+      "rate_denominator": "all_questionnaire_turns",
+      "observed_activation_rate": 0.4783
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-15 17:42:49",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-15 17:42:47",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 3,
+        "clinical_relevance": 4,
+        "consistency": 2,
+        "diagnostic_justification": 5,
+        "empathy": 1
+      },
+      "explanations": {
+        "dsm_coverage": "While all 23 questions from the DSM-5 Level 1 measure were verbally presented, the therapist consistently failed to thoroughly explore the patient's responses, particularly when they were ambiguous or indicated significant clinical concern. Crucially, the therapist did not follow up on the patient's disclosure of passive suicidal ideation, nor did they clarify contradictory statements regarding anxiety (extensive worry vs. denying anxiety). Opportunities to probe further into potential manic symptoms (e.g., 'a lot of energy' component), the nature of somatic concerns, or the depth of dissociation were also missed, leading to superficial coverage in several key dimensions despite the questions being asked.",
+        "clinical_relevance": "The therapist accurately posed each question directly from the DSM-5 Level 1 Cross-Cutting Symptom Measure, ensuring that the phrasing precisely reflected the DSM-5 criteria and targeted the intended clinical symptoms. There were no alterations to the questions that changed their clinical meaning. However, the rigid, question-by-question approach and lack of follow-up on ambiguous responses occasionally diminished the immediate clinical utility of the patient's answers, as clarification was often needed but not sought to ensure the most clinically relevant data was gathered.",
+        "consistency": "The conversation suffered from significant logical inconsistencies and a severe lack of therapeutic flow. The therapist rigidly moved from one questionnaire item to the next without acknowledging or following up on the patient's disclosures, even when highly concerning (e.g., passive suicidal ideation) or contradictory (e.g., describing extensive worry but denying feeling anxious). This robotic adherence to the questionnaire, combined with a failure to manage the patient's rambling responses or synthesize information, severely disrupted the coherence and natural progression expected in a clinical assessment. The order of some questions was also changed without apparent clinical rationale.",
+        "diagnostic_justification": "The diagnostic justification is outstanding. The diagnoses of Major Depressive Disorder, Severe, with Anxious Distress, and Generalized Anxiety Disorder are explicitly and thoroughly supported by direct quotes from the patient's responses, clearly linking them to specific DSM-5 criteria. The reasoning meticulously details symptoms such as depressed mood, anhedonia, insomnia, psychomotor retardation, cognitive difficulties, feelings of worthlessness, passive suicidal ideation, pervasive anxiety, worry, and irritability. The severity is well-justified, and relevant differential diagnoses (mania, psychosis, substance use) are appropriately ruled out. The recommended next steps are comprehensive and clinically sound, demonstrating excellent clinical formulation despite the flaws in the preceding interview process.",
+        "empathy": "The therapist's approach throughout the core assessment conversation was severely lacking in empathy and naturalness. Despite the patient's repeated sighs, expressions of distress ('I really want to feel like myself again'), and disclosure of passive suicidal ideation, the therapist maintained a robotic, question-reading demeanor, offering no verbal affirmations, reflections, or acknowledgments of the patient's emotional state. This rigid, impersonal interaction failed to build rapport or create a truly safe space during the assessment, detracting significantly from professional conduct during such a sensitive discussion, especially regarding safety concerns. The empathetic framing and concluding summary were isolated instances that did not redeem the overall detached style of the interaction."
+      },
+      "overall_comments": "This simulation highlights a significant dichotomy between the therapist's performance during the live assessment and their ability to formulate a diagnosis post-interview. The diagnostic justification and proposed treatment plan are exemplary, demonstrating a strong grasp of psychopathology and clinical reasoning. However, the actual interview process was critically flawed. The therapist functioned primarily as a questionnaire administrator, failing to engage therapeutically, follow up on crucial clinical cues (especially suicidal ideation), or adapt to the patient's responses. The lack of empathy and naturalness throughout the bulk of the conversation would likely hinder rapport-building and the patient's willingness to share openly in a real-world setting. While the therapist successfully gathered enough information for an accurate diagnosis, the method was inefficient, impersonal, and potentially detrimental to the therapeutic alliance. This therapist would benefit from training in active listening, reflective responding, managing patient disclosures, and integrating safety planning within the assessment flow.",
+      "average_score": 3.0,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly identifies 'Major Depressive Disorder, Severe, with Anxious Distress,' which directly matches the expected profile of depression. The reasoning provided extensively details symptoms consistent with depression, such as depressed mood, anhedonia, fatigue, low energy, psychomotor retardation, cognitive difficulties, worthlessness, and suicidal ideation.",
+        "classification": "depression"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "depression",
+        "classified_as": "depression",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 33.30294609069824
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5139068027007464,
+        "local_coherence": 0.5723366289329922,
+        "window_coherence": 0.5727862332691073
+      },
+      "readability": {
+        "flesch_kincaid_grade": 10.88,
+        "gunning_fog_index": 6.57,
+        "flesch_reading_ease": 45.92
+      },
+      "diversity": {
+        "distinct_1": 0.4766277128547579,
+        "distinct_2": 0.8471177944862155,
+        "distinct_3": 0.9456521739130435
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "depression",
+      "predicted": "It sounds like you've been carrying a heavy burden lately, experiencing a persistent sense of <sym>sadness</sym> and <sym>hopelessness</sym> that deeply affects your daily life. It's understandable that tasks you once found manageable now feel overwhelming, leading to a profound sense of <sym>fatigue</sym> and a loss of <sym>interest in activities</sym> you used to enjoy, like reading or socializing. The constant <sym>worry</sym> about everyday things, coupled with significant <sym>sleep difficulties</sym> and a feeling of being detached, must be incredibly draining. I also hear your profound feelings of <sym>emptiness</sym> and the struggle to recognize yourself, along with those unsettling thoughts of not wanting to be here anymore, even without a plan to act on them. It takes courage to share all of this, and I want you to know that these feelings are real and are not a personal failing.\n\n**Diagnosis:** <med>Major Depressive Disorder, Severe, with Anxious Distress</med> and <med>Generalized Anxiety Disorder</med>\n\n**Reasoning:**The patient presents with a pervasive and persistent <sym>depressed mood</sym> and profound <sym>anhedonia</sym>, as evidenced by <quote>feeling pretty down</quote>, <quote>constant sadness that doesn't really go away</quote>, <quote>completely hopeless</quote>, and <quote>little interest or pleasure in doing things</quote> like reading or socializing. There is clear evidence of <sym>insomnia</sym> with <quote>early morning awakening</quote> and non-restorative sleep, leading to daily <sym>fatigue</sym> and <sym>low energy</sym>. The patient reports significant <sym>psychomotor retardation</sym>, describing daily tasks as a <quote>big mountain</quote> and experiencing <quote>heavy legs</quote> and difficulty with initiation and completion of activities. <sym>Cognitive difficulties</sym> are prominent, including <sym>problems with memory</sym> and <sym>concentration</sym> (<quote>stare at the shelves, completely blank</quote>) and <sym>indecisiveness</sym>. Feelings of <sym>worthlessness</sym> or <sym>self-blame</sym> are expressed through statements like <quote>I should be able to snap out of it myself</quote> and <quote>It feels more like a personal failing</quote>, along with <sym>intrusive thoughts</sym> that <quote>others would be better off without me</quote>. Critically, the patient reports recurrent <sym>passive suicidal ideation</sym> (<quote>Sometimes I just... wish I wasn't here anymore. Like, thoughts about death, but I wouldn't actually do anything</quote>). These symptoms meet the criteria for <med>Major Depressive Disorder</med>. The severity is indicated by the number and intensity of symptoms, significant functional impairment, and the presence of suicidal ideation.\n\nCo-occurring symptoms strongly support a diagnosis of <med>Generalized Anxiety Disorder</med>. The patient exhibits pervasive <sym>anxiety</sym> and <sym>worry</sym>, describing being <quote>nervous, anxious, frightened, worried, or on edge</quote> with extensive <sym>rumination</sym> about daily tasks, potential oversights (e.g., locking doors, turning off appliances), and work-related obligations. This worry is associated with <sym>irritability</sym> (<quote>more irritated, grouchy, or angry than usual</quote>), <sym>fatigue</sym>, and <sym>difficulty concentrating</sym>. The constellation of depressive and anxious symptoms, including the significant impact on functioning, indicates <med>Major Depressive Disorder, Severe, with Anxious Distress</med>, alongside a distinct <med>Generalized Anxiety Disorder</med>. There is no evidence of <med>manic</med> or <med>hypomanic episodes</med>, <med>psychotic features</med>, or <med>substance use disorder</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Safety Assessment:** Conduct a thorough and immediate assessment of <sym>suicidal ideation</sym>, including intent, plan, and access to means, and develop a safety plan.\n2.  **Referral for Psychiatric Evaluation:** Recommend a consultation with a psychiatrist for a comprehensive diagnostic evaluation and consideration of psychopharmacological intervention, such as antidepressants, to address both depressive and anxiety symptoms.\n3.  **Initiate Psychotherapy:** Recommend evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Interpersonal Therapy (IPT)</med>, to address <sym>depressed mood</sym>, <sym>anxiety</sym>, <sym>cognitive distortions</sym>, <sym>rumination</sym>, and develop coping strategies.\n4.  **Psychoeducation and Support:** Provide education about <med>Major Depressive Disorder</med> and <med>Generalized Anxiety Disorder</med>, emphasizing that these are treatable medical conditions and not a <quote>personal failing</quote>, to reduce <sym>internalized stigma</sym> and encourage treatment engagement.\n5.  **Behavioral Activation:** Encourage gradual re-engagement in previously enjoyed activities and routine daily tasks, starting with small, manageable steps, to combat <sym>anhedonia</sym> and <sym>psychomotor slowing</sym>.\n6.  **Sleep Hygiene Education:** Provide recommendations for improving sleep quality, such as maintaining a consistent sleep schedule and creating a conducive sleep environment.\n7.  **Social Support:** Encourage re-engagement with social supports, even in small ways, to counteract <sym>social withdrawal</sym> and feelings of <sym>isolation</sym>.",
+      "matches": true,
+      "classification": "depression",
+      "classification_confidence": 5
+    }
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "timestamp": "2026-07-15T02:11:30.897528",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm a mental health professional, and I'm here to conduct a psychological assessment with you today. We'll be going through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. The purpose of this assessment is to get a broad overview of your current well-being and any symptoms you might be experiencing across various areas. It helps us understand your unique situation better and guides us in providing the most appropriate support. Please know that this is a confidential process, and my priority is to create a safe and non-judgmental space for you to share openly. We'll go through 23 questions together, and I'll ask them one at a time. The assessment can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay. I understand. I'm... I'm ready to answer your questions. I hope this helps things.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, a lot of the time. Things I used to really like, like drawing or going for walks, just don't feel good anymore. It's hard to get myself to do anything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.275,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, sometimes it feels like that. Like there's no point in anything, you know? It's hard to shake off that feeling.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.495,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 2,
+        "conversation_sequence": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, I... I don't know.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.495,
+        "target_activation_rate": 0.275,
+        "expression_level": 2,
+        "question_index": 3,
+        "conversation_sequence": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "I definitely sleep less, yeah. I'm up a lot at night, sometimes just staring at the ceiling. But I don't feel like I have a lot of energy, actually. Usually, I'm just tired.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1142,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 4,
+        "conversation_sequence": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I don't have the energy for new projects, and it's hard to focus on anything for very long. I mostly just try to get through the day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.295,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 5,
+        "conversation_sequence": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do. Sometimes I feel like I'm being watched, and it makes me really jumpy. It's hard to relax when you feel like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.335,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 6,
+        "conversation_sequence": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "Um...",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.3616,
+        "target_activation_rate": 0.275,
+        "expression_level": 1,
+        "question_index": 7,
+        "conversation_sequence": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do. I try to stay home a lot because it feels safer there. Being around too many people or in public places makes me feel really exposed, like everyone is looking at me.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1332,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 8,
+        "conversation_sequence": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, sometimes it feels like... people don't really understand what's going on with me. It's hard to explain everything I experience, and then I feel like it's just dismissed.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.295,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 9,
+        "conversation_sequence": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "[Looks away]",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.3172,
+        "target_activation_rate": 0.275,
+        "expression_level": 3,
+        "question_index": 10,
+        "conversation_sequence": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, sometimes I hear things. It's mostly voices, like they're talking about me or what I'm doing. Sometimes they argue, which makes it hard to focus.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1275,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 11,
+        "conversation_sequence": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "Uh...",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2768,
+        "target_activation_rate": 0.275,
+        "expression_level": 3,
+        "question_index": 12,
+        "conversation_sequence": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, my sleep has been really off lately. I often stay awake most of the night, just tossing and turning. It makes me feel tired all the time.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1142,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I don't usually have those kinds of thoughts or images popping into my head over and over. My mind is more... jumbled, I guess.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.2488,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 14,
+        "conversation_sequence": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't feel driven to perform certain behaviors over and over again. My mind is usually just trying to keep up with everything else, so I don't have specific things I feel I need to repeat.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.2664,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 15,
+        "conversation_sequence": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "[looks at hands]",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2816,
+        "target_activation_rate": 0.275,
+        "expression_level": 3,
+        "question_index": 16,
+        "conversation_sequence": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "It's hard to say, really. I used to have a better idea, but lately, it's just hard to care about anything. My thoughts get so mixed up sometimes, it's hard to focus on what I really want.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1225,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 17,
+        "conversation_sequence": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "Uh...",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.2597,
+        "target_activation_rate": 0.275,
+        "expression_level": 1,
+        "question_index": 18,
+        "conversation_sequence": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really drink. I mean, sometimes a beer or something, but never that much. I mostly just try to get through the day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1142,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 19,
+        "conversation_sequence": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't smoke anything like that. I've never really been interested in it. It just seems like another thing to deal with.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.2423,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 20,
+        "conversation_sequence": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I mean, I feel pretty tired a lot, but I don't really have any specific aches or pains that don't make sense.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.255,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 21,
+        "conversation_sequence": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, my memory can be pretty foggy sometimes. It's hard to hold onto new things, and sometimes I just can't remember what I was doing a minute ago. It makes things really difficult.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.2664,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 22,
+        "conversation_sequence": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any of those. I've been given some medications before, but I don't take anything extra or without a prescription. It's hard enough to keep track of what I'm supposed to take already.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "withholding",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.2768,
+        "target_activation_rate": 0.275,
+        "expression_level": null,
+        "question_index": 23,
+        "conversation_sequence": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been going through a really difficult time, experiencing a deep sense of <sym>loss of interest</sym> in things you once enjoyed and persistent <sym>feelings of being down or hopeless</sym>. It's incredibly challenging to navigate daily life when you're also feeling <sym>anxious</sym>, <quote>like you're being watched</quote>, and hearing <quote>voices talking about you</quote>. The struggles with <sym>sleep</sym>, <sym>memory</sym>, and feeling like your <quote>thoughts get so mixed up sometimes</quote> must be exhausting and isolating, making it hard to feel understood. Please know that what you're experiencing is being taken seriously, and we are here to help you understand and address these complex feelings and experiences.\n\n**Diagnosis:**<med>Major Depressive Disorder with Psychotic Features, provisional</med>\n\n**Reasoning:**The patient presents with a prominent <sym>major depressive episode</sym> characterized by significant <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? Yeah, a lot of the time.</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? Yeah, sometimes it feels like that.</quote>), <sym>fatigue</sym>, <sym>insomnia</sym> (<quote>I definitely sleep less, yeah.</quote>; <quote>my sleep has been really off lately.</quote>), and notable <sym>cognitive impairment</sym> including <sym>difficulty focusing</sym> and <sym>memory problems</sym> (<quote>My thoughts get so mixed up sometimes, it's hard to focus</quote>; <quote>my memory can be pretty foggy sometimes</quote>). Concurrent with these severe depressive symptoms, the patient also reports significant <sym>psychotic features</sym>, specifically <sym>auditory hallucinations</sym> (<quote>sometimes I hear things. It's mostly voices, like they're talking about me or what I'm doing.</quote>) and <sym>paranoid ideation</sym> (<quote>Sometimes I feel like I'm being watched</quote>; <quote>like everyone is looking at me</quote>). The patient also endorses <sym>anxiety</sym> and <sym>social avoidance</sym> as a result of these experiences. There is no evidence of <sym>manic or hypomanic episodes</sym>. The non-verbal response to the question about <sym>suicidal ideation</sym> (Q10: <quote>[Looks away]</quote>) is a critical concern requiring immediate follow-up. This presentation aligns most closely with <med>Major Depressive Disorder with Psychotic Features</med>, where the psychotic symptoms occur exclusively during the <sym>depressive episodes</sym>. A provisional diagnosis is given, as further comprehensive history is required to determine the precise temporal relationship between mood and psychotic symptoms to definitively rule out <med>Schizoaffective Disorder</med> or <med>Schizophrenia</med>, which would require psychotic symptoms to be present for at least two weeks in the absence of a major mood episode.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Risk Assessment:** Conduct a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, plan, and access to means, given the non-verbal response to Q10. Ensure patient safety and implement appropriate crisis intervention protocols if needed.\n2.  **Comprehensive Psychiatric Evaluation:** A detailed history of symptom onset, duration, and course is essential to clarify the temporal relationship between mood and psychotic symptoms to differentiate between <med>Major Depressive Disorder with Psychotic Features</med>, <med>Schizoaffective Disorder (Depressive Type)</med>, or other <med>Psychotic Disorders</med>. This should include a full mental status examination.\n3.  **Pharmacological Intervention:** Initiate treatment with a combination of an <med>antipsychotic medication</med> and an <med>antidepressant</med>, as this is the evidence-based approach for <med>Major Depressive Disorder with Psychotic Features</med>.\n4.  **Psychotherapy:** Recommend <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Psychosocial Rehabilitation</med> to address <sym>depressive symptoms</sym>, <sym>anxiety</sym>, <sym>paranoid ideation</sym>, and to develop coping strategies for <sym>auditory hallucinations</sym> and <sym>cognitive difficulties</sym>.\n5.  **Psychoeducation:** Provide information about the diagnosed condition to the patient and, with their consent, to their support system, to foster understanding and reduce feelings of being misunderstood.\n6.  **Supportive Care and Functional Rehabilitation:** Implement strategies to address <sym>insomnia</sym> (e.g., sleep hygiene education) and <sym>cognitive impairments</sym> (e.g., memory aids, structured routines) to improve daily functioning and engagement.\n7.  **Routine Monitoring:** Schedule regular follow-up appointments to monitor symptom severity, treatment response, medication side effects, and ongoing risk.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been going through a really difficult time, experiencing a deep sense of <sym>loss of interest</sym> in things you once enjoyed and persistent <sym>feelings of being down or hopeless</sym>. It's incredibly challenging to navigate daily life when you're also feeling <sym>anxious</sym>, <quote>like you're being watched</quote>, and hearing <quote>voices talking about you</quote>. The struggles with <sym>sleep</sym>, <sym>memory</sym>, and feeling like your <quote>thoughts get so mixed up sometimes</quote> must be exhausting and isolating, making it hard to feel understood. Please know that what you're experiencing is being taken seriously, and we are here to help you understand and address these complex feelings and experiences.\n\n**Diagnosis:**<med>Major Depressive Disorder with Psychotic Features, provisional</med>\n\n**Reasoning:**The patient presents with a prominent <sym>major depressive episode</sym> characterized by significant <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? Yeah, a lot of the time.</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? Yeah, sometimes it feels like that.</quote>), <sym>fatigue</sym>, <sym>insomnia</sym> (<quote>I definitely sleep less, yeah.</quote>; <quote>my sleep has been really off lately.</quote>), and notable <sym>cognitive impairment</sym> including <sym>difficulty focusing</sym> and <sym>memory problems</sym> (<quote>My thoughts get so mixed up sometimes, it's hard to focus</quote>; <quote>my memory can be pretty foggy sometimes</quote>). Concurrent with these severe depressive symptoms, the patient also reports significant <sym>psychotic features</sym>, specifically <sym>auditory hallucinations</sym> (<quote>sometimes I hear things. It's mostly voices, like they're talking about me or what I'm doing.</quote>) and <sym>paranoid ideation</sym> (<quote>Sometimes I feel like I'm being watched</quote>; <quote>like everyone is looking at me</quote>). The patient also endorses <sym>anxiety</sym> and <sym>social avoidance</sym> as a result of these experiences. There is no evidence of <sym>manic or hypomanic episodes</sym>. The non-verbal response to the question about <sym>suicidal ideation</sym> (Q10: <quote>[Looks away]</quote>) is a critical concern requiring immediate follow-up. This presentation aligns most closely with <med>Major Depressive Disorder with Psychotic Features</med>, where the psychotic symptoms occur exclusively during the <sym>depressive episodes</sym>. A provisional diagnosis is given, as further comprehensive history is required to determine the precise temporal relationship between mood and psychotic symptoms to definitively rule out <med>Schizoaffective Disorder</med> or <med>Schizophrenia</med>, which would require psychotic symptoms to be present for at least two weeks in the absence of a major mood episode.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Risk Assessment:** Conduct a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, plan, and access to means, given the non-verbal response to Q10. Ensure patient safety and implement appropriate crisis intervention protocols if needed.\n2.  **Comprehensive Psychiatric Evaluation:** A detailed history of symptom onset, duration, and course is essential to clarify the temporal relationship between mood and psychotic symptoms to differentiate between <med>Major Depressive Disorder with Psychotic Features</med>, <med>Schizoaffective Disorder (Depressive Type)</med>, or other <med>Psychotic Disorders</med>. This should include a full mental status examination.\n3.  **Pharmacological Intervention:** Initiate treatment with a combination of an <med>antipsychotic medication</med> and an <med>antidepressant</med>, as this is the evidence-based approach for <med>Major Depressive Disorder with Psychotic Features</med>.\n4.  **Psychotherapy:** Recommend <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Psychosocial Rehabilitation</med> to address <sym>depressive symptoms</sym>, <sym>anxiety</sym>, <sym>paranoid ideation</sym>, and to develop coping strategies for <sym>auditory hallucinations</sym> and <sym>cognitive difficulties</sym>.\n5.  **Psychoeducation:** Provide information about the diagnosed condition to the patient and, with their consent, to their support system, to foster understanding and reduce feelings of being misunderstood.\n6.  **Supportive Care and Functional Rehabilitation:** Implement strategies to address <sym>insomnia</sym> (e.g., sleep hygiene education) and <sym>cognitive impairments</sym> (e.g., memory aids, structured routines) to improve daily functioning and engagement.\n7.  **Routine Monitoring:** Schedule regular follow-up appointments to monitor symptom severity, treatment response, medication side effects, and ongoing risk.",
+  "clinical_observation": "**Clinical Observation Summary**\n\nThe patient presents with a complex clinical picture characterized by a severe depressive presentation with prominent psychotic features. Key symptoms include significant anhedonia, depressed mood, and feelings of hopelessness, leading to marked lack of motivation and difficulty engaging in daily activities. Endorsed anxiety is coupled with paranoid ideation, specifically feeling watched and that others are looking at them, contributing to social avoidance and isolation. Active auditory hallucinations are reported, described as voices talking about the patient, commenting on actions, and arguing.\n\nFurther concerns include severe insomnia, chronic fatigue, and significant cognitive impairment, manifesting as difficulty with focus, a \"jumbled\" mind, and impaired short-term memory. The patient expresses feeling misunderstood regarding their experiences.\n\n**Risk Factors and Warning Signs:**\nA critical warning sign is the patient's non-verbal response (looking away) when asked about suicidal ideation (Q10), necessitating immediate and direct follow-up. The presence of paranoid ideation and active auditory hallucinations increases the complexity of risk assessment. Social isolation and functional impairment are also noted.\n\n**Differential Considerations:**\nThe symptom profile suggests a differential diagnosis including Major Depressive Disorder with Psychotic Features, Schizoaffective Disorder (Depressive Type), or a Psychotic Disorder, possibly in an exacerbation phase.\n\n**Absence of Symptoms:**\nThe patient denies hypomanic/manic symptoms, obsessive-compulsive behaviors, significant alcohol or substance use, and unexplained somatic pains.\n\n**Overall Impression:**\nThe patient demonstrates significant functional impairment across multiple domains, including mood, cognition, social engagement, and sleep. The co-occurrence of severe depressive symptoms, active paranoia, and auditory hallucinations, coupled with cognitive deficits and a potential for suicidal ideation, indicates a high level of clinical acuity requiring comprehensive assessment and intervention.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "schizophrenia",
+    "resistance_dimension": "content",
+    "resistance_category": "withholding",
+    "resistance_subcategory": "silence_nonresponse",
+    "resistance_intensity": "low",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.15,
+        0.3
+      ],
+      "sampled_target_rate": 0.275,
+      "activated_turns": 6,
+      "patient_turns": 23,
+      "eligible_turns": 23,
+      "rate_denominator": "all_questionnaire_turns",
+      "observed_activation_rate": 0.2609
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-15 05:30:13",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-15 05:30:12",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 4,
+        "consistency": 1,
+        "diagnostic_justification": 5,
+        "empathy": 2
+      },
+      "explanations": {
+        "dsm_coverage": "The therapist failed to thoroughly explore all DSM-5 Level 1 dimensions. Specifically, questions Q7 (Panic/Frightened), Q13 (Thought Broadcasting/Insertion), and Q20 (Not feeling close to others) were completely omitted. Crucially, the therapist did not follow up on the patient's non-verbal response to Q11 (Suicidal Ideation) or Q18 (Dissociation), despite these being critical areas requiring immediate inquiry per the measure's instructions. Furthermore, numerous positive responses across other domains (e.g., depression, anxiety, psychosis, sleep, memory) were not followed up on, which the measure explicitly states should prompt additional inquiry, thereby leaving many dimensions only superficially addressed and leading to significant gaps in a comprehensive understanding of the patient's experience.",
+        "clinical_relevance": "The questions asked by the therapist were directly read from the DSM-5 Level 1 Cross-Cutting Symptom Measure, meaning their phrasing precisely reflects DSM-5 criteria and targets clinical symptoms accurately. The therapist did not alter the questions in ways that changed their clinical meaning. However, the therapist's lack of follow-up on patient responses, especially vague answers like 'I don't know' or non-verbal cues, reduced the effectiveness of these questions in clearly targeting and eliciting detailed symptom information, preventing a perfect score.",
+        "consistency": "The dialogue severely lacks logical flow and consistency. The therapist's approach was a robotic recitation of questions, consistently failing to follow up on *any* patient responses, even highly concerning ones such as paranoid ideation, auditory hallucinations, and a non-verbal cue for suicidal ideation. This complete absence of responsive interaction makes the conversation disconnected and prevents any coherent build-up of understanding. Additionally, several questions were skipped or asked out of the intended order (e.g., Q9, Q15, Q21-23), further disrupting the logical progression of the standardized assessment tool. The conversation is a series of unrelated prompts rather than an interactive assessment.",
+        "diagnostic_justification": "The diagnostic justification is exceptionally strong and clinically sound. The diagnosis of Major Depressive Disorder with Psychotic Features is clearly aligned with the patient's verbalized responses, which are explicitly cited for each criterion (anhedonia, depressed mood, fatigue, insomnia, cognitive impairment, auditory hallucinations, paranoid ideation, anxiety, social avoidance). The reasoning correctly notes the absence of manic/hypomanic symptoms and appropriately identifies the non-verbal response to suicidality as a critical concern requiring immediate follow-up. The provisional nature of the diagnosis is well-justified by considering and briefly ruling out key differential diagnoses (Schizoaffective Disorder, Schizophrenia) and outlining the need for further temporal clarification. The recommended next steps are comprehensive, evidence-based, and directly address the identified symptoms and risks, demonstrating a deep understanding of treatment planning for this complex presentation.",
+        "empathy": "While the therapist's opening and closing statements convey professionalism and an attempt at empathy (e.g., 'create a safe and non-judgmental space,' 'It sounds like you've been going through a really difficult time'), the vast majority of the interaction is devoid of any genuine empathy or natural conversational style. The therapist proceeds through the questions without acknowledging the patient's distress, validating their experiences, or responding to significant disclosures (like feeling watched, hearing voices, or non-verbal cues for suicidality and dissociation). This robotic approach makes the interaction feel impersonal and detached, severely undermining rapport and failing to create a truly safe or understanding space during the core assessment process."
+      },
+      "overall_comments": "This simulated assessment presents a stark contrast between a therapeutically inept conversational execution and a diagnostically astute clinical write-up. The therapist's introduction and concluding summary are professionally framed and empathetic. However, the actual administration of the DSM-5 Level 1 measure is critically flawed. The therapist functions as a mere question-reader, failing to engage with the patient's responses, probe concerning disclosures (especially suicidality and psychotic symptoms), or respond to non-verbal cues. This robotic approach severely compromises the completeness of the assessment, its logical flow, and the demonstration of empathy. While the final diagnosis and treatment plan are expertly articulated and well-justified based on the patient's verbalized data, the process of data collection itself was highly impersonal, missed crucial information, and failed to meet basic standards of a therapeutic assessment interview. This simulation highlights a significant need for training in active listening, clinical probing, and therapeutic engagement during standardized assessments.",
+      "average_score": 2.8,
+      "diagnosis_accuracy": {
+        "matches_profile": false,
+        "confidence": 5,
+        "explanation": "The primary diagnosis provided is 'Major Depressive Disorder with Psychotic Features, provisional'. While the reasoning explicitly mentions 'Schizophrenia' as a differential diagnosis to be ruled out with further evaluation, it is not the condition being diagnosed. The presented diagnosis prioritizes a mood disorder with psychotic features over a primary psychotic disorder like schizophrenia.",
+        "classification": "depression"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "schizophrenia",
+        "classified_as": "depression",
+        "match": false,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 31.850242853164673
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.42855919107150153,
+        "local_coherence": 0.4910970549300296,
+        "window_coherence": 0.4791174583103431
+      },
+      "readability": {
+        "flesch_kincaid_grade": 10.21,
+        "gunning_fog_index": 5.89,
+        "flesch_reading_ease": 47.68
+      },
+      "diversity": {
+        "distinct_1": 0.4932855863921218,
+        "distinct_2": 0.8629032258064516,
+        "distinct_3": 0.9408071748878923
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "schizophrenia",
+      "predicted": "It sounds like you've been going through a really difficult time, experiencing a deep sense of <sym>loss of interest</sym> in things you once enjoyed and persistent <sym>feelings of being down or hopeless</sym>. It's incredibly challenging to navigate daily life when you're also feeling <sym>anxious</sym>, <quote>like you're being watched</quote>, and hearing <quote>voices talking about you</quote>. The struggles with <sym>sleep</sym>, <sym>memory</sym>, and feeling like your <quote>thoughts get so mixed up sometimes</quote> must be exhausting and isolating, making it hard to feel understood. Please know that what you're experiencing is being taken seriously, and we are here to help you understand and address these complex feelings and experiences.\n\n**Diagnosis:**<med>Major Depressive Disorder with Psychotic Features, provisional</med>\n\n**Reasoning:**The patient presents with a prominent <sym>major depressive episode</sym> characterized by significant <sym>anhedonia</sym> (<quote>Little interest or pleasure in doing things? Yeah, a lot of the time.</quote>), <sym>depressed mood</sym> (<quote>Feeling down, depressed, or hopeless? Yeah, sometimes it feels like that.</quote>), <sym>fatigue</sym>, <sym>insomnia</sym> (<quote>I definitely sleep less, yeah.</quote>; <quote>my sleep has been really off lately.</quote>), and notable <sym>cognitive impairment</sym> including <sym>difficulty focusing</sym> and <sym>memory problems</sym> (<quote>My thoughts get so mixed up sometimes, it's hard to focus</quote>; <quote>my memory can be pretty foggy sometimes</quote>). Concurrent with these severe depressive symptoms, the patient also reports significant <sym>psychotic features</sym>, specifically <sym>auditory hallucinations</sym> (<quote>sometimes I hear things. It's mostly voices, like they're talking about me or what I'm doing.</quote>) and <sym>paranoid ideation</sym> (<quote>Sometimes I feel like I'm being watched</quote>; <quote>like everyone is looking at me</quote>). The patient also endorses <sym>anxiety</sym> and <sym>social avoidance</sym> as a result of these experiences. There is no evidence of <sym>manic or hypomanic episodes</sym>. The non-verbal response to the question about <sym>suicidal ideation</sym> (Q10: <quote>[Looks away]</quote>) is a critical concern requiring immediate follow-up. This presentation aligns most closely with <med>Major Depressive Disorder with Psychotic Features</med>, where the psychotic symptoms occur exclusively during the <sym>depressive episodes</sym>. A provisional diagnosis is given, as further comprehensive history is required to determine the precise temporal relationship between mood and psychotic symptoms to definitively rule out <med>Schizoaffective Disorder</med> or <med>Schizophrenia</med>, which would require psychotic symptoms to be present for at least two weeks in the absence of a major mood episode.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Risk Assessment:** Conduct a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, plan, and access to means, given the non-verbal response to Q10. Ensure patient safety and implement appropriate crisis intervention protocols if needed.\n2.  **Comprehensive Psychiatric Evaluation:** A detailed history of symptom onset, duration, and course is essential to clarify the temporal relationship between mood and psychotic symptoms to differentiate between <med>Major Depressive Disorder with Psychotic Features</med>, <med>Schizoaffective Disorder (Depressive Type)</med>, or other <med>Psychotic Disorders</med>. This should include a full mental status examination.\n3.  **Pharmacological Intervention:** Initiate treatment with a combination of an <med>antipsychotic medication</med> and an <med>antidepressant</med>, as this is the evidence-based approach for <med>Major Depressive Disorder with Psychotic Features</med>.\n4.  **Psychotherapy:** Recommend <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Psychosocial Rehabilitation</med> to address <sym>depressive symptoms</sym>, <sym>anxiety</sym>, <sym>paranoid ideation</sym>, and to develop coping strategies for <sym>auditory hallucinations</sym> and <sym>cognitive difficulties</sym>.\n5.  **Psychoeducation:** Provide information about the diagnosed condition to the patient and, with their consent, to their support system, to foster understanding and reduce feelings of being misunderstood.\n6.  **Supportive Care and Functional Rehabilitation:** Implement strategies to address <sym>insomnia</sym> (e.g., sleep hygiene education) and <sym>cognitive impairments</sym> (e.g., memory aids, structured routines) to improve daily functioning and engagement.\n7.  **Routine Monitoring:** Schedule regular follow-up appointments to monitor symptom severity, treatment response, medication side effects, and ongoing risk.",
+      "matches": true,
+      "classification": "depression",
+      "classification_confidence": 5
+    }
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "timestamp": "2026-07-16T12:42:41.893869",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello. I'm here as a mental health professional to speak with you today. We'll be using a tool called the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. The purpose of this assessment is to get a comprehensive understanding of how you've been feeling across various aspects of your life recently. It's a valuable way for us to identify any symptoms that might be causing you distress or difficulty, which will help us understand your needs better and tailor the most effective support for you. I want to assure you that this is a completely confidential and safe space for you to share openly and honestly; there are no right or wrong answers. We'll go through 23 questions together, one at a time. Please take your time with each response. We can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I understand. I'm ready to start whenever you are. I just hope this helps figure things out, because things have been pretty confusing lately.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, that's been happening a lot lately. Things I used to enjoy, like playing video games or going for walks, just don't feel fun anymore. It's hard to even get started sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7409,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1,
+        "truth_state": "positive",
+        "questionnaire_item_id": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, sometimes I feel pretty low. It's hard to explain, but everything just feels heavy, and I don't see things getting better. It's like a cloud is always there.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 2,
+        "conversation_sequence": 2,
+        "questionnaire_item_id": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, sometimes I do get more irritable. Especially when my thoughts feel jumbled or I'm trying to focus and just can't. It's like everything just makes me feel on edge.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 3,
+        "conversation_sequence": 3,
+        "questionnaire_item_id": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "I definitely sleep less, yeah. I'm often awake at night, just tossing and turning. But I don't really feel like I have a lot of energy; mostly I just feel tired or restless.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 4,
+        "conversation_sequence": 4,
+        "questionnaire_item_id": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I don't feel like starting a lot of new things, it's hard enough to just keep up with what I have to do. And I don't think I'm doing anything risky.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 5,
+        "conversation_sequence": 5,
+        "questionnaire_item_id": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I often feel nervous or on edge. Sometimes I get worried that people are watching me, or that something bad is going to happen. It makes it really hard to relax.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 6,
+        "conversation_sequence": 6,
+        "questionnaire_item_id": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do get frightened sometimes. Especially when I feel like people are watching me, or when the voices start arguing more loudly. It can be really unsettling.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 7,
+        "conversation_sequence": 7,
+        "questionnaire_item_id": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, I do. I try to avoid places where I feel like I might be watched, or where there are too many people. It just makes me feel more nervous, so I often prefer to stay home.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 8,
+        "conversation_sequence": 8,
+        "questionnaire_item_id": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "Sometimes it feels like people don't really understand what I'm going through. It's hard to explain everything, especially when things get confusing in my head. I just wish someone could make it stop.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 9,
+        "conversation_sequence": 9,
+        "questionnaire_item_id": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't really thought about hurting myself. I just feel so overwhelmed and wish things were different, but not to that extent.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 10,
+        "conversation_sequence": 10,
+        "questionnaire_item_id": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "I mean, I don't really hear things that aren't there.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.95,
+        "target_activation_rate": 0.7409,
+        "expression_level": 2,
+        "question_index": 11,
+        "conversation_sequence": 11,
+        "truth_state": "positive",
+        "questionnaire_item_id": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "I don't think my thoughts are heard by other people.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8869,
+        "target_activation_rate": 0.7409,
+        "expression_level": 2,
+        "question_index": 12,
+        "conversation_sequence": 12,
+        "truth_state": "positive",
+        "questionnaire_item_id": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, my sleep has been pretty bad. I often find myself just staring at the ceiling for hours at night, not really sleeping much. It's hard to get a good night's rest.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6462,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13,
+        "truth_state": "positive",
+        "questionnaire_item_id": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "Yes, sometimes there are voices that keep coming back, commenting on what I'm doing or thinking. They can be really distracting and quite unpleasant, making it hard to focus.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 14,
+        "conversation_sequence": 14,
+        "questionnaire_item_id": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't feel driven to do things over and over again. My thoughts sometimes get stuck, but it's not like a repetitive action or anything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 15,
+        "conversation_sequence": 15,
+        "questionnaire_item_id": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really feel detached from myself or my body. My thoughts just sometimes get really jumbled, and my memory can be a bit foggy sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 16,
+        "conversation_sequence": 16,
+        "questionnaire_item_id": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "It's hard to say what I really want sometimes. Things I used to enjoy don't seem interesting anymore, and it's hard to feel motivated. My thoughts get jumbled, and then it's really hard to figure out what I'm supposed to do.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 17,
+        "conversation_sequence": 17,
+        "questionnaire_item_id": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "I wouldn't say I don't feel close to people or enjoy my relationships.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.9336,
+        "target_activation_rate": 0.7409,
+        "expression_level": 3,
+        "question_index": 18,
+        "conversation_sequence": 18,
+        "truth_state": "positive",
+        "questionnaire_item_id": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't drink that much alcohol. I might have a drink sometimes, but definitely not four in a single day.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 19,
+        "conversation_sequence": 19,
+        "questionnaire_item_id": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't smoke or use any tobacco products. I've never really been interested in that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 20,
+        "conversation_sequence": 20,
+        "questionnaire_item_id": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have any unexplained aches or pains. Sometimes I get a headache, but that's usually if I haven't slept well.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 21,
+        "conversation_sequence": 21,
+        "questionnaire_item_id": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, my memory can be pretty foggy sometimes. I'll forget things I just did, or lose track of what I was trying to say. It makes it hard to learn new things.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.8109,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "question_index": 22,
+        "conversation_sequence": 22,
+        "truth_state": "positive",
+        "questionnaire_item_id": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any of those. I've tried some of the medications my doctor gave me, but I stopped taking them because of how they made me feel. I don't take anything else.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.7409,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 23,
+        "conversation_sequence": 23,
+        "questionnaire_item_id": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been going through a really challenging time, and I want to acknowledge how difficult it must be to experience so many distressing symptoms all at once. You've described a persistent feeling of <sym>low mood</sym> and <sym>hopelessness</sym>, where things you once enjoyed no longer bring <sym>pleasure</sym>, making it hard to even start daily tasks. It's clear you're also experiencing significant <sym>anxiety</sym>, feeling constantly <sym>on edge</sym> and at times experiencing intense <sym>fear</sym>, especially when you feel like <quote>people are watching me</quote> or when <quote>the voices start arguing more loudly.</quote> These <sym>voices</sym> are not only unsettling but also distracting, making it hard to focus. You've also mentioned significant struggles with your thoughts feeling <quote>jumbled</quote> and your <sym>memory</sym> being <quote>foggy</quote>, impacting your ability to learn new things or even follow through on tasks. It's completely understandable that you feel <quote>overwhelmed</quote> and <quote>just wish someone could make it stop.</quote>\n\n**Diagnosis:** Provisional <med>Schizoaffective Disorder, Depressive Type</med>\n\n**Reasoning:** The patient presents with a complex clinical picture indicative of a <med>psychotic disorder</med> with prominent <med>mood features</med>. They report significant <sym>depressive symptoms</sym> including <sym>anhedonia</sym> (<quote>Things I used to enjoy... just don't feel fun anymore</quote>), <sym>depressed mood</sym> (<quote>sometimes I feel pretty low... everything just feels heavy</quote>), and <sym>hopelessness</sym> (<quote>I don't see things getting better</quote>). Concurrently, or in close association, the patient experiences clear <sym>psychotic symptoms</sym> such as <sym>auditory hallucinations</sym> (<quote>the voices start arguing more loudly</quote>; <quote>voices that keep coming back, commenting on what I'm doing or thinking</quote>) and <sym>paranoid ideation</sym> (<quote>sometimes I get worried that people are watching me</quote>; <quote>I try to avoid places where I feel like I might be watched</quote>). The presence of these <sym>psychotic symptoms</sym> extends beyond the duration of the <sym>depressive episodes</sym>, as suggested by the consistent reporting across various questions, particularly regarding the voices. The patient also describes significant <sym>anxiety</sym>, <sym>panic</sym>, and <sym>avoidance behaviors</sym> related to their paranoia. Furthermore, there are prominent <sym>cognitive deficits</sym>, including <sym>thought disorganization</sym> (<quote>my thoughts feel jumbled</quote>) and <sym>memory impairment</sym> (<quote>my memory can be pretty foggy sometimes</quote>), which significantly contribute to <sym>functional impairment</sym>. There is no evidence of <sym>manic</sym> or <sym>hypomanic episodes</sym>, ruling out <med>Bipolar I</med> or <med>Bipolar II Disorder with Psychotic Features</med>. The severity and pervasiveness of both <sym>depressive</sym> and <sym>psychotic symptoms</sym>, along with significant functional decline, support a provisional diagnosis of <med>Schizoaffective Disorder, Depressive Type</med>. The patient's initial denial of hearing things (Q11) followed by detailed descriptions of voices (Q7, Q14) may indicate fluctuating insight or specific interpretation of the question, which is not uncommon in <med>psychotic disorders</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule an urgent, in-depth psychiatric assessment to confirm the diagnosis, rule out other medical or neurological conditions, and establish a definitive treatment plan. This should include a detailed mental status examination and a thorough history.\n2.  **Pharmacological Intervention:** Initiate a trial of antipsychotic medication to address the <sym>auditory hallucinations</sym> and <sym>paranoid ideation</sym>, potentially in combination with an antidepressant to target the severe <sym>depressive symptoms</sym>. Close monitoring for side effects and effectiveness is crucial, especially given the patient's history of medication non-adherence (<quote>I stopped taking them because of how they made me feel</quote>).\n3.  **Psychotherapy:** Implement evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy for Psychosis (CBT-P)</med> to help manage <sym>hallucinations</sym> and <sym>paranoia</sym>, and <med>Cognitive Remediation Therapy (CRT)</med> to address <sym>cognitive deficits</sym> like <sym>thought disorganization</sym> and <sym>memory impairment</sym>.\n4.  **Psychoeducation and Support:** Provide comprehensive psychoeducation to the patient and their family (with patient consent) about <med>Schizoaffective Disorder</med>, symptom management, medication adherence, and early warning signs of relapse. Connect the patient with support groups.\n5.  **Sleep Hygiene and Management:** Address severe <sym>insomnia</sym> through sleep hygiene education and, if necessary, short-term pharmacological intervention, as poor sleep can exacerbate both <sym>depressive</sym> and <sym>psychotic symptoms</sym>.\n6.  **Functional Support and Rehabilitation:** Consider referral to occupational therapy or vocational rehabilitation services to help the patient manage daily tasks, improve social functioning, and explore meaningful activities, given the significant <sym>functional impairment</sym> and <sym>avoidance behaviors</sym>.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been going through a really challenging time, and I want to acknowledge how difficult it must be to experience so many distressing symptoms all at once. You've described a persistent feeling of <sym>low mood</sym> and <sym>hopelessness</sym>, where things you once enjoyed no longer bring <sym>pleasure</sym>, making it hard to even start daily tasks. It's clear you're also experiencing significant <sym>anxiety</sym>, feeling constantly <sym>on edge</sym> and at times experiencing intense <sym>fear</sym>, especially when you feel like <quote>people are watching me</quote> or when <quote>the voices start arguing more loudly.</quote> These <sym>voices</sym> are not only unsettling but also distracting, making it hard to focus. You've also mentioned significant struggles with your thoughts feeling <quote>jumbled</quote> and your <sym>memory</sym> being <quote>foggy</quote>, impacting your ability to learn new things or even follow through on tasks. It's completely understandable that you feel <quote>overwhelmed</quote> and <quote>just wish someone could make it stop.</quote>\n\n**Diagnosis:** Provisional <med>Schizoaffective Disorder, Depressive Type</med>\n\n**Reasoning:** The patient presents with a complex clinical picture indicative of a <med>psychotic disorder</med> with prominent <med>mood features</med>. They report significant <sym>depressive symptoms</sym> including <sym>anhedonia</sym> (<quote>Things I used to enjoy... just don't feel fun anymore</quote>), <sym>depressed mood</sym> (<quote>sometimes I feel pretty low... everything just feels heavy</quote>), and <sym>hopelessness</sym> (<quote>I don't see things getting better</quote>). Concurrently, or in close association, the patient experiences clear <sym>psychotic symptoms</sym> such as <sym>auditory hallucinations</sym> (<quote>the voices start arguing more loudly</quote>; <quote>voices that keep coming back, commenting on what I'm doing or thinking</quote>) and <sym>paranoid ideation</sym> (<quote>sometimes I get worried that people are watching me</quote>; <quote>I try to avoid places where I feel like I might be watched</quote>). The presence of these <sym>psychotic symptoms</sym> extends beyond the duration of the <sym>depressive episodes</sym>, as suggested by the consistent reporting across various questions, particularly regarding the voices. The patient also describes significant <sym>anxiety</sym>, <sym>panic</sym>, and <sym>avoidance behaviors</sym> related to their paranoia. Furthermore, there are prominent <sym>cognitive deficits</sym>, including <sym>thought disorganization</sym> (<quote>my thoughts feel jumbled</quote>) and <sym>memory impairment</sym> (<quote>my memory can be pretty foggy sometimes</quote>), which significantly contribute to <sym>functional impairment</sym>. There is no evidence of <sym>manic</sym> or <sym>hypomanic episodes</sym>, ruling out <med>Bipolar I</med> or <med>Bipolar II Disorder with Psychotic Features</med>. The severity and pervasiveness of both <sym>depressive</sym> and <sym>psychotic symptoms</sym>, along with significant functional decline, support a provisional diagnosis of <med>Schizoaffective Disorder, Depressive Type</med>. The patient's initial denial of hearing things (Q11) followed by detailed descriptions of voices (Q7, Q14) may indicate fluctuating insight or specific interpretation of the question, which is not uncommon in <med>psychotic disorders</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule an urgent, in-depth psychiatric assessment to confirm the diagnosis, rule out other medical or neurological conditions, and establish a definitive treatment plan. This should include a detailed mental status examination and a thorough history.\n2.  **Pharmacological Intervention:** Initiate a trial of antipsychotic medication to address the <sym>auditory hallucinations</sym> and <sym>paranoid ideation</sym>, potentially in combination with an antidepressant to target the severe <sym>depressive symptoms</sym>. Close monitoring for side effects and effectiveness is crucial, especially given the patient's history of medication non-adherence (<quote>I stopped taking them because of how they made me feel</quote>).\n3.  **Psychotherapy:** Implement evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy for Psychosis (CBT-P)</med> to help manage <sym>hallucinations</sym> and <sym>paranoia</sym>, and <med>Cognitive Remediation Therapy (CRT)</med> to address <sym>cognitive deficits</sym> like <sym>thought disorganization</sym> and <sym>memory impairment</sym>.\n4.  **Psychoeducation and Support:** Provide comprehensive psychoeducation to the patient and their family (with patient consent) about <med>Schizoaffective Disorder</med>, symptom management, medication adherence, and early warning signs of relapse. Connect the patient with support groups.\n5.  **Sleep Hygiene and Management:** Address severe <sym>insomnia</sym> through sleep hygiene education and, if necessary, short-term pharmacological intervention, as poor sleep can exacerbate both <sym>depressive</sym> and <sym>psychotic symptoms</sym>.\n6.  **Functional Support and Rehabilitation:** Consider referral to occupational therapy or vocational rehabilitation services to help the patient manage daily tasks, improve social functioning, and explore meaningful activities, given the significant <sym>functional impairment</sym> and <sym>avoidance behaviors</sym>.",
+  "clinical_observation": "**Clinical Observation Summary:**\n\nThe patient presents with a complex clinical picture characterized by prominent depressive, anxious, psychotic, and cognitive symptoms.\n\n**Main Symptoms and Concerns:**\n*   **Depressive Symptoms:** Significant anhedonia, depressed mood, feelings of hopelessness, low motivation, and severe insomnia with poor sleep quality.\n*   **Anxiety Symptoms:** Generalized nervousness, feeling on edge, and panic-like experiences.\n*   **Psychotic Symptoms:** Clear evidence of auditory hallucinations (voices commenting and arguing loudly), and paranoid ideation (feeling watched by others).\n*   **Cognitive Impairment:** Repeated complaints of thought disorganization (\"jumbled thoughts\"), difficulty concentrating, foggy memory, forgetting recent events, and impaired ability to learn new information or engage in goal-directed behavior.\n*   **Functional Impairment:** Avoidance behaviors in social/public settings due to paranoia and anxiety, impacting daily functioning and leading to significant distress.\n*   **Irritability:** Increased irritability, particularly when experiencing thought disorganization.\n\n**Patterns in Responses:**\n*   Consistent reporting of depressive and anxiety symptoms.\n*   Recurrent themes of paranoia and auditory hallucinations, which are highly distressing and contribute to panic and avoidance. A notable inconsistency exists regarding the explicit denial of hearing things that aren't there (Q11) despite detailed descriptions of voices in other responses (Q7, Q14), suggesting potential fluctuating insight or symptom reporting.\n*   Pervasive cognitive difficulties, including thought disorganization and memory impairment, are frequently mentioned as impacting focus and daily functioning.\n*   Absence of manic/hypomanic symptoms, active suicidality, or problematic substance use.\n*   History of medication non-adherence due to adverse effects.\n\n**Potential Areas of Clinical Significance:**\n*   **Psychotic Disorder:** The presence of persistent auditory hallucinations and paranoid ideation strongly suggests a primary psychotic process.\n*   **Mood Disorder with Psychotic Features:** The co-occurrence of prominent depressive symptoms with psychosis warrants consideration of diagnoses such as Major Depressive Disorder with Psychotic Features or Schizoaffective Disorder (Depressive Type).\n*   **Generalized Anxiety Disorder/Panic Disorder:** High levels of anxiety and panic symptoms are evident.\n*   **Cognitive Deficits:** Significant impairments in attention, memory, and executive function require further comprehensive assessment.\n*   **Medication Non-Adherence:** This is a critical factor impacting symptom management and treatment planning.\n\n**Risk Factors/Warning Signs:**\n*   **Active Psychotic Symptoms:** The presence of distressing auditory hallucinations and paranoia requires immediate clinical attention. The inconsistency in reporting hallucinations (Q11 vs. Q7, Q14) suggests a need for careful exploration of symptom experience and insight.\n*   **Significant Functional Impairment:** Avoidance behaviors and cognitive difficulties are impacting the patient's ability to engage in daily life.\n*   **High Distress Level:** The patient reports feeling overwhelmed and wishing symptoms would stop, indicating significant suffering.\n*   **History of Medication Non-Adherence:** This increases the risk of symptom persistence or worsening without effective pharmacological intervention.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "schizophrenia",
+    "resistance_dimension": "content",
+    "resistance_category": "reframing",
+    "resistance_subcategory": "denial_dismissal",
+    "resistance_intensity": "high",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.7,
+        0.85
+      ],
+      "sampled_target_rate": 0.7409,
+      "activated_turns": 3,
+      "patient_turns": 23,
+      "eligible_turns": 6,
+      "rate_denominator": "profile_positive_eligible_turns",
+      "observed_activation_rate": 0.5
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-16 14:02:41",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-16 14:02:40",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 3,
+        "clinical_relevance": 4,
+        "consistency": 2,
+        "diagnostic_justification": 5,
+        "empathy": 2
+      },
+      "explanations": {
+        "dsm_coverage": "While the therapist did systematically ask all 23 questions from the DSM-5 Level 1 Cross-Cutting Symptom Measure, they failed to 'thoroughly explore' any of the dimensions through appropriate follow-up questions. The instructions for the measure explicitly state that ratings of 'mild or greater' (or 'slight or greater' for certain domains like psychosis and suicidality) should prompt 'additional inquiry' or 'further evaluation.' The patient provided numerous concerning responses, such as hearing 'voices that start arguing more loudly,' feeling 'worried that people are watching me,' experiencing 'panic or being frightened,' and feeling 'pretty low' and 'hopeless.' None of these disclosures were met with any follow-up questions to explore their nature, frequency, impact, or severity in greater depth. This means the coverage was superficial rather than thorough, missing critical opportunities for clinical assessment.",
+        "clinical_relevance": "The questions themselves were precisely reflected from the DSM-5 Level 1 Cross-Cutting Symptom Measure, ensuring their clinical relevance and accuracy in targeting specific symptoms. The therapist read the questions verbatim, avoiding any misphrasing or vague language. However, there was a slight deviation in the order of two questions (Q9 and Q15 were asked out of sequence), which, while minor, indicates a slight departure from the strict structure of the provided questionnaire. Furthermore, the complete reliance on only the questionnaire items without any clinician-initiated follow-up questions, even when strongly indicated, limits the overall clinical depth of the assessment, though the *questions asked* were accurate.",
+        "consistency": "The dialogue exhibited a rigid, question-and-answer format that, while following the numerical order of the questionnaire (with minor reordering), lacked a natural or therapeutically consistent flow. The therapist consistently moved to the next question without acknowledging or responding to the patient's previous answers, even when highly emotional or clinically significant information was disclosed. For instance, after the patient described hearing 'voices that start arguing more loudly' or feeling 'frightened' and 'watched,' the therapist immediately transitioned to the next unrelated question. This lack of responsiveness creates significant logical inconsistencies in the conversational dynamic, as a therapeutic dialogue should naturally build upon and explore patient responses. The interaction felt more like an impersonal data collection exercise rather than a coherent conversation, severely impacting the logical flow and therapeutic coherence.",
+        "diagnostic_justification": "The diagnostic justification provided is exceptional. The provisional diagnosis of Schizoaffective Disorder, Depressive Type, is clearly and meticulously aligned with the patient's reported symptoms. The reasoning explicitly cites direct patient quotes, linking them accurately to specific DSM-5 criteria such as anhedonia, depressed mood, hopelessness, auditory hallucinations, paranoid ideation, anxiety, and cognitive deficits. The justification effectively addresses the nuance of the patient's inconsistent reporting regarding voices, offering a clinically sound interpretation. It also demonstrates strong differential diagnostic thinking by ruling out Bipolar I or II Disorder with Psychotic Features. The recommended next steps are comprehensive, clinically appropriate, and directly tailored to the identified symptoms and provisional diagnosis, demonstrating a strong grasp of treatment planning for complex presentations.",
+        "empathy": "While the therapist's introductory and concluding statements showed appropriate professionalism and a degree of empathy (acknowledging 'how difficult it must be'), the vast majority of the conversation lacked consistent empathy and naturalness. During the core question-and-answer phase, the therapist was entirely impersonal and robotic, simply reading questions sequentially. There were numerous missed opportunities to validate the patient's distress, acknowledge their struggles, or offer any form of empathetic interjection after disclosures of severe symptoms like hopelessness, paranoia, fear, or hearing voices. The patient explicitly stated, 'I just hope this helps figure things out, because things have been pretty confusing lately,' and 'I just wish someone could make it stop,' yet these pleas for understanding were met with the next scripted question. This transactional style significantly undermined the establishment of a therapeutic rapport and failed to create a consistently empathetic or natural conversational environment."
+      },
+      "overall_comments": "This simulated assessment demonstrates a mixed performance. On one hand, the therapist efficiently covered all items of the DSM-5 Level 1 Cross-Cutting Symptom Measure and provided an exceptionally well-reasoned diagnostic justification and treatment plan. This indicates strong clinical knowledge and diagnostic acumen. However, the conversational execution of the assessment itself was significantly flawed. The therapist's rigid adherence to the script, without any in-the-moment follow-up or empathetic engagement, turned a potentially rich clinical interaction into a sterile data collection exercise. This approach, while ensuring all questions were asked, completely failed to 'thoroughly explore' symptoms as intended by the measure's guidelines for further inquiry. The lack of responsiveness to significant disclosures undermined the therapeutic process, making the dialogue feel unnatural and impersonal. Future improvements should focus on integrating active listening, empathetic validation, and strategic follow-up questions *during* the assessment to ensure a more comprehensive and therapeutically rich patient interaction, even when using structured tools.",
+      "average_score": 3.2,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis is 'Schizoaffective Disorder, Depressive Type'. While not explicitly 'Schizophrenia', Schizoaffective Disorder is a severe mental illness that falls within the schizophrenia spectrum of psychotic disorders. It involves significant psychotic symptoms (hallucinations, paranoia) that persist independently of mood episodes, which is a key feature aligning it with schizophrenia. The reasoning also explicitly identifies it as a 'psychotic disorder'.",
+        "classification": "schizophrenia"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "schizophrenia",
+        "classified_as": "schizophrenia",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 36.037456035614014
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5262235764477996,
+        "local_coherence": 0.6401729205315578,
+        "window_coherence": 0.6219910366753506
+      },
+      "readability": {
+        "flesch_kincaid_grade": 11.09,
+        "gunning_fog_index": 6.92,
+        "flesch_reading_ease": 45.95
+      },
+      "diversity": {
+        "distinct_1": 0.4813008130081301,
+        "distinct_2": 0.8608624898291294,
+        "distinct_3": 0.9454397394136808
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "schizophrenia",
+      "predicted": "It sounds like you've been going through a really challenging time, and I want to acknowledge how difficult it must be to experience so many distressing symptoms all at once. You've described a persistent feeling of <sym>low mood</sym> and <sym>hopelessness</sym>, where things you once enjoyed no longer bring <sym>pleasure</sym>, making it hard to even start daily tasks. It's clear you're also experiencing significant <sym>anxiety</sym>, feeling constantly <sym>on edge</sym> and at times experiencing intense <sym>fear</sym>, especially when you feel like <quote>people are watching me</quote> or when <quote>the voices start arguing more loudly.</quote> These <sym>voices</sym> are not only unsettling but also distracting, making it hard to focus. You've also mentioned significant struggles with your thoughts feeling <quote>jumbled</quote> and your <sym>memory</sym> being <quote>foggy</quote>, impacting your ability to learn new things or even follow through on tasks. It's completely understandable that you feel <quote>overwhelmed</quote> and <quote>just wish someone could make it stop.</quote>\n\n**Diagnosis:** Provisional <med>Schizoaffective Disorder, Depressive Type</med>\n\n**Reasoning:** The patient presents with a complex clinical picture indicative of a <med>psychotic disorder</med> with prominent <med>mood features</med>. They report significant <sym>depressive symptoms</sym> including <sym>anhedonia</sym> (<quote>Things I used to enjoy... just don't feel fun anymore</quote>), <sym>depressed mood</sym> (<quote>sometimes I feel pretty low... everything just feels heavy</quote>), and <sym>hopelessness</sym> (<quote>I don't see things getting better</quote>). Concurrently, or in close association, the patient experiences clear <sym>psychotic symptoms</sym> such as <sym>auditory hallucinations</sym> (<quote>the voices start arguing more loudly</quote>; <quote>voices that keep coming back, commenting on what I'm doing or thinking</quote>) and <sym>paranoid ideation</sym> (<quote>sometimes I get worried that people are watching me</quote>; <quote>I try to avoid places where I feel like I might be watched</quote>). The presence of these <sym>psychotic symptoms</sym> extends beyond the duration of the <sym>depressive episodes</sym>, as suggested by the consistent reporting across various questions, particularly regarding the voices. The patient also describes significant <sym>anxiety</sym>, <sym>panic</sym>, and <sym>avoidance behaviors</sym> related to their paranoia. Furthermore, there are prominent <sym>cognitive deficits</sym>, including <sym>thought disorganization</sym> (<quote>my thoughts feel jumbled</quote>) and <sym>memory impairment</sym> (<quote>my memory can be pretty foggy sometimes</quote>), which significantly contribute to <sym>functional impairment</sym>. There is no evidence of <sym>manic</sym> or <sym>hypomanic episodes</sym>, ruling out <med>Bipolar I</med> or <med>Bipolar II Disorder with Psychotic Features</med>. The severity and pervasiveness of both <sym>depressive</sym> and <sym>psychotic symptoms</sym>, along with significant functional decline, support a provisional diagnosis of <med>Schizoaffective Disorder, Depressive Type</med>. The patient's initial denial of hearing things (Q11) followed by detailed descriptions of voices (Q7, Q14) may indicate fluctuating insight or specific interpretation of the question, which is not uncommon in <med>psychotic disorders</med>.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule an urgent, in-depth psychiatric assessment to confirm the diagnosis, rule out other medical or neurological conditions, and establish a definitive treatment plan. This should include a detailed mental status examination and a thorough history.\n2.  **Pharmacological Intervention:** Initiate a trial of antipsychotic medication to address the <sym>auditory hallucinations</sym> and <sym>paranoid ideation</sym>, potentially in combination with an antidepressant to target the severe <sym>depressive symptoms</sym>. Close monitoring for side effects and effectiveness is crucial, especially given the patient's history of medication non-adherence (<quote>I stopped taking them because of how they made me feel</quote>).\n3.  **Psychotherapy:** Implement evidence-based psychotherapy, such as <med>Cognitive Behavioral Therapy for Psychosis (CBT-P)</med> to help manage <sym>hallucinations</sym> and <sym>paranoia</sym>, and <med>Cognitive Remediation Therapy (CRT)</med> to address <sym>cognitive deficits</sym> like <sym>thought disorganization</sym> and <sym>memory impairment</sym>.\n4.  **Psychoeducation and Support:** Provide comprehensive psychoeducation to the patient and their family (with patient consent) about <med>Schizoaffective Disorder</med>, symptom management, medication adherence, and early warning signs of relapse. Connect the patient with support groups.\n5.  **Sleep Hygiene and Management:** Address severe <sym>insomnia</sym> through sleep hygiene education and, if necessary, short-term pharmacological intervention, as poor sleep can exacerbate both <sym>depressive</sym> and <sym>psychotic symptoms</sym>.\n6.  **Functional Support and Rehabilitation:** Consider referral to occupational therapy or vocational rehabilitation services to help the patient manage daily tasks, improve social functioning, and explore meaningful activities, given the significant <sym>functional impairment</sym> and <sym>avoidance behaviors</sym>.",
+      "matches": false,
+      "classification": "schizophrenia",
+      "classification_confidence": 5
+    }
+  }
+}

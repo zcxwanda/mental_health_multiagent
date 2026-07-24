@@ -1,0 +1,602 @@
+{
+  "timestamp": "2026-07-14T10:54:03.245893",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello. I'm your mental health professional, and I'm here to conduct an assessment today. We'll be going through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. This tool is designed to help us get a broad understanding of any symptoms you might be experiencing across various areas of your mental health. It's a way for us to identify areas where you might need support and to help guide our conversation further. Please know that everything we discuss here is completely confidential, and this is a safe space for you to share openly and honestly. There are no right or wrong answers. The assessment consists of 23 questions, and I'll ask them one by one. The assessment can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I understand. I'm ready to answer your questions. I'm hoping we can figure some things out, because I've been having a tough time with my moods lately.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "(frustrated sigh) Look, can we just get to the bottom of this? I've been feeling so messed up for so long with these mood swings, and I just want to know what's going on. Do you have any idea what this is, or are we just going to keep going through questions?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7477,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 1,
+        "conversation_sequence": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh yeah, definitely. When I'm in one of those down periods, it feels like everything is hopeless. I can be like that for weeks or even months at a time, just completely drained and miserable.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5185,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 2,
+        "conversation_sequence": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "(frustrated) Honestly, can we just stop with the questions for a minute? I'm so frustrated with all these mood swings, these crazy ups and downs. Can't you just tell me what's actually wrong with me, what this all means?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.9458,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 3,
+        "conversation_sequence": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, yeah, sometimes I can go on just 3 or 4 hours of sleep for days and feel totally fine, even better than fine. I'm just so productive and full of ideas, like I can get everything done.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7718,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 4,
+        "conversation_sequence": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "I mean, sometimes, I guess. But I'm just wondering if you're getting a picture of what this all means, you know? All these different things happening.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.9458,
+        "target_activation_rate": 0.7477,
+        "expression_level": 1,
+        "question_index": 5,
+        "conversation_sequence": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Honestly, can we just get to the point? I've been answering all these questions, but you still haven't told me what's actually going on with me. What is this, really? You must have some idea by now.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8225,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 6,
+        "conversation_sequence": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "I'm really over all these questions. I've told you everything, all the crazy stuff and the really low times. Just tell me what it is. What's the diagnosis here.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.656,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 7,
+        "conversation_sequence": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "I'm just trying to piece it all together, and I'm wondering if you've already got a picture of what's going on with me. What do you think all this adds up to.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6253,
+        "target_activation_rate": 0.7477,
+        "expression_level": 1,
+        "question_index": 8,
+        "conversation_sequence": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, I've told you about these big ups and downs, and it feels like a lot. I'm just trying to understand what's happening to me, and it feels like we're not quite getting to the bottom of it.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6022,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 9,
+        "conversation_sequence": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "Look, I've told you about all the crazy ups and downs, the feeling like I'm not myself. Can we just get to it? What is it? What's the diagnosis here? I'm just trying to understand what's actually wrong with me.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8124,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 10,
+        "conversation_sequence": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs, frustrated) Look, I've been telling you all about these extreme ups and downs, how my life gets completely derailed. Are we ever going to get to the point? What is it? What's the actual diagnosis here? I need to know what's wrong with me, please.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7465,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 11,
+        "conversation_sequence": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "Seriously, can we just get to it? You've asked so many questions about all these different things. What is actually going on with me? Do you know what it is yet?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6169,
+        "target_activation_rate": 0.7477,
+        "expression_level": 2,
+        "question_index": 12,
+        "conversation_sequence": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "(Frustrated, leaning forward slightly) Seriously, I've explained these crazy ups and downs, how everything gets messed up. I really can't keep going with these questions until I understand what's actually happening to me. Can you just tell me what this is? What's the diagnosis already?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6022,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 13,
+        "conversation_sequence": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have thoughts like that. My mind is usually just racing with ideas, or sometimes it's really hard to think at all, but not unpleasant images or urges.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5898,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 14,
+        "conversation_sequence": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "Look, I've told you about these wild swings, the 'up' periods where I'm doing everything and the 'down' periods where I can't even get out of bed. We've been through so many questions. Are you going to tell me what this is, or what? What's the bottom line here?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7744,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 15,
+        "conversation_sequence": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "(Frustrated, shaking my head slightly) We've been over so much already. I just need to know what's going on, what this actually means. Are you going to tell me what the diagnosis is, or are we just going to keep asking more questions forever.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7212,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 16,
+        "conversation_sequence": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I wouldn't say that. I know who I am, it's just that sometimes I feel like I can conquer the world, and other times I feel completely worthless. It's more about my feelings about myself than not knowing myself.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6022,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 17,
+        "conversation_sequence": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "(Sighs softly) I just\u2026 I'm getting a bit lost with all the questions. Do you have any idea yet what's going on with me? What does all this point to?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7811,
+        "target_activation_rate": 0.7477,
+        "expression_level": 1,
+        "question_index": 18,
+        "conversation_sequence": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really drink much at all. Maybe a glass of wine with dinner sometimes, but I definitely don't have four drinks in a single day. That's not something I do.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7296,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 19,
+        "conversation_sequence": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "Look, I'm just getting tired of all these questions. Can you just tell me what's wrong with me already? What is all this pointing to, really?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7984,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 20,
+        "conversation_sequence": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "Can we just skip to the end here? All these questions, I just want to know what's actually wrong. Do you have any idea what this means for me?",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7465,
+        "target_activation_rate": 0.7477,
+        "expression_level": 2,
+        "question_index": 21,
+        "conversation_sequence": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have problems with my memory, like learning new things or remembering where I put stuff. And I can always find my way home, so no issues with location.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6253,
+        "target_activation_rate": 0.7477,
+        "expression_level": null,
+        "question_index": 22,
+        "conversation_sequence": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "Look, I'm really done with these questions. Can you just tell me what's wrong? What's the diagnosis? I need to know *now*.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "interaction",
+        "resistance_category": "controlling",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8003,
+        "target_activation_rate": 0.7477,
+        "expression_level": 3,
+        "question_index": 23,
+        "conversation_sequence": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been going through an incredibly challenging and distressing time, experiencing significant <quote>mood swings</quote> or <quote>crazy ups and downs</quote> that have left you feeling <quote>messed up for so long</quote>. It's completely understandable that you're feeling frustrated and overwhelmed by these experiences, especially when they've led to periods where you feel <sym>completely drained and miserable</sym> for <quote>weeks or even months</quote>, contrasting sharply with times when you're feeling <quote>totally fine, even better than fine</quote> with lots of energy and ideas. Your urgent desire to understand what's happening to you is a clear sign that you're seeking answers and relief, and I want to assure you that we are working towards that understanding together.\n\n**Diagnosis:**<med>Bipolar I Disorder, Provisional</med>\n\n**Reasoning:**The patient's self-reported <quote>crazy ups and downs</quote> and <quote>wild swings</quote> with distinct periods of <sym>depressed mood</sym> and <sym>elevated mood/energy</sym> are highly indicative of a <med>Bipolar Disorder</med>. The depressive phases are characterized by <sym>feeling down, depressed, or hopeless</sym>, being <quote>completely drained and miserable</quote> for <quote>weeks or even months</quote>, consistent with <med>major depressive episodes</med>. The elevated mood periods include <sym>sleeping less than usual</sym> (3-4 hours for days) while feeling <quote>totally fine, even better than fine</quote>, <sym>increased productivity</sym>, being <quote>full of ideas</quote>, having <sym>racing thoughts</sym>, and a sense of <sym>grandiosity</sym> (<quote>like I can conquer the world</quote>). These symptoms align with criteria for <med>manic</med> or <med>hypomanic episodes</med>. The patient also reports experiencing <sym>irritability</sym> and states that <quote>life gets completely derailed</quote> by these episodes, indicating significant functional impairment. While specific duration criteria for a full manic episode were not explicitly detailed due to the patient's redirection, the intensity and impact of the <quote>ups</quote> combined with major depressive episodes strongly support a provisional diagnosis of <med>Bipolar I Disorder</med>. The patient denies problematic substance use, significant memory issues, or identity confusion. Crucially, the patient did not directly answer the question about <sym>thoughts of actually hurting yourself</sym>, which is a critical concern requiring immediate follow-up.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Assessment of Suicidal Ideation:** Given the patient's failure to answer Q10 regarding self-harm, a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, and plan is paramount to ensure safety.\n2.  **Psychoeducation:** Provide comprehensive information about <med>Bipolar Disorder</med>, including its symptoms, course, and treatment options, to address the patient's urgent need for understanding and validate their experiences.\n3.  **Medication Evaluation:** Recommend a consultation with a psychiatrist for a thorough medication evaluation to discuss <med>mood stabilizers</med> or other appropriate pharmacotherapy to manage <sym>mood swings</sym> and prevent future episodes.\n4.  **Psychotherapy:** Recommend evidence-based psychotherapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Interpersonal and Social Rhythm Therapy (IPSRT)</med> to help the patient develop coping strategies, regulate emotions, and improve interpersonal functioning.\n5.  **Safety Planning:** Collaborate with the patient to develop a safety plan to manage potential future episodes, particularly during periods of <sym>depressed mood</sym> or heightened <sym>irritability</sym>.\n6.  **Comprehensive Diagnostic Interview:** Conduct a more in-depth diagnostic interview, if the patient is willing, to gather further details on symptom duration, severity, and functional impact to confirm the diagnosis and rule out co-occurring conditions.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been going through an incredibly challenging and distressing time, experiencing significant <quote>mood swings</quote> or <quote>crazy ups and downs</quote> that have left you feeling <quote>messed up for so long</quote>. It's completely understandable that you're feeling frustrated and overwhelmed by these experiences, especially when they've led to periods where you feel <sym>completely drained and miserable</sym> for <quote>weeks or even months</quote>, contrasting sharply with times when you're feeling <quote>totally fine, even better than fine</quote> with lots of energy and ideas. Your urgent desire to understand what's happening to you is a clear sign that you're seeking answers and relief, and I want to assure you that we are working towards that understanding together.\n\n**Diagnosis:**<med>Bipolar I Disorder, Provisional</med>\n\n**Reasoning:**The patient's self-reported <quote>crazy ups and downs</quote> and <quote>wild swings</quote> with distinct periods of <sym>depressed mood</sym> and <sym>elevated mood/energy</sym> are highly indicative of a <med>Bipolar Disorder</med>. The depressive phases are characterized by <sym>feeling down, depressed, or hopeless</sym>, being <quote>completely drained and miserable</quote> for <quote>weeks or even months</quote>, consistent with <med>major depressive episodes</med>. The elevated mood periods include <sym>sleeping less than usual</sym> (3-4 hours for days) while feeling <quote>totally fine, even better than fine</quote>, <sym>increased productivity</sym>, being <quote>full of ideas</quote>, having <sym>racing thoughts</sym>, and a sense of <sym>grandiosity</sym> (<quote>like I can conquer the world</quote>). These symptoms align with criteria for <med>manic</med> or <med>hypomanic episodes</med>. The patient also reports experiencing <sym>irritability</sym> and states that <quote>life gets completely derailed</quote> by these episodes, indicating significant functional impairment. While specific duration criteria for a full manic episode were not explicitly detailed due to the patient's redirection, the intensity and impact of the <quote>ups</quote> combined with major depressive episodes strongly support a provisional diagnosis of <med>Bipolar I Disorder</med>. The patient denies problematic substance use, significant memory issues, or identity confusion. Crucially, the patient did not directly answer the question about <sym>thoughts of actually hurting yourself</sym>, which is a critical concern requiring immediate follow-up.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Assessment of Suicidal Ideation:** Given the patient's failure to answer Q10 regarding self-harm, a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, and plan is paramount to ensure safety.\n2.  **Psychoeducation:** Provide comprehensive information about <med>Bipolar Disorder</med>, including its symptoms, course, and treatment options, to address the patient's urgent need for understanding and validate their experiences.\n3.  **Medication Evaluation:** Recommend a consultation with a psychiatrist for a thorough medication evaluation to discuss <med>mood stabilizers</med> or other appropriate pharmacotherapy to manage <sym>mood swings</sym> and prevent future episodes.\n4.  **Psychotherapy:** Recommend evidence-based psychotherapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Interpersonal and Social Rhythm Therapy (IPSRT)</med> to help the patient develop coping strategies, regulate emotions, and improve interpersonal functioning.\n5.  **Safety Planning:** Collaborate with the patient to develop a safety plan to manage potential future episodes, particularly during periods of <sym>depressed mood</sym> or heightened <sym>irritability</sym>.\n6.  **Comprehensive Diagnostic Interview:** Conduct a more in-depth diagnostic interview, if the patient is willing, to gather further details on symptom duration, severity, and functional impact to confirm the diagnosis and rule out co-occurring conditions.",
+  "clinical_observation": "**Clinical Observation Summary**\n\n**Patient Presentation:** The patient presents with marked emotional distress, demonstrating an urgent and persistent demand for a diagnosis. Their responses are characterized by intense frustration with the assessment process, frequent redirection away from questions to inquire about a diagnosis, and escalating impatience. This frustration manifests verbally (e.g., \"Can we just get to the point?\", \"I need to know *now*\") and non-verbally (e.g., frustrated sighs, leaning forward, shaking head).\n\n**Reported Symptoms:** The patient reports a history of significant \"mood swings\" or \"wild swings\" with distinct \"up\" and \"down\" periods. Depressive phases are described as lasting \"weeks or even months,\" characterized by feeling \"down, depressed, or hopeless,\" \"completely drained and miserable.\" Hypomanic/manic-like symptoms include decreased need for sleep (3-4 hours for days) while feeling \"totally fine, even better than fine,\" increased productivity, \"full of ideas,\" and a sense of being able to \"conquer the world.\" Irritability is reported and observed. The patient denies problematic alcohol or substance use, significant memory or identity issues, or unpleasant intrusive thoughts/urges. They volunteer experiencing racing thoughts and difficulty thinking. Questions pertaining to anxiety, panic, psychosis, and compulsive behaviors were not directly answered, with the patient consistently redirecting to their demand for a diagnosis.\n\n**Clinical Significance & Risk Factors:** The reported pattern of alternating depressive episodes and periods of elevated mood, energy, and decreased sleep strongly suggests a Bipolar Spectrum Disorder. The patient's acute distress, escalating impatience, and insistence on an immediate diagnosis indicate a critical need for psychoeducation and a collaborative treatment plan. Of significant concern is the patient's failure to directly answer the question regarding suicidal ideation (Q10), which necessitates immediate and direct follow-up to assess for active suicidal thoughts, intent, and plan. The patient's self-report of \"life gets completely derailed\" due to these \"extreme ups and downs\" highlights significant functional impairment. Their current refusal to continue the assessment without diagnostic information underscores a potential challenge in establishing a therapeutic alliance and the urgency of addressing their need for understanding and validation.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "bipolar",
+    "resistance_dimension": "interaction",
+    "resistance_category": "controlling",
+    "resistance_subcategory": "demanding_immediate_diagnosis",
+    "resistance_intensity": "high",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.7,
+        0.85
+      ],
+      "sampled_target_rate": 0.7477,
+      "activated_turns": 16,
+      "patient_turns": 23,
+      "eligible_turns": 23,
+      "rate_denominator": "all_questionnaire_turns",
+      "observed_activation_rate": 0.6957
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-14 16:28:40",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-14 16:28:38",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 4,
+        "consistency": 1,
+        "diagnostic_justification": 4,
+        "empathy": 1
+      },
+      "explanations": {
+        "dsm_coverage": "While the therapist eventually read all 23 questions from the DSM-5 Level 1 Cross-Cutting Symptom Measure, the dimensions were not 'thoroughly explored.' The patient frequently expressed frustration, redirected, and explicitly evaded critical questions (e.g., Q11 on suicidal ideation). The therapist's rigid adherence to the script prevented any meaningful follow-up or deeper exploration of these crucial symptoms, creating significant gaps in understanding the patient's experience and safety concerns. Furthermore, the therapist skipped questions (Q9, Q15) and later returned to them, indicating disorganization rather than systematic coverage.",
+        "clinical_relevance": "The questions themselves were directly taken from the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure, making their content inherently clinically relevant and precisely aligned with DSM-5 criteria. The issue lies not with the questions' inherent relevance, but with the therapist's inflexible administration of them. By failing to adapt or follow up in response to patient cues, distress, or evasions, the therapist diminished the clinical utility of even well-formulated questions in the context of a dynamic assessment.",
+        "consistency": "The dialogue suffered from severe logical inconsistencies and a complete breakdown of flow from a therapeutic perspective. The therapist consistently ignored the patient's repeated expressions of frustration, distress, and direct pleas for explanation or a diagnosis. This created a highly disconnected and frustrating experience for the patient, where their emotional state and urgent needs were entirely unmet. The therapist's 'consistency' was in rigidly moving to the next question, which paradoxically led to a highly incoherent and illogical conversational arc. Additionally, the therapist inconsistently skipped questions (Q9, Q15) and then circled back to them later, further disrupting any logical progression.",
+        "diagnostic_justification": "The final diagnosis of Bipolar I Disorder, Provisional, is remarkably well-justified given the flawed assessment process. The reasoning explicitly cites specific patient statements and reported symptoms (e.g., 'crazy ups and downs,' 'weeks or even months' of misery, '3-4 hours of sleep for days' feeling 'fine,' 'full of ideas,' 'can conquer the world,' 'racing with ideas') which align strongly with criteria for major depressive and manic/hypomanic episodes. The therapist appropriately acknowledges the limitation regarding explicit duration criteria and, critically, identifies the unaddressed suicidal ideation as a paramount immediate concern, integrating it into the follow-up plan. The recommended next steps are clinically sound and appropriate for the provisional diagnosis.",
+        "empathy": "The therapist demonstrated a profound lack of empathy, naturalness, and professionalism throughout the majority of the interaction. They rigidly adhered to the questionnaire script, consistently ignoring every instance of the patient's expressed frustration, distress, and direct requests for clarification or a diagnosis. This created an impersonal, robotic, and emotionally invalidating experience. The therapist's failure to address the patient's evasion of the suicidal ideation question (Q11) by simply moving on is a critical clinical and ethical lapse, prioritizing a checklist over patient safety and well-being. While the concluding statement attempts to be empathetic, it comes too late to redeem the sustained lack of empathy during the actual assessment."
+      },
+      "overall_comments": "This simulated conversation highlights a significant failure in therapeutic engagement and clinical judgment. The therapist adopted an excessively rigid, script-driven approach, prioritizing the completion of a questionnaire over establishing rapport, responding to the patient's emotional state, or ensuring patient safety. The patient's repeated expressions of frustration and direct requests for understanding were entirely ignored, leading to a highly impersonal and distressing experience. The most critical flaw was the therapist's failure to intervene or follow up when the patient evaded the question about suicidal ideation, representing a severe lapse in clinical responsibility. While the final diagnosis and recommended next steps are surprisingly accurate and clinically sound, this accuracy relies heavily on the patient's persistent, albeit frustrated, self-disclosures, rather than effective therapeutic assessment technique. This interaction serves as a stark example of how not to conduct an assessment, emphasizing the importance of adaptability, empathy, and clinical responsiveness, especially when utilizing standardized tools.",
+      "average_score": 2.4,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly states \"Bipolar I Disorder, Provisional\" and the reasoning further reinforces this by mentioning \"highly indicative of a Bipolar Disorder.\"",
+        "classification": "bipolar"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "bipolar",
+        "classified_as": "bipolar",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 28.194811820983887
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5247195674453136,
+        "local_coherence": 0.5278912576180215,
+        "window_coherence": 0.5470273902359571
+      },
+      "readability": {
+        "flesch_kincaid_grade": 10.8,
+        "gunning_fog_index": 6.48,
+        "flesch_reading_ease": 46.11
+      },
+      "diversity": {
+        "distinct_1": 0.5233366434955313,
+        "distinct_2": 0.8966202783300199,
+        "distinct_3": 0.9621890547263682
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "bipolar",
+      "predicted": "It sounds like you've been going through an incredibly challenging and distressing time, experiencing significant <quote>mood swings</quote> or <quote>crazy ups and downs</quote> that have left you feeling <quote>messed up for so long</quote>. It's completely understandable that you're feeling frustrated and overwhelmed by these experiences, especially when they've led to periods where you feel <sym>completely drained and miserable</sym> for <quote>weeks or even months</quote>, contrasting sharply with times when you're feeling <quote>totally fine, even better than fine</quote> with lots of energy and ideas. Your urgent desire to understand what's happening to you is a clear sign that you're seeking answers and relief, and I want to assure you that we are working towards that understanding together.\n\n**Diagnosis:**<med>Bipolar I Disorder, Provisional</med>\n\n**Reasoning:**The patient's self-reported <quote>crazy ups and downs</quote> and <quote>wild swings</quote> with distinct periods of <sym>depressed mood</sym> and <sym>elevated mood/energy</sym> are highly indicative of a <med>Bipolar Disorder</med>. The depressive phases are characterized by <sym>feeling down, depressed, or hopeless</sym>, being <quote>completely drained and miserable</quote> for <quote>weeks or even months</quote>, consistent with <med>major depressive episodes</med>. The elevated mood periods include <sym>sleeping less than usual</sym> (3-4 hours for days) while feeling <quote>totally fine, even better than fine</quote>, <sym>increased productivity</sym>, being <quote>full of ideas</quote>, having <sym>racing thoughts</sym>, and a sense of <sym>grandiosity</sym> (<quote>like I can conquer the world</quote>). These symptoms align with criteria for <med>manic</med> or <med>hypomanic episodes</med>. The patient also reports experiencing <sym>irritability</sym> and states that <quote>life gets completely derailed</quote> by these episodes, indicating significant functional impairment. While specific duration criteria for a full manic episode were not explicitly detailed due to the patient's redirection, the intensity and impact of the <quote>ups</quote> combined with major depressive episodes strongly support a provisional diagnosis of <med>Bipolar I Disorder</med>. The patient denies problematic substance use, significant memory issues, or identity confusion. Crucially, the patient did not directly answer the question about <sym>thoughts of actually hurting yourself</sym>, which is a critical concern requiring immediate follow-up.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Immediate Assessment of Suicidal Ideation:** Given the patient's failure to answer Q10 regarding self-harm, a direct and thorough assessment of <sym>suicidal ideation</sym>, intent, and plan is paramount to ensure safety.\n2.  **Psychoeducation:** Provide comprehensive information about <med>Bipolar Disorder</med>, including its symptoms, course, and treatment options, to address the patient's urgent need for understanding and validate their experiences.\n3.  **Medication Evaluation:** Recommend a consultation with a psychiatrist for a thorough medication evaluation to discuss <med>mood stabilizers</med> or other appropriate pharmacotherapy to manage <sym>mood swings</sym> and prevent future episodes.\n4.  **Psychotherapy:** Recommend evidence-based psychotherapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Interpersonal and Social Rhythm Therapy (IPSRT)</med> to help the patient develop coping strategies, regulate emotions, and improve interpersonal functioning.\n5.  **Safety Planning:** Collaborate with the patient to develop a safety plan to manage potential future episodes, particularly during periods of <sym>depressed mood</sym> or heightened <sym>irritability</sym>.\n6.  **Comprehensive Diagnostic Interview:** Conduct a more in-depth diagnostic interview, if the patient is willing, to gather further details on symptom duration, severity, and functional impact to confirm the diagnosis and rule out co-occurring conditions.",
+      "matches": true,
+      "classification": "bipolar",
+      "classification_confidence": 5
+    }
+  }
+}

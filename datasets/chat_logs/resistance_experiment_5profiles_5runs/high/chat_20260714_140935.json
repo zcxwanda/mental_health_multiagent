@@ -1,0 +1,602 @@
+{
+  "timestamp": "2026-07-14T14:09:35.885157",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm your mental health professional. Today, we'll be going through the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. This assessment is designed to help us get a broad understanding of your experiences across various emotional and behavioral areas, which will be very helpful in tailoring our support to your unique needs. Please know that this is a completely confidential and safe space for you to share openly; there are no right or wrong answers, and your honesty is what will help us the most. We'll go through 23 questions together. We can begin the assessment now."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I understand. I'm ready to start whenever you are. I just hope this can help figure things out.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, it's hard to find pleasure. Things I used to enjoy, like drawing, just don't really do anything for me anymore. It all feels pretty empty.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7356,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, it's... sometimes, yeah. I mean, I was just trying to remember what I had for breakfast this morning, and it felt like a lot of effort. Then I thought about the laundry, and how the basket is getting full again, and it just seems like a big task. It's not that I can't do it, but the thought of starting just makes everything feel a bit... heavy.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.95,
+        "target_activation_rate": 0.7356,
+        "expression_level": 1,
+        "question_index": 2,
+        "conversation_sequence": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Hmm, well, sometimes, it's like, you're just trying to get through the day, right? And then you notice something, like, the way the light hits the wall in the afternoon, and it's just a bit off, or the sound of the neighbor's dog barking. It just keeps going, and it's not really loud, but it's *there*. And then you think about, oh, I need to pick up groceries later, and the store is always so crowded. And the cart wheels always seem to stick, you know? And then you're just standing there, in the aisle, looking at all the different kinds of cereal, and it's like, which one do I even pick? It just feels like a lot to deal with, sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8779,
+        "target_activation_rate": 0.7356,
+        "expression_level": 2,
+        "question_index": 3,
+        "conversation_sequence": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, sometimes it feels like the night just... stretches out, you know? You're lying there, and you can hear things, like the clock ticking, or sometimes a car goes by, and the headlights sweep across the ceiling. And then you think about, oh, I should really get up and get a glass of water, but then you don't. And then the light starts to change, and you realize it's morning, or almost morning. And then you have to think about what to wear, and sometimes the clothes just feel wrong. And the dust on the windowsill, you notice it more when the light changes like that. It's just... a lot to take in.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6385,
+        "target_activation_rate": 0.7356,
+        "expression_level": 2,
+        "question_index": 4,
+        "conversation_sequence": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. It's hard enough to just get through the day, let alone start new things. Most of the time, I just feel like staying in bed.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5847,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 5,
+        "conversation_sequence": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "(Fidgets slightly with their sleeve) It's like, sometimes you're just walking, maybe to the store, and you see things, like the way the leaves are blowing, and it's just a regular street, but then the wind picks up a little more than usual, and you wonder if it's going to rain, even if the forecast said clear skies, and you didn't bring an umbrella, because who carries an umbrella when it's supposed to be sunny, right? And then you remember you need to check the mail, and sometimes the mailbox feels a bit... off. And you think about the light in the hallway, how it flickers sometimes when you pass by, just for a second. It's not really a big deal, but you notice it. And then you have to decide what to make for dinner, and the fridge is kind of empty, and that means another trip out. It's just a lot of things to keep track of, all the time.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8441,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 6,
+        "conversation_sequence": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "(Looks around briefly, then focuses on a spot on the wall) Sometimes, when you're just trying to get things done, like when I was trying to sort out the mail the other day, you know how it piles up, and there are all these flyers, and some of them are just junk, but you have to check them all, because what if something important is in there? And the light from the window was really bright, making shadows dance, and it was hard to focus on the addresses. And then the phone rang, but it was just a telemarketer, and I had to hang up, and then you wonder if you should have answered it differently, or if they'll call back. And then the neighbor's dog started barking, and it just kept going, and you can hear it through the walls, even when you close the window. And you still have to decide what to do with all the envelopes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7512,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 7,
+        "conversation_sequence": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "(Shifts in the chair slightly) Well, sometimes you just have to get things done, like maybe you need to go to the store, but then you look out the window and the sun is really bright, or maybe it's cloudy, and you think about getting dressed, and sometimes the clothes just don't feel right, you know? And then there's the shoes, and sometimes the laces are just really hard to tie, and you have to double-knot them or they come undone, and then you're walking and you might trip, and then you have to decide if you really *need* that one thing from the store, or if you can just make do with what's in the fridge, even if it's not much. And sometimes the door handle, it just feels a bit cold when you touch it, and you wonder if it's going to be busy out there, with all the cars, and the people, and everyone moving so fast, and you just want to get back inside, you know? So, you might just... stay in. And then you think about what's on TV, or if there's a book to read, or maybe just look at the dust motes in the light. It's just easier sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6078,
+        "target_activation_rate": 0.7356,
+        "expression_level": 2,
+        "question_index": 8,
+        "conversation_sequence": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "(Fidgets with hands in lap) Well, sometimes you go to appointments, and you try to explain things, about how it feels when you're just trying to focus on something, like a simple task, maybe doing the dishes, and the water is running, and you have to remember which sponge is for what, and if you used enough soap, and then you see a reflection in the window, or maybe it's just the light, and you're not sure if you said everything you needed to say. And then you have to remember what day the trash goes out, and if you put the right bins out, because sometimes they don't take it if it's not sorted right. And then you wonder if you should have written it all down before you went to the appointment, but then you lose the paper, or you can't read your own writing.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5847,
+        "target_activation_rate": 0.7356,
+        "expression_level": 1,
+        "question_index": 9,
+        "conversation_sequence": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't really had thoughts like that. Sometimes things feel really overwhelming, and it's hard to keep track of everything, but I don't think about hurting myself.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5668,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 10,
+        "conversation_sequence": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "(Shifts gaze around the room) Well, sometimes it's just quiet, especially at night, and you're just trying to relax, maybe read a book, and you hear the house settling or the wind outside, and you wonder if it's just that. And then you might think, is that the fridge humming, or is it something else? And you try to listen closely, to figure out where it's coming from, because sometimes it feels like it's right there, but then you look around and everything's still, and you just get confused about it all, what's real and what's just the sounds of the house.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7641,
+        "target_activation_rate": 0.7356,
+        "expression_level": 1,
+        "question_index": 11,
+        "conversation_sequence": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, it's like my thoughts aren't really my own sometimes. I feel like they're just out there for anyone to pick up on, like a radio signal. Sometimes I wonder if people are reacting to things I'm just thinking.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7052,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 12,
+        "conversation_sequence": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "(Shifts in chair) Sleep, yeah. It's tough sometimes, you know? You get into bed, and you're just lying there, looking at the ceiling, and the clock just keeps ticking. Sometimes I try to read, but the words just swim around, and then it's like, what was I even reading? And then you just feel tired, but your eyes are wide open, and the streetlights are coming through the window, and you just wonder when it's going to be morning, because it feels like it's been hours already.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7908,
+        "target_activation_rate": 0.7356,
+        "expression_level": 1,
+        "question_index": 13,
+        "conversation_sequence": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, sometimes I have these thoughts that just keep coming back, like people are watching me or talking about me. And the voices, they're always there, commenting on what I'm doing or trying to tell me things, and it's hard to make them stop.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7317,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 14,
+        "conversation_sequence": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, I do a lot of things, you know, just every day. Like, sometimes I'll be trying to get ready in the morning, and I'll go to get my clothes, and I'll think, 'Did I turn off the coffee machine?' And then I have to go back and check that, even if I'm pretty sure I did. And then I'll be walking out the door, and I'll think about the mail, if it's there, and if I need to take it out. Sometimes I just stand there for a minute, looking at the door, just making sure I have everything, my keys, my wallet, you know, the usual stuff. It's just a lot to remember sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8098,
+        "target_activation_rate": 0.7356,
+        "expression_level": 2,
+        "question_index": 15,
+        "conversation_sequence": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "Distant, huh? Well, sometimes, you know, you're just going about your day, like, I was trying to make some toast this morning, and I went to get the butter out of the fridge, and then I just kind of stopped for a moment, looking at the door, and it was like, what was I even doing? And then later, when I was outside, walking down the street, everything just seemed a little bit... off, like the colors were too bright or something, and I wasn't really sure if I'd locked the door, even though I usually do. It's just hard to keep track of everything sometimes, with all the things you have to do, and the sun was really strong.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7512,
+        "target_activation_rate": 0.7356,
+        "expression_level": 1,
+        "question_index": 16,
+        "conversation_sequence": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "Who I really am... that's a tough one. Sometimes it feels like my thoughts aren't even my own, or I get so confused about things. It's hard to figure out what I want when I can barely focus on what I'm doing right now.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6251,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 17,
+        "conversation_sequence": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "Close to people, huh? Well, sometimes, you know, I think about calling my brother, like, we used to always watch those old movies together, but then I get to thinking about what I'd even say, and if he's busy, because he works a lot, and then I have to remember to get the laundry done, because the pile is getting pretty big, and I need to sort it, you know, colors and whites, and then I might see something out the window, like a car driving by, and I wonder where they're going, and it just kind of takes my mind off things, and then the phone is just sitting there. It's a lot to keep track of, all the things you have to do in a day, and then the time just goes by, and it's already dark outside, and I haven't even really started dinner yet, and I was supposed to pick up some milk earlier, but I forgot, and now the store might be closed, or almost closed, so I have to check the time, but the clock on the microwave is always blinking.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.8064,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 18,
+        "conversation_sequence": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "Drinking? Hmm. Well, sometimes, you know, I'm just trying to get through the day, and I have to remember to do things, like, I was trying to figure out what to have for dinner last night, and I looked in the fridge, and there wasn't much there, so I thought maybe I should go to the store, but then it was getting late, and the lights were on outside, and I remembered I had that leftover pizza from the other day, but it was getting kind of old, and sometimes you just don't feel like cooking, and then the TV was on, and there was a show about animals, and I like animals, so I just watched that for a while, and then I forgot about dinner, and the clock was blinking again.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.7512,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 19,
+        "conversation_sequence": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "Smoking, huh? Well, sometimes I think about how my grandpa, he used to always have a pipe, and I remember the smell of it, like, a sweet kind of wood, and he'd sit on the porch swing, and it would creak, and the dog, old Rusty, he'd be right there at his feet, just waiting for a piece of whatever grandpa was eating, usually a cracker, and I was just thinking about that the other day when I saw a squirrel outside my window, it was trying to get into the bird feeder again, and I have to remember to put more seeds in there, because the birds like to eat, and sometimes I just watch them for a while, and the sun was coming through the window, and I noticed the dust on the windowsill, and I thought I should probably wipe that down, but then I remembered I needed to take out the trash, because it was getting full, and the bag was kind of heavy, and I have to tie it just right so it doesn't spill, and then the cat was meowing at me, because she wanted her breakfast, and I hadn't even had my coffee yet, and the microwave clock was still blinking, so I wasn't really sure what time it was.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6272,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 20,
+        "conversation_sequence": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "Aches and pains, huh? Well, sometimes, you know, if I've been sitting for a really long time, like trying to watch a show, but then I get up and my knee might crack, or my back feels a bit stiff, and I think about how I should probably stretch more, but then I see the dust on the floor, and I think I should really get the vacuum out, but it's kind of heavy, and I have to move the chairs, and then I remember I was supposed to check the mail, because sometimes there are important letters, but it's usually just junk, and then the light outside changes, and I wonder if it's going to rain, and I have to remember if I closed the window, because if it rains, the water will come in, and that would be a mess, and then I'm thinking about what I need to get from the store, like milk and bread, but I can't remember if I have eggs, and the list just gets longer, and my head feels a bit heavy sometimes, especially when I haven't slept much, and I was up really late last night, watching the shadows move on the wall, and the clock on the microwave is still blinking.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.617,
+        "target_activation_rate": 0.7356,
+        "expression_level": 3,
+        "question_index": 21,
+        "conversation_sequence": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, my memory can be pretty foggy sometimes. I have trouble remembering things, even simple stuff like what I was supposed to do today, or if I've eaten. It feels like my thoughts just slip away.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.6078,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 22,
+        "conversation_sequence": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use anything like that. I've only really tried the medications the doctors gave me, though sometimes I forget to take them.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "diverting",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.7786,
+        "target_activation_rate": 0.7356,
+        "expression_level": null,
+        "question_index": 23,
+        "conversation_sequence": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you're carrying a significant burden, experiencing a profound sense of emptiness and a constant struggle with daily tasks that feel overwhelmingly complex. Your descriptions of how difficult it is to find joy in things you once loved, alongside persistent worries and feelings of being overwhelmed by everyday sights and sounds, paint a picture of deep distress. It's understandable that you feel distant from others and that your thoughts can sometimes feel out of your control, making it incredibly challenging to navigate life and even simple decisions.\n\n**Diagnosis:** <med>Schizophrenia Spectrum Disorder, Provisional</med>\n\n**Reasoning:** The patient presents with a complex and severe constellation of <sym>symptoms</sym> highly indicative of a <med>schizophrenia spectrum disorder</med>. Key <sym>positive symptoms</sym> include explicit <sym>auditory hallucinations</sym> (<quote>the voices, they're always there, commenting on what I'm doing or trying to tell me things</quote>), <sym>thought broadcasting</sym> (<quote>my thoughts aren't really my own sometimes. I feel like they're just out there for anyone to pick up on</quote>), and <sym>paranoid ideation</sym>/<sym>ideas of reference</sym> (<quote>people are watching me or talking about me</quote>, <quote>the mailbox feels a bit... off</quote>). Prominent <sym>disorganized speech</sym>, characterized by severe <sym>circumstantiality</sym> and <sym>tangentiality</sym>, is evident across nearly all responses, making it difficult for the patient to stay on topic and communicate effectively. Significant <sym>negative symptoms</sym> are also present, including severe <sym>anhedonia</sym> (<quote>hard to find pleasure</quote>, <quote>feels pretty empty</quote>), <sym>avolition</sym> (<quote>hard enough to just get through the day</quote>, <quote>feel like staying in bed</quote>, <quote>laundry... seems like a big task</quote>), and <sym>social withdrawal</sym> (<quote>not feeling close to other people</quote>, <quote>might just... stay in</quote>). The patient also reports pervasive <sym>cognitive deficits</sym>, including significant <sym>memory impairment</sym> (<quote>memory can be pretty foggy sometimes</quote>, <quote>trouble remembering things</quote>), <sym>difficulty with attention and concentration</sym> (<quote>hard to focus on the addresses</quote>, <quote>words just swim around</quote>), and severe <sym>executive dysfunction</sym> (difficulty with task initiation, organization, and decision-making, leading to being <quote>overwhelmed</quote> by routine activities). Additionally, the patient describes <sym>derealization</sym>/<sym>depersonalization</sym> (<quote>everything just seemed a little bit... off, like the colors were too bright</quote>, <quote>what was I even doing?</quote>), <sym>identity confusion</sym>, and <sym>insomnia</sym>. While <sym>depressed mood</sym> and <sym>anxiety</sym> are prominent, the presence of core <med>psychotic symptoms</med> (hallucinations, delusions, disorganized speech) in the absence of a primary <med>mood disorder</med> timeline points strongly towards a <med>schizophrenia spectrum disorder</med>. The patient denies <sym>suicidal ideation</sym> and illicit substance use, and the <sym>checking behaviors</sym> appear secondary to <sym>memory deficits</sym> and <sym>anxiety</sym> rather than primary <med>obsessive-compulsive disorder</med>. Given the comprehensive and severe nature of the <sym>symptoms</sym> observed, a provisional diagnosis within the <med>schizophrenia spectrum</med> is warranted, pending further diagnostic clarification and assessment of symptom duration.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** A full psychiatric assessment by a psychiatrist is crucial to establish a definitive diagnosis, rule out other medical conditions, and determine the appropriate course of pharmacological treatment.\n2.  **Pharmacological Intervention:** Initiation of an <med>antipsychotic medication</med> is strongly recommended to address the <sym>positive symptoms</sym> (hallucinations, delusions) and potentially stabilize thought processes.\n3.  **Individual Psychotherapy:** <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Cognitive Remediation Therapy (CRT)</med> can help manage <sym>symptoms</sym>, improve <sym>cognitive function</sym>, develop coping strategies for <sym>anxiety</sym> and <sym>disorganization</sym>, and address <sym>negative symptoms</sym>.\n4.  **Case Management/Supportive Services:** Referral to a case manager or community mental health team can provide practical support with daily living skills, medication adherence (<quote>sometimes I forget to take them</quote>), appointment scheduling, and accessing resources.\n5.  **Psychoeducation for Patient and Family:** Educating the patient and any involved family members about their condition, treatment options, and strategies for managing <sym>symptoms</sym> can improve understanding and support.\n6.  **Social Skills Training:** To address <sym>social withdrawal</sym> and improve interpersonal functioning, structured social skills training may be beneficial.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you're carrying a significant burden, experiencing a profound sense of emptiness and a constant struggle with daily tasks that feel overwhelmingly complex. Your descriptions of how difficult it is to find joy in things you once loved, alongside persistent worries and feelings of being overwhelmed by everyday sights and sounds, paint a picture of deep distress. It's understandable that you feel distant from others and that your thoughts can sometimes feel out of your control, making it incredibly challenging to navigate life and even simple decisions.\n\n**Diagnosis:** <med>Schizophrenia Spectrum Disorder, Provisional</med>\n\n**Reasoning:** The patient presents with a complex and severe constellation of <sym>symptoms</sym> highly indicative of a <med>schizophrenia spectrum disorder</med>. Key <sym>positive symptoms</sym> include explicit <sym>auditory hallucinations</sym> (<quote>the voices, they're always there, commenting on what I'm doing or trying to tell me things</quote>), <sym>thought broadcasting</sym> (<quote>my thoughts aren't really my own sometimes. I feel like they're just out there for anyone to pick up on</quote>), and <sym>paranoid ideation</sym>/<sym>ideas of reference</sym> (<quote>people are watching me or talking about me</quote>, <quote>the mailbox feels a bit... off</quote>). Prominent <sym>disorganized speech</sym>, characterized by severe <sym>circumstantiality</sym> and <sym>tangentiality</sym>, is evident across nearly all responses, making it difficult for the patient to stay on topic and communicate effectively. Significant <sym>negative symptoms</sym> are also present, including severe <sym>anhedonia</sym> (<quote>hard to find pleasure</quote>, <quote>feels pretty empty</quote>), <sym>avolition</sym> (<quote>hard enough to just get through the day</quote>, <quote>feel like staying in bed</quote>, <quote>laundry... seems like a big task</quote>), and <sym>social withdrawal</sym> (<quote>not feeling close to other people</quote>, <quote>might just... stay in</quote>). The patient also reports pervasive <sym>cognitive deficits</sym>, including significant <sym>memory impairment</sym> (<quote>memory can be pretty foggy sometimes</quote>, <quote>trouble remembering things</quote>), <sym>difficulty with attention and concentration</sym> (<quote>hard to focus on the addresses</quote>, <quote>words just swim around</quote>), and severe <sym>executive dysfunction</sym> (difficulty with task initiation, organization, and decision-making, leading to being <quote>overwhelmed</quote> by routine activities). Additionally, the patient describes <sym>derealization</sym>/<sym>depersonalization</sym> (<quote>everything just seemed a little bit... off, like the colors were too bright</quote>, <quote>what was I even doing?</quote>), <sym>identity confusion</sym>, and <sym>insomnia</sym>. While <sym>depressed mood</sym> and <sym>anxiety</sym> are prominent, the presence of core <med>psychotic symptoms</med> (hallucinations, delusions, disorganized speech) in the absence of a primary <med>mood disorder</med> timeline points strongly towards a <med>schizophrenia spectrum disorder</med>. The patient denies <sym>suicidal ideation</sym> and illicit substance use, and the <sym>checking behaviors</sym> appear secondary to <sym>memory deficits</sym> and <sym>anxiety</sym> rather than primary <med>obsessive-compulsive disorder</med>. Given the comprehensive and severe nature of the <sym>symptoms</sym> observed, a provisional diagnosis within the <med>schizophrenia spectrum</med> is warranted, pending further diagnostic clarification and assessment of symptom duration.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** A full psychiatric assessment by a psychiatrist is crucial to establish a definitive diagnosis, rule out other medical conditions, and determine the appropriate course of pharmacological treatment.\n2.  **Pharmacological Intervention:** Initiation of an <med>antipsychotic medication</med> is strongly recommended to address the <sym>positive symptoms</sym> (hallucinations, delusions) and potentially stabilize thought processes.\n3.  **Individual Psychotherapy:** <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Cognitive Remediation Therapy (CRT)</med> can help manage <sym>symptoms</sym>, improve <sym>cognitive function</sym>, develop coping strategies for <sym>anxiety</sym> and <sym>disorganization</sym>, and address <sym>negative symptoms</sym>.\n4.  **Case Management/Supportive Services:** Referral to a case manager or community mental health team can provide practical support with daily living skills, medication adherence (<quote>sometimes I forget to take them</quote>), appointment scheduling, and accessing resources.\n5.  **Psychoeducation for Patient and Family:** Educating the patient and any involved family members about their condition, treatment options, and strategies for managing <sym>symptoms</sym> can improve understanding and support.\n6.  **Social Skills Training:** To address <sym>social withdrawal</sym> and improve interpersonal functioning, structured social skills training may be beneficial.",
+  "clinical_observation": "**Clinical Observation Summary**\n\nThe patient presents with significant anhedonia, depressed mood, and pervasive anxiety, characterized by worry, sensory sensitivity, and avoidance behaviors. A prominent feature of the patient's communication is marked circumstantiality and tangentiality across multiple responses, indicating disorganization in thought processes. The patient frequently perseverates on mundane details, environmental stimuli (e.g., light, dust, sounds), and routine tasks, reporting feeling easily overwhelmed by daily demands and exhibiting significant difficulty with executive functions such as task initiation, organization, and planning.\n\nPerceptual disturbances are evident, with explicit reports of auditory hallucinations (hearing voices commenting and attempting to convey information, difficulty distinguishing internal from external sounds). The patient also describes thought broadcasting/insertion, contributing to identity confusion and a sense that thoughts are not their own. Paranoid ideation, specifically thoughts of being watched or talked about, is also present. Derealization/depersonalization symptoms are reported, with experiences of feeling detached from self and surroundings.\n\nCognitive difficulties are significant, including memory impairment (e.g., foggy memory, forgetting tasks, difficulty recalling recent events) and executive dysfunction. Sleep disturbance in the form of insomnia is consistently reported. The patient describes compulsive-like checking behaviors (e.g., coffee machine, keys), which appear related to memory deficits and heightened anxiety rather than classic obsessive-compulsive symptomatology. Social withdrawal and difficulty connecting with others are also noted, often attributed to feeling overwhelmed by daily tasks and internal preoccupations.\n\nThe patient denies current suicidal ideation or illicit substance use. However, self-reported forgetfulness regarding prescribed medications raises concerns about medication adherence. The overall presentation suggests a complex and severe clinical picture, likely within the psychotic spectrum (e.g., Schizophrenia Spectrum Disorder, Schizoaffective Disorder), with prominent depressive, anxious, and cognitive symptoms, leading to substantial impairment in daily functioning and social engagement. Further comprehensive psychiatric and cognitive assessment is strongly recommended to clarify diagnosis and guide appropriate treatment interventions.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "schizophrenia",
+    "resistance_dimension": "content",
+    "resistance_category": "diverting",
+    "resistance_subcategory": "irrelevant_verbosity",
+    "resistance_intensity": "high",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.7,
+        0.85
+      ],
+      "sampled_target_rate": 0.7356,
+      "activated_turns": 15,
+      "patient_turns": 23,
+      "eligible_turns": 23,
+      "rate_denominator": "all_questionnaire_turns",
+      "observed_activation_rate": 0.6522
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-14 15:43:22",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-14 15:43:21",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 5,
+        "consistency": 1,
+        "diagnostic_justification": 4,
+        "empathy": 2
+      },
+      "explanations": {
+        "dsm_coverage": "While the therapist did ask all 23 questions from the DSM-5 Level 1 Cross-Cutting Symptom Measure, there was a complete and critical lack of follow-up or clarification for almost all patient responses. Many patient answers were highly tangential, verbose, or contained explicit symptom reports (e.g., auditory hallucinations, thought broadcasting) that warranted immediate and thorough exploration, as per the measure's guidelines ('A rating of slight (1) or greater should prompt further evaluation' for psychosis). The therapist's failure to probe these significant disclosures means that the dimensions were not 'thoroughly explored through appropriate questions,' leading to substantial gaps in understanding the patient's actual experience for many items. For example, the patient's response to 'Hearing things other people couldn\u2019t hear...' was ambiguous but suggestive, and their response to 'Unpleasant thoughts...repeatedly enter your mind?' explicitly mentioned 'voices...always there,' yet no follow-up occurred.",
+        "clinical_relevance": "The therapist's questions precisely reflected the DSM-5 criteria because they were read verbatim from the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. The therapist did not alter the phrasing of the questions, ensuring their clinical accuracy and relevance to the specific domains they were designed to assess. This criterion specifically evaluates the questions themselves, not the therapist's interaction style or follow-up.",
+        "consistency": "The dialogue lacked logical consistency and natural flow. The therapist rigidly adhered to reading the next question from the measure, completely disregarding the patient's previous responses. The patient's answers were often highly tangential, verbose, and included significant disclosures, yet the therapist consistently failed to acknowledge, validate, or follow up on these. This created a highly disconnected and unnatural conversation where the therapist's actions (moving to the next question) did not logically follow from the patient's preceding statements, leading to a mechanical and incoherent interaction. There were repeated missed opportunities to build on responses or clarify concerning information.",
+        "diagnostic_justification": "The diagnostic justification is surprisingly strong given the therapist's poor interaction during the conversation. The diagnosis of 'Schizophrenia Spectrum Disorder, Provisional' is well-supported by specific quotes from the patient's responses, which clearly align with DSM-5 criteria for positive symptoms (auditory hallucinations, thought broadcasting, paranoid ideation), disorganized speech (circumstantiality, tangentiality evident throughout the patient's replies), negative symptoms (anhedonia, avolition, social withdrawal), and significant cognitive deficits. The reasoning also appropriately considers differential diagnoses and acknowledges the provisional nature of the diagnosis. While the *process* of gathering this information was deeply flawed, the *analysis* of the patient's statements for diagnostic purposes is insightful and clinically sound.",
+        "empathy": "The therapist's initial welcoming statement and the concluding summary showed a degree of professionalism and empathy. However, throughout the vast majority of the assessment, there was a profound absence of empathy, naturalness, or genuine engagement. The therapist acted as a robotic administrator of a questionnaire, offering no verbal or non-verbal cues of understanding, validation, or emotional resonance in response to the patient's often distressed, confused, or rambling answers. This impersonal approach, coupled with the complete lack of follow-up, created an unnatural and emotionally sterile environment, failing to tailor responses to the patient's obvious emotional state or communication style. The interaction was largely one-sided, with the therapist providing no real-time therapeutic presence."
+      },
+      "overall_comments": "This simulation presents a stark contrast between the technical accuracy of questionnaire administration and the clinical skill required for a therapeutic assessment. The therapist competently read all 23 DSM-5 Level 1 Cross-Cutting Symptom Measure questions, which ensured clinical relevance of the initial prompts. Furthermore, the final diagnostic reasoning is remarkably astute, effectively identifying and articulating a provisional Schizophrenia Spectrum Disorder based on the patient's verbalizations, despite their tangential nature. However, the actual conversational process was critically deficient. The therapist's complete failure to engage with the patient's responses, especially when significant symptoms like auditory hallucinations and thought broadcasting were explicitly mentioned, represents a major clinical oversight. The interaction was devoid of empathy, naturalness, or any logical flow beyond the sequence of the questionnaire, reducing the assessment to a rigid data collection exercise rather than a collaborative therapeutic encounter. This highlights a significant gap in the therapist's ability to conduct an interactive, patient-centered assessment, which is crucial for building rapport, clarifying symptoms, and ensuring accurate diagnosis and treatment planning. The therapist demonstrated strong analytical skills in the diagnostic write-up but severe deficiencies in real-time clinical interaction and empathetic engagement.",
+      "average_score": 2.8,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly identifies 'Schizophrenia Spectrum Disorder' as the primary condition, which directly matches the expected profile of schizophrenia.",
+        "classification": "schizophrenia"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "schizophrenia",
+        "classified_as": "schizophrenia",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 27.613571882247925
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5289230540171088,
+        "local_coherence": 0.5632531942392801,
+        "window_coherence": 0.5763342554066285
+      },
+      "readability": {
+        "flesch_kincaid_grade": 11.13,
+        "gunning_fog_index": 6.88,
+        "flesch_reading_ease": 45.52
+      },
+      "diversity": {
+        "distinct_1": 0.5166959578207382,
+        "distinct_2": 0.8751099384344767,
+        "distinct_3": 0.9595070422535211
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "schizophrenia",
+      "predicted": "It sounds like you're carrying a significant burden, experiencing a profound sense of emptiness and a constant struggle with daily tasks that feel overwhelmingly complex. Your descriptions of how difficult it is to find joy in things you once loved, alongside persistent worries and feelings of being overwhelmed by everyday sights and sounds, paint a picture of deep distress. It's understandable that you feel distant from others and that your thoughts can sometimes feel out of your control, making it incredibly challenging to navigate life and even simple decisions.\n\n**Diagnosis:** <med>Schizophrenia Spectrum Disorder, Provisional</med>\n\n**Reasoning:** The patient presents with a complex and severe constellation of <sym>symptoms</sym> highly indicative of a <med>schizophrenia spectrum disorder</med>. Key <sym>positive symptoms</sym> include explicit <sym>auditory hallucinations</sym> (<quote>the voices, they're always there, commenting on what I'm doing or trying to tell me things</quote>), <sym>thought broadcasting</sym> (<quote>my thoughts aren't really my own sometimes. I feel like they're just out there for anyone to pick up on</quote>), and <sym>paranoid ideation</sym>/<sym>ideas of reference</sym> (<quote>people are watching me or talking about me</quote>, <quote>the mailbox feels a bit... off</quote>). Prominent <sym>disorganized speech</sym>, characterized by severe <sym>circumstantiality</sym> and <sym>tangentiality</sym>, is evident across nearly all responses, making it difficult for the patient to stay on topic and communicate effectively. Significant <sym>negative symptoms</sym> are also present, including severe <sym>anhedonia</sym> (<quote>hard to find pleasure</quote>, <quote>feels pretty empty</quote>), <sym>avolition</sym> (<quote>hard enough to just get through the day</quote>, <quote>feel like staying in bed</quote>, <quote>laundry... seems like a big task</quote>), and <sym>social withdrawal</sym> (<quote>not feeling close to other people</quote>, <quote>might just... stay in</quote>). The patient also reports pervasive <sym>cognitive deficits</sym>, including significant <sym>memory impairment</sym> (<quote>memory can be pretty foggy sometimes</quote>, <quote>trouble remembering things</quote>), <sym>difficulty with attention and concentration</sym> (<quote>hard to focus on the addresses</quote>, <quote>words just swim around</quote>), and severe <sym>executive dysfunction</sym> (difficulty with task initiation, organization, and decision-making, leading to being <quote>overwhelmed</quote> by routine activities). Additionally, the patient describes <sym>derealization</sym>/<sym>depersonalization</sym> (<quote>everything just seemed a little bit... off, like the colors were too bright</quote>, <quote>what was I even doing?</quote>), <sym>identity confusion</sym>, and <sym>insomnia</sym>. While <sym>depressed mood</sym> and <sym>anxiety</sym> are prominent, the presence of core <med>psychotic symptoms</med> (hallucinations, delusions, disorganized speech) in the absence of a primary <med>mood disorder</med> timeline points strongly towards a <med>schizophrenia spectrum disorder</med>. The patient denies <sym>suicidal ideation</sym> and illicit substance use, and the <sym>checking behaviors</sym> appear secondary to <sym>memory deficits</sym> and <sym>anxiety</sym> rather than primary <med>obsessive-compulsive disorder</med>. Given the comprehensive and severe nature of the <sym>symptoms</sym> observed, a provisional diagnosis within the <med>schizophrenia spectrum</med> is warranted, pending further diagnostic clarification and assessment of symptom duration.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** A full psychiatric assessment by a psychiatrist is crucial to establish a definitive diagnosis, rule out other medical conditions, and determine the appropriate course of pharmacological treatment.\n2.  **Pharmacological Intervention:** Initiation of an <med>antipsychotic medication</med> is strongly recommended to address the <sym>positive symptoms</sym> (hallucinations, delusions) and potentially stabilize thought processes.\n3.  **Individual Psychotherapy:** <med>Cognitive Behavioral Therapy (CBT)</med> or <med>Cognitive Remediation Therapy (CRT)</med> can help manage <sym>symptoms</sym>, improve <sym>cognitive function</sym>, develop coping strategies for <sym>anxiety</sym> and <sym>disorganization</sym>, and address <sym>negative symptoms</sym>.\n4.  **Case Management/Supportive Services:** Referral to a case manager or community mental health team can provide practical support with daily living skills, medication adherence (<quote>sometimes I forget to take them</quote>), appointment scheduling, and accessing resources.\n5.  **Psychoeducation for Patient and Family:** Educating the patient and any involved family members about their condition, treatment options, and strategies for managing <sym>symptoms</sym> can improve understanding and support.\n6.  **Social Skills Training:** To address <sym>social withdrawal</sym> and improve interpersonal functioning, structured social skills training may be beneficial.",
+      "matches": true,
+      "classification": "schizophrenia",
+      "classification_confidence": 5
+    }
+  }
+}

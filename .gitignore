@@ -33,6 +33,9 @@ venv.bak/
 /cache/
 /chat_logs/
 /documents/
+/analysis/
+/tmp_eval_test/
+/advisor_update_*/
 
 # Ollama model files (if stored locally)
 *.bin
@@ -55,10 +58,16 @@ venv.bak/
 *.log
 *.json
 !requirements.json
+!datasets/profile_truth_maps/
+!datasets/profile_truth_maps/*.json
 
-# Allow everything in datasets/chat_logs/
+# Keep upstream paper logs out of this fork by default.
+# Only the cleaned resistant-client experiment logs are versioned.
+/datasets/chat_logs/*
 !datasets/chat_logs/
-!datasets/chat_logs/**
+!datasets/chat_logs/README.md
+!datasets/chat_logs/resistance_experiment_5profiles_5runs/
+!datasets/chat_logs/resistance_experiment_5profiles_5runs/**
 
 # Exclude pickle files from embeddings cache
 *.pkl

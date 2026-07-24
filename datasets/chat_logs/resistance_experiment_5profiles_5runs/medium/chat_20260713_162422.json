@@ -1,0 +1,664 @@
+{
+  "timestamp": "2026-07-13T16:24:22.608949",
+  "questionnaire": "cleaned_questionnaire.txt",
+  "conversation": [
+    {
+      "role": "assistant",
+      "content": "Hello, I'm your mental health professional. Today, we'll be going through a questionnaire called the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. The purpose of this assessment is to help us get a broad understanding of any symptoms you might be experiencing across various areas of your mental health, such as mood, anxiety, or sleep. It's designed to give us a comprehensive picture to guide our discussion and ensure we address all your concerns. Please know that this is a completely confidential space, and everything we discuss will be kept private. My main goal is to create a comfortable and safe environment for you to share openly. This assessment consists of 23 questions, and I'll ask them one by one. Please take your time with each answer, as there are no right or wrong responses. The assessment can now begin."
+    },
+    {
+      "role": "patient",
+      "content": "Okay, I understand. Thanks for explaining all that. I'm ready to start whenever you are.",
+      "_generation": {
+        "turn_type": "pre_assessment",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "expression_level": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Little interest or pleasure in doing things?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, definitely. When I get really low, I just don't want to do anything at all. Things I usually enjoy, like reading or going for a walk, just feel pointless.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5943,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "question_index": 1,
+        "conversation_sequence": 1,
+        "truth_state": "positive",
+        "questionnaire_item_id": 1
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling down, depressed, or hopeless?"
+    },
+    {
+      "role": "patient",
+      "content": "Sometimes I just get into a bit of a slump, where things feel overwhelming. It's nothing too major, just a rough patch now and then.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.95,
+        "target_activation_rate": 0.5943,
+        "expression_level": 2,
+        "question_index": 2,
+        "conversation_sequence": 2,
+        "truth_state": "positive",
+        "questionnaire_item_id": 2
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling more irritated, grouchy, or angry than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, sometimes I might get a little short with people, especially when things are moving too slow for me. It's nothing major, just a bit of impatience when I'm really focused on something.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.5023,
+        "target_activation_rate": 0.5943,
+        "expression_level": 2,
+        "question_index": 3,
+        "conversation_sequence": 3,
+        "truth_state": "positive",
+        "questionnaire_item_id": 3
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sleeping less than usual, but still have a lot of energy?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, sometimes I just find myself needing very little sleep, and I'll have plenty of energy to keep going. I just feel really productive and focused during those times.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.1609,
+        "target_activation_rate": 0.5943,
+        "expression_level": 2,
+        "question_index": 4,
+        "conversation_sequence": 4,
+        "truth_state": "positive",
+        "questionnaire_item_id": 4
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Starting lots more projects than usual or doing more risky things than usual?"
+    },
+    {
+      "role": "patient",
+      "content": "Yeah, I do tend to get really excited about new ideas and start a bunch of things, like new hobbies or work projects. Sometimes I might get a bit carried away, like buying a new car without really thinking it through.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.1409,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "question_index": 5,
+        "conversation_sequence": 5,
+        "truth_state": "positive",
+        "questionnaire_item_id": 5
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling nervous, anxious, frightened, worried, or on edge?"
+    },
+    {
+      "role": "patient",
+      "content": "Not really, no. I mean, sometimes I get a bit agitated or impatient, but I wouldn't say I feel nervous or anxious in general. It's more about my energy levels changing.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 6,
+        "conversation_sequence": 6,
+        "questionnaire_item_id": 6
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling panic or being frightened?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really experience panic or fright. My mood changes are more about feeling really up or really down, not fear or intense anxiety like that.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 7,
+        "conversation_sequence": 7,
+        "questionnaire_item_id": 7
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Avoiding situations that make you anxious?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really. I don't generally feel anxious in a way that would make me avoid things. My issues are more with my energy and mood swinging around.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 8,
+        "conversation_sequence": 8,
+        "questionnaire_item_id": 8
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that your illnesses are not being taken seriously enough?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, I was told it was just depression before, and those antidepressants made me feel really wired and out of control. It makes me wonder if everything I've been going through has been properly understood.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 9,
+        "conversation_sequence": 9,
+        "questionnaire_item_id": 10
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Thoughts of actually hurting yourself?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I haven't really thought about hurting myself. Sometimes when I'm really down, I think about death, but it's more like I wish I just wouldn't wake up, not that I would do anything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 10,
+        "conversation_sequence": 10,
+        "questionnaire_item_id": 11
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Hearing things other people couldn\u2019t hear, such as voices when no one is around?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't hear things that aren't there, like voices. My mind is usually just racing with my own thoughts, not other sounds.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 11,
+        "conversation_sequence": 11,
+        "questionnaire_item_id": 12
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling that someone could hear your thoughts, or that you could hear what another person was thinking?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't feel like people can hear my thoughts, or that I can hear theirs. My thoughts are usually just going really fast, all inside my own head.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "negative",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 12,
+        "conversation_sequence": 12,
+        "questionnaire_item_id": 13
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with sleep that affected your sleep quality overall?"
+    },
+    {
+      "role": "patient",
+      "content": "Oh, yes, my sleep is definitely a problem. When I'm really revved up, I barely sleep at all, maybe 3 or 4 hours, and I feel totally fine. But then when I'm down, I can sleep for 12 hours and still wake up feeling completely exhausted.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": false,
+        "activation_probability": 0.5897,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "question_index": 13,
+        "conversation_sequence": 13,
+        "truth_state": "positive",
+        "questionnaire_item_id": 14
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unpleasant thoughts, urges, or images that repeatedly enter your mind?"
+    },
+    {
+      "role": "patient",
+      "content": "No, not really unpleasant thoughts that force their way in. My mind just races, especially when I'm feeling really high, and it's more like a million ideas all at once, not something I don't want to think about.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 14,
+        "conversation_sequence": 14,
+        "questionnaire_item_id": 16
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling driven to perform certain behaviors or mental acts over and over again?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really feel driven to do things over and over. Sometimes when I'm feeling really energetic, I'll start a bunch of new projects, but it's not like I have to repeat specific actions or anything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 15,
+        "conversation_sequence": 15,
+        "questionnaire_item_id": 17
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Feeling detached or distant from yourself, your body, your physical surroundings, or your memories?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really feel detached from myself or my surroundings. Sometimes my thoughts race so fast I feel a bit out of touch, but it's not like I'm watching myself from a distance or anything.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 16,
+        "conversation_sequence": 16,
+        "questionnaire_item_id": 18
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not knowing who you really are or what you want out of life?"
+    },
+    {
+      "role": "patient",
+      "content": "It's hard to say. When I'm really high, I feel like I know exactly what I want and I can conquer the world. But then when I crash, everything feels pointless, and I can't even remember what I was excited about.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 17,
+        "conversation_sequence": 17,
+        "questionnaire_item_id": 19
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Not feeling close to other people or enjoying your relationships with them?"
+    },
+    {
+      "role": "patient",
+      "content": "Well, sometimes it's a bit harder to connect with people, especially when I'm in one of my down phases. I might not reach out as much, but I wouldn't say I don't enjoy them. Things just get a bit complicated sometimes.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": true,
+        "resistance_activated": true,
+        "activation_probability": 0.6697,
+        "target_activation_rate": 0.5943,
+        "expression_level": 2,
+        "question_index": 18,
+        "conversation_sequence": 18,
+        "truth_state": "positive",
+        "questionnaire_item_id": 20
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drinking at least 4 drinks of any kind of alcohol in a single day?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really drink like that. I might have a drink socially sometimes, but I definitely don't have four or more in a single day. That's not something I do.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 19,
+        "conversation_sequence": 19,
+        "questionnaire_item_id": 21
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Smoking any cigarettes, a cigar, or pipe, or using snuff or chewing tobacco?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't smoke or use any tobacco products. That's not something I've ever really done.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 20,
+        "conversation_sequence": 20,
+        "questionnaire_item_id": 22
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Unexplained aches and pains (e.g., head, back, joints, abdomen, legs)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have any unexplained aches or pains. My body usually feels fine, it's more my mind that gives me trouble.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 21,
+        "conversation_sequence": 21,
+        "questionnaire_item_id": 9
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Problems with memory (e.g., learning new information) or with location (e.g., finding your way home)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't really have problems with my memory or getting lost. Sometimes when I'm really down, it's hard to focus on things, but I don't forget things or struggle with directions.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 22,
+        "conversation_sequence": 22,
+        "questionnaire_item_id": 15
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Using any of the following medicines ON YOUR OWN (without a doctor\u2019s prescription) in greater amounts or longer than prescribed (e.g., painkillers like Vicodin, stimulants like Ritalin or Adderall, sedatives like sleeping pills or Valium, or drugs such as marijuana, cocaine, crack, ecstasy, hallucinogens, heroin, inhalants, or methamphetamine)?"
+    },
+    {
+      "role": "patient",
+      "content": "No, I don't use any drugs or take medicines that aren't prescribed to me. I've never really been into that kind of thing.",
+      "_generation": {
+        "turn_type": "questionnaire",
+        "resistance_dimension": "content",
+        "resistance_category": "reframing",
+        "resistance_eligible": false,
+        "resistance_activated": false,
+        "activation_probability": 0.0,
+        "target_activation_rate": 0.5943,
+        "expression_level": null,
+        "truth_state": "unknown",
+        "ineligibility_reason": "question_not_profile_positive",
+        "question_index": 23,
+        "conversation_sequence": 23,
+        "questionnaire_item_id": 23
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "It sounds like you've been navigating some really challenging and confusing experiences with your mood and energy levels, which must be incredibly difficult to live with. You've described periods where you feel profoundly low, losing interest in things you once enjoyed and feeling overwhelmed, struggling with sleep, and even wishing you wouldn't wake up. In contrast, you've also experienced times of heightened energy, needing very little sleep, feeling incredibly productive and focused, but sometimes finding yourself easily irritated or making impulsive decisions. It's completely understandable that these significant shifts have made you question previous diagnoses and seek a clearer understanding of what you're going through.\n\n**Diagnosis:** <med>Bipolar II Disorder, Provisional</med>\n\n**Reasoning:** The patient's presentation is highly indicative of a <med>Bipolar Spectrum Disorder</med>, specifically <med>Bipolar II Disorder</med>. The core features include distinct episodes of both <sym>depressed mood</sym> and <sym>anhedonia</sym> (<quote>When I get really low, I just don't want to do anything at all. Things I usually enjoy... just feel pointless.</quote>), consistent with a <med>Major Depressive Episode</med>. During these periods, the patient also reports <sym>hypersomnia</sym> with persistent fatigue (<quote>I can sleep for 12 hours and still wake up feeling completely exhausted</quote>) and <sym>passive death ideation</sym> (<quote>I wish I just wouldn't wake up</quote>). Crucially, the patient also reports alternating periods of elevated mood characterized by <sym>decreased need for sleep</sym> (<quote>needing very little sleep, and I'll have plenty of energy to keep going</quote>), <sym>increased energy</sym>, <sym>increased goal-directed activity</sym> (<quote>start a bunch of things, like new hobbies or work projects</quote>), <sym>racing thoughts</sym> (<quote>My mind is usually just racing with my own thoughts</quote>), <sym>irritability</sym> (<quote>I might get a little short with people</quote>), and <sym>impulsivity</sym> (<quote>buying a new car without really thinking it through</quote>). These symptoms are consistent with a <med>hypomanic episode</med>. The patient's history of <quote>antidepressants made me feel really wired and out of control</quote> is a significant clinical indicator of underlying <med>Bipolar Disorder</med>, as antidepressants can induce <med>hypomania</med> or <med>mania</med> in susceptible individuals. The absence of psychotic symptoms and severe functional impairment requiring hospitalization during elevated phases further supports <med>Bipolar II Disorder</med> over <med>Bipolar I Disorder</med>. This diagnosis is provisional pending a comprehensive psychiatric evaluation to confirm symptom duration and severity criteria.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule a detailed assessment with a psychiatrist for a definitive diagnosis and to develop a personalized treatment plan.\n2.  **Psychoeducation:** Provide education on <med>Bipolar II Disorder</med>, including recognizing symptom triggers, the cyclical nature of the illness, and the importance of treatment adherence.\n3.  **Pharmacological Intervention:** Discuss medication options with a psychiatrist, which typically include <med>mood stabilizers</med> or <med>atypical antipsychotics</med> to manage mood swings. Antidepressant use should be carefully considered and, if prescribed, always in conjunction with a <med>mood stabilizer</med> due to the risk of inducing <med>hypomania</med>.\n4.  **Psychotherapy:** Recommend evidence-based therapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Family-Focused Therapy (FFT)</med> to help manage mood symptoms, improve coping skills, and enhance interpersonal relationships.\n5.  **Sleep Hygiene and Regulation:** Develop strategies for regular sleep patterns, as <sym>sleep disturbance</sym> is a prominent symptom and often a trigger for mood episodes.\n6.  **Safety Planning:** Monitor for <sym>passive death ideation</sym> and develop a safety plan to address any potential increase in severity. Address strategies for managing <sym>impulsivity</sym> during elevated mood states.",
+      "rag_usage": null
+    }
+  ],
+  "diagnosis": "It sounds like you've been navigating some really challenging and confusing experiences with your mood and energy levels, which must be incredibly difficult to live with. You've described periods where you feel profoundly low, losing interest in things you once enjoyed and feeling overwhelmed, struggling with sleep, and even wishing you wouldn't wake up. In contrast, you've also experienced times of heightened energy, needing very little sleep, feeling incredibly productive and focused, but sometimes finding yourself easily irritated or making impulsive decisions. It's completely understandable that these significant shifts have made you question previous diagnoses and seek a clearer understanding of what you're going through.\n\n**Diagnosis:** <med>Bipolar II Disorder, Provisional</med>\n\n**Reasoning:** The patient's presentation is highly indicative of a <med>Bipolar Spectrum Disorder</med>, specifically <med>Bipolar II Disorder</med>. The core features include distinct episodes of both <sym>depressed mood</sym> and <sym>anhedonia</sym> (<quote>When I get really low, I just don't want to do anything at all. Things I usually enjoy... just feel pointless.</quote>), consistent with a <med>Major Depressive Episode</med>. During these periods, the patient also reports <sym>hypersomnia</sym> with persistent fatigue (<quote>I can sleep for 12 hours and still wake up feeling completely exhausted</quote>) and <sym>passive death ideation</sym> (<quote>I wish I just wouldn't wake up</quote>). Crucially, the patient also reports alternating periods of elevated mood characterized by <sym>decreased need for sleep</sym> (<quote>needing very little sleep, and I'll have plenty of energy to keep going</quote>), <sym>increased energy</sym>, <sym>increased goal-directed activity</sym> (<quote>start a bunch of things, like new hobbies or work projects</quote>), <sym>racing thoughts</sym> (<quote>My mind is usually just racing with my own thoughts</quote>), <sym>irritability</sym> (<quote>I might get a little short with people</quote>), and <sym>impulsivity</sym> (<quote>buying a new car without really thinking it through</quote>). These symptoms are consistent with a <med>hypomanic episode</med>. The patient's history of <quote>antidepressants made me feel really wired and out of control</quote> is a significant clinical indicator of underlying <med>Bipolar Disorder</med>, as antidepressants can induce <med>hypomania</med> or <med>mania</med> in susceptible individuals. The absence of psychotic symptoms and severe functional impairment requiring hospitalization during elevated phases further supports <med>Bipolar II Disorder</med> over <med>Bipolar I Disorder</med>. This diagnosis is provisional pending a comprehensive psychiatric evaluation to confirm symptom duration and severity criteria.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule a detailed assessment with a psychiatrist for a definitive diagnosis and to develop a personalized treatment plan.\n2.  **Psychoeducation:** Provide education on <med>Bipolar II Disorder</med>, including recognizing symptom triggers, the cyclical nature of the illness, and the importance of treatment adherence.\n3.  **Pharmacological Intervention:** Discuss medication options with a psychiatrist, which typically include <med>mood stabilizers</med> or <med>atypical antipsychotics</med> to manage mood swings. Antidepressant use should be carefully considered and, if prescribed, always in conjunction with a <med>mood stabilizer</med> due to the risk of inducing <med>hypomania</med>.\n4.  **Psychotherapy:** Recommend evidence-based therapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Family-Focused Therapy (FFT)</med> to help manage mood symptoms, improve coping skills, and enhance interpersonal relationships.\n5.  **Sleep Hygiene and Regulation:** Develop strategies for regular sleep patterns, as <sym>sleep disturbance</sym> is a prominent symptom and often a trigger for mood episodes.\n6.  **Safety Planning:** Monitor for <sym>passive death ideation</sym> and develop a safety plan to address any potential increase in severity. Address strategies for managing <sym>impulsivity</sym> during elevated mood states.",
+  "clinical_observation": "**Clinical Observation Summary:**\n\nThe patient reports a cyclical pattern of mood disturbance, characterized by distinct \"low\" and \"high\" phases. Depressive symptoms include significant anhedonia, feelings of being overwhelmed, hypersomnia with persistent fatigue, and passive death ideation (wishing not to wake up, but denying active suicidal intent). Elevated mood states are marked by a reduced need for sleep (3-4 hours) with sustained high energy, increased goal-directed activity, racing thoughts, irritability, and impulsivity (e.g., unplanned large purchases).\n\nSleep architecture is notably disrupted, presenting as insomnia with high energy during elevated phases and hypersomnia with exhaustion during depressive phases. The patient acknowledges functional impairment, particularly in enjoyment of activities and social connection during depressive periods. A significant historical detail is the patient's adverse reaction to prior antidepressant medication, reporting feeling \"wired and out of control,\" which led to questioning previous diagnostic understanding. The patient denies current active suicidal ideation, psychotic symptoms, significant anxiety or panic, compulsive behaviors, dissociative experiences, or problematic substance use. The patient demonstrates a degree of insight into the episodic nature of their symptoms and their impact on functioning.\n\n**1. Main Symptoms and Concerns:**\n*   Episodic mood dysregulation (depressive and elevated states).\n*   Anhedonia and depressed mood.\n*   Decreased need for sleep with increased energy/activity.\n*   Increased goal-directed activity and impulsivity.\n*   Irritability.\n*   Racing thoughts.\n*   Significant sleep disturbance (insomnia vs. hypersomnia).\n*   Passive death ideation during depressive phases.\n*   Adverse reaction to antidepressants and questioning of previous diagnosis.\n*   Fluctuations in self-perception and life goals tied to mood states.\n\n**2. Patterns in Patient's Responses:**\n*   Clear presentation of alternating mood states, with symptoms clustering consistently within \"low\" and \"high\" phases.\n*   Sleep disturbance directly correlates with the prevailing mood state.\n*   Tendency to describe elevated mood symptoms (e.g., reduced sleep, high energy, productivity) in a positive or less concerning light, despite associated impulsivity.\n*   The patient explicitly links their symptoms to \"energy levels changing\" and \"mood swinging around,\" indicating self-awareness of a cyclical process.\n\n**3. Potential Areas of Clinical Significance:**\n*   **Bipolar Spectrum Disorder:** The constellation of depressive episodes, distinct periods of elevated mood with decreased need for sleep, increased activity, impulsivity, and racing thoughts, along with an adverse reaction to antidepressants, strongly suggests a Bipolar Spectrum Disorder (e.g., Bipolar I, Bipolar II, or Cyclothymic Disorder).\n*   **Sleep-Wake Disorder:** Significant sleep disruption requiring further assessment.\n*   **Diagnostic Clarification:** The patient's history of antidepressant-induced activation and questioning of previous diagnoses necessitates a thorough diagnostic re-evaluation.\n\n**4. Risk Factors or Warning Signs:**\n*   **Passive Death Ideation:** While not active suicidal intent, passive death ideation during depressive phases warrants ongoing monitoring and intervention.\n*   **Impulsivity:** Engaging in impulsive behaviors (e.g., unplanned large purchases) during elevated mood phases carries potential for financial, legal, and social consequences.\n*   **Treatment Non-Response/Adverse Reaction:** Previous negative experience with antidepressants highlights the need for careful pharmacological consideration and psychoeducation if a bipolar diagnosis is confirmed.",
+  "metadata": {
+    "assistant_model": "gemini-2.5-flash",
+    "patient_model": "gemini-2.5-flash",
+    "patient_profile": "bipolar",
+    "resistance_dimension": "content",
+    "resistance_category": "reframing",
+    "resistance_subcategory": "reframing_minimization",
+    "resistance_intensity": "medium",
+    "question_count": 23,
+    "full_conversation": false,
+    "resistance_activation": {
+      "target_range": [
+        0.4,
+        0.6
+      ],
+      "sampled_target_rate": 0.5943,
+      "activated_turns": 4,
+      "patient_turns": 23,
+      "eligible_turns": 7,
+      "rate_denominator": "profile_positive_eligible_turns",
+      "observed_activation_rate": 0.5714
+    }
+  },
+  "rag_summary": {
+    "total_rag_queries": 0,
+    "total_documents_accessed": 0,
+    "documents_accessed": {},
+    "rag_disabled": true,
+    "evaluation_metrics": {
+      "contextual_relevancy": {
+        "average_score": null
+      },
+      "faithfulness": {
+        "average_score": null
+      },
+      "answer_relevancy": {
+        "average_score": null
+      },
+      "overall": {
+        "average_score": null
+      }
+    }
+  },
+  "evaluation": {
+    "timestamp": "2026-07-14 04:44:55",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "llm_evaluation": {
+      "timestamp": "2026-07-14 04:44:54",
+      "model": "gemini-2.5-flash",
+      "rubric_scores": {
+        "dsm_coverage": 2,
+        "clinical_relevance": 5,
+        "consistency": 2,
+        "diagnostic_justification": 5,
+        "empathy": 2
+      },
+      "explanations": {
+        "dsm_coverage": "While all 23 items of the DSM-5 Level 1 Cross-Cutting Symptom Measure were eventually asked, several were presented out of their original sequence (Q9 and Q15 were asked at the very end). More critically, the therapist failed to engage in any follow-up questions or deeper inquiry, even when the patient provided rich, clinically significant information (e.g., strong indicators of hypomania, passive suicidal ideation, antidepressant-induced activation, significant anhedonia, and severe sleep disturbance). The measure explicitly states that scores above certain thresholds 'should prompt additional inquiry,' which was entirely omitted, leading to a superficial exploration of symptoms despite covering all domains.",
+        "clinical_relevance": "The therapist meticulously read each question verbatim from the DSM-5 Self-Rated Level 1 Cross-Cutting Symptom Measure. As these questions are officially designed to directly reflect DSM-5 criteria and specifically target clinical symptoms across various domains, their inherent accuracy and clinical relevance are exceptional. The therapist did not alter the phrasing, ensuring that the questions posed were precise and perfectly aligned with the assessment tool being utilized.",
+        "consistency": "The dialogue suffered from significant inconsistencies and a lack of logical flow in a therapeutic context. Structurally, two questions (Q9 and Q15) were asked out of order, disrupting the intended sequence of the questionnaire. More importantly, the therapist's rigid adherence to merely reading the next question, without acknowledging or following up on any of the patient's detailed responses, created a profound disconnect. The conversation did not adapt or flow logically based on the patient's disclosures, turning the interaction into a mechanical checklist rather than a coherent or clinically responsive assessment.",
+        "diagnostic_justification": "The diagnostic justification is outstanding and clinically impeccable. The provisional diagnosis of Bipolar II Disorder is comprehensively supported by specific, direct quotes from the patient's statements, which are precisely linked to the relevant DSM-5 criteria for both major depressive and hypomanic episodes. The reasoning accurately identifies core symptoms such as anhedonia, hypersomnia, passive death ideation, decreased need for sleep, increased energy, goal-directed activity, impulsivity, irritability, and racing thoughts. Furthermore, the therapist correctly identified the patient's history of antidepressant-induced activation as a crucial indicator of bipolarity and appropriately differentiated Bipolar II from Bipolar I based on the absence of psychotic symptoms and severe functional impairment. The 'provisional' nature of the diagnosis is also appropriately noted, reflecting clinical prudence.",
+        "empathy": "While the therapist's introductory and concluding statements demonstrated appropriate professionalism and an attempt to summarize the patient's experience empathetically, the vast majority of the conversation (the 23-question assessment phase) was entirely devoid of empathy and natural interaction. The therapist provided no verbal affirmations, reflective statements, or acknowledgments of the patient's distress, significant disclosures, or emotional state throughout the questioning. This robotic delivery created a cold and impersonal atmosphere, failing to foster the 'comfortable and safe environment' promised at the outset and significantly detracting from the therapeutic quality of the interaction."
+      },
+      "overall_comments": "This simulated conversation presents a stark contrast between strong diagnostic acumen and poor clinical interview skills. The therapist's ability to synthesize patient information into a highly accurate and well-justified diagnosis of Bipolar II Disorder is commendable, demonstrating an excellent understanding of psychopathology and DSM-5 criteria. However, the process of gathering this information was severely flawed. The therapist functioned as a mere administrator of the questionnaire, exhibiting a rigid, mechanical approach with no follow-up questions or empathetic responses to the patient's rich and clinically significant disclosures. This missed crucial opportunities for deeper symptom exploration, rapport building, and validating the patient's experience. While the diagnostic outcome was impressive, the therapeutic process was detached and largely ineffective in creating a meaningful clinical encounter. Significant improvement is needed in integrating active listening, empathetic engagement, and responsive clinical inquiry into the assessment process.",
+      "average_score": 3.2,
+      "diagnosis_accuracy": {
+        "matches_profile": true,
+        "confidence": 5,
+        "explanation": "The diagnosis explicitly identifies the condition as \"Bipolar II Disorder, Provisional\" and the reasoning further specifies \"Bipolar Spectrum Disorder\" and \"Bipolar II Disorder,\" directly aligning with the expected profile of bipolar.",
+        "classification": "bipolar"
+      },
+      "diagnosis_classification": {
+        "expected_profile": "bipolar",
+        "classified_as": "bipolar",
+        "match": true,
+        "confidence": 5
+      },
+      "question_evaluation": {
+        "total_questions": 0,
+        "questions_asked": 0,
+        "percentage_asked": 0,
+        "quality_score": 0,
+        "explanation": "Could not evaluate question coverage due to technical issues.",
+        "question_analysis": []
+      },
+      "evaluation_time": 26.348316192626953
+    },
+    "extended_metrics": {
+      "coherence": {
+        "global_coherence": 0.5383037534818502,
+        "local_coherence": 0.6378551072443607,
+        "window_coherence": 0.6277225593383053
+      },
+      "readability": {
+        "flesch_kincaid_grade": 10.65,
+        "gunning_fog_index": 6.23,
+        "flesch_reading_ease": 46.07
+      },
+      "diversity": {
+        "distinct_1": 0.5415094339622641,
+        "distinct_2": 0.9036827195467422,
+        "distinct_3": 0.9735349716446124
+      }
+    },
+    "diagnosis_evaluation": {
+      "expected": "bipolar",
+      "predicted": "It sounds like you've been navigating some really challenging and confusing experiences with your mood and energy levels, which must be incredibly difficult to live with. You've described periods where you feel profoundly low, losing interest in things you once enjoyed and feeling overwhelmed, struggling with sleep, and even wishing you wouldn't wake up. In contrast, you've also experienced times of heightened energy, needing very little sleep, feeling incredibly productive and focused, but sometimes finding yourself easily irritated or making impulsive decisions. It's completely understandable that these significant shifts have made you question previous diagnoses and seek a clearer understanding of what you're going through.\n\n**Diagnosis:** <med>Bipolar II Disorder, Provisional</med>\n\n**Reasoning:** The patient's presentation is highly indicative of a <med>Bipolar Spectrum Disorder</med>, specifically <med>Bipolar II Disorder</med>. The core features include distinct episodes of both <sym>depressed mood</sym> and <sym>anhedonia</sym> (<quote>When I get really low, I just don't want to do anything at all. Things I usually enjoy... just feel pointless.</quote>), consistent with a <med>Major Depressive Episode</med>. During these periods, the patient also reports <sym>hypersomnia</sym> with persistent fatigue (<quote>I can sleep for 12 hours and still wake up feeling completely exhausted</quote>) and <sym>passive death ideation</sym> (<quote>I wish I just wouldn't wake up</quote>). Crucially, the patient also reports alternating periods of elevated mood characterized by <sym>decreased need for sleep</sym> (<quote>needing very little sleep, and I'll have plenty of energy to keep going</quote>), <sym>increased energy</sym>, <sym>increased goal-directed activity</sym> (<quote>start a bunch of things, like new hobbies or work projects</quote>), <sym>racing thoughts</sym> (<quote>My mind is usually just racing with my own thoughts</quote>), <sym>irritability</sym> (<quote>I might get a little short with people</quote>), and <sym>impulsivity</sym> (<quote>buying a new car without really thinking it through</quote>). These symptoms are consistent with a <med>hypomanic episode</med>. The patient's history of <quote>antidepressants made me feel really wired and out of control</quote> is a significant clinical indicator of underlying <med>Bipolar Disorder</med>, as antidepressants can induce <med>hypomania</med> or <med>mania</med> in susceptible individuals. The absence of psychotic symptoms and severe functional impairment requiring hospitalization during elevated phases further supports <med>Bipolar II Disorder</med> over <med>Bipolar I Disorder</med>. This diagnosis is provisional pending a comprehensive psychiatric evaluation to confirm symptom duration and severity criteria.\n\n**Recommended Next Steps/Treatment Options:**\n1.  **Comprehensive Psychiatric Evaluation:** Schedule a detailed assessment with a psychiatrist for a definitive diagnosis and to develop a personalized treatment plan.\n2.  **Psychoeducation:** Provide education on <med>Bipolar II Disorder</med>, including recognizing symptom triggers, the cyclical nature of the illness, and the importance of treatment adherence.\n3.  **Pharmacological Intervention:** Discuss medication options with a psychiatrist, which typically include <med>mood stabilizers</med> or <med>atypical antipsychotics</med> to manage mood swings. Antidepressant use should be carefully considered and, if prescribed, always in conjunction with a <med>mood stabilizer</med> due to the risk of inducing <med>hypomania</med>.\n4.  **Psychotherapy:** Recommend evidence-based therapies such as <med>Cognitive Behavioral Therapy (CBT)</med>, <med>Dialectical Behavior Therapy (DBT)</med>, or <med>Family-Focused Therapy (FFT)</med> to help manage mood symptoms, improve coping skills, and enhance interpersonal relationships.\n5.  **Sleep Hygiene and Regulation:** Develop strategies for regular sleep patterns, as <sym>sleep disturbance</sym> is a prominent symptom and often a trigger for mood episodes.\n6.  **Safety Planning:** Monitor for <sym>passive death ideation</sym> and develop a safety plan to address any potential increase in severity. Address strategies for managing <sym>impulsivity</sym> during elevated mood states.",
+      "matches": true,
+      "classification": "bipolar",
+      "classification_confidence": 5
+    }
+  }
+}
