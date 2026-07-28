@@ -161,6 +161,38 @@ def plot_quality_and_diagnosis(original_by_intensity: pd.DataFrame, out_dir: Pat
     _save(fig, out_dir / "01_quality_and_diagnosis_by_intensity.png")
 
 
+def plot_diagnostic_accuracy_by_intensity(original_by_intensity: pd.DataFrame, out_dir: Path) -> None:
+    df = _ordered_intensity(original_by_intensity)
+    x = list(range(len(df)))
+    width = 0.34
+
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    ax.bar(
+        [i - width / 2 for i in x],
+        df["classification_accuracy"],
+        width,
+        color="#4C78A8",
+        label="Classification match",
+    )
+    ax.bar(
+        [i + width / 2 for i in x],
+        df["text_match_accuracy"],
+        width,
+        color="#F58518",
+        label="Text match",
+    )
+    ax.set_xticks(x, df["analysis_intensity"].astype(str))
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Accuracy")
+    ax.set_title("Diagnostic Accuracy by Resistance Intensity")
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(frameon=False, loc="lower left")
+    for i, row in enumerate(df.itertuples()):
+        ax.text(i - width / 2, row.classification_accuracy + 0.015, f"{row.classification_accuracy:.2f}", ha="center", fontsize=9)
+        ax.text(i + width / 2, row.text_match_accuracy + 0.015, f"{row.text_match_accuracy:.2f}", ha="center", fontsize=9)
+    _save(fig, out_dir / "09_diagnostic_accuracy_by_intensity.png")
+
+
 def plot_rubric_components(original_by_intensity: pd.DataFrame, out_dir: Path) -> None:
     df = _ordered_intensity(original_by_intensity)
     metrics = [
@@ -679,6 +711,7 @@ def main() -> None:
     )
 
     plot_quality_and_diagnosis(original_by_intensity, args.output_dir)
+    plot_diagnostic_accuracy_by_intensity(original_by_intensity, args.output_dir)
     plot_rubric_components(original_by_intensity, args.output_dir)
     plot_client_mechanism(posthoc_by_intensity, args.output_dir)
     plot_client_mechanism_separate(posthoc_by_intensity, args.output_dir)
