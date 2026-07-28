@@ -249,14 +249,31 @@ def plot_client_mechanism_separate(posthoc_by_intensity: pd.DataFrame, out_dir: 
     _save(fig, out_dir / "03a_activation_rate_by_intensity.png")
 
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
-    ax.plot(x_labels, df["overall_question_responsiveness_mean"], marker="o", linewidth=2.5, label="Responsiveness")
-    ax.plot(x_labels, df["overall_information_yield_mean"], marker="o", linewidth=2.5, label="Information yield")
-    ax.plot(x_labels, df["diagnostic_certainty"], marker="o", linewidth=2.5, label="Diagnostic certainty")
+    width = 0.34
+    positions = list(range(len(df)))
+    ax.bar(
+        [p - width / 2 for p in positions],
+        df["overall_question_responsiveness_mean"],
+        width,
+        color="#4C78A8",
+        label="Responsiveness",
+    )
+    ax.bar(
+        [p + width / 2 for p in positions],
+        df["overall_information_yield_mean"],
+        width,
+        color="#59A14F",
+        label="Information yield",
+    )
+    ax.set_xticks(positions, x_labels)
     ax.set_ylim(0, 5)
     ax.set_ylabel("Score")
-    ax.set_title("Client-Side Usability by Intensity")
+    ax.set_title("Client-Side Conversation Quality by Intensity")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(frameon=False)
+    for i, (_, row) in enumerate(df.iterrows()):
+        ax.text(i - width / 2, row["overall_question_responsiveness_mean"] + 0.08, f"{row['overall_question_responsiveness_mean']:.2f}", ha="center", fontsize=9)
+        ax.text(i + width / 2, row["overall_information_yield_mean"] + 0.08, f"{row['overall_information_yield_mean']:.2f}", ha="center", fontsize=9)
     _save(fig, out_dir / "03c_client_usability_by_intensity.png")
 
 
