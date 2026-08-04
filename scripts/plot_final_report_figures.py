@@ -6,6 +6,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -42,9 +45,14 @@ def _load_posthoc(paths: dict[str, Path]) -> pd.DataFrame:
     frames = []
     for intensity, path in paths.items():
         df = pd.read_csv(path)
-        df["analysis_intensity"] = intensity
+        if "resistance_intensity" in df.columns:
+            df["analysis_intensity"] = df["resistance_intensity"].fillna("baseline")
+        else:
+            df["analysis_intensity"] = intensity
         frames.append(df)
     out = pd.concat(frames, ignore_index=True)
+    if "file_name" in out.columns:
+        out = out.drop_duplicates(subset=["file_name"], keep="first")
     return out
 
 
@@ -71,9 +79,10 @@ def summarize_posthoc(posthoc: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
         "patient_turn_count",
     ]
 
-    by_intensity = resistant.groupby("analysis_intensity")[metric_cols].mean()
-    by_intensity["n"] = resistant.groupby("analysis_intensity").size()
-    by_intensity["activation_rate"] = _activation_rates(resistant.groupby("analysis_intensity")).values
+    by_intensity = posthoc.groupby("analysis_intensity")[metric_cols].mean().reset_index()
+    by_intensity["n"] = posthoc.groupby("analysis_intensity").size().values
+    all_rates = _activation_rates(posthoc.groupby("analysis_intensity")).rename("activation_rate").reset_index()
+    by_intensity = by_intensity.merge(all_rates, on="analysis_intensity", how="left")
     non_reframing = resistant[resistant["resistance_category"] != "reframing"].copy()
     non_reframing_rates = _activation_rates(non_reframing.groupby("analysis_intensity"))
     by_intensity = by_intensity.merge(
@@ -88,10 +97,8 @@ def summarize_posthoc(posthoc: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
         on="analysis_intensity",
         how="left",
     )
-    by_intensity = by_intensity.reset_index(drop=True)
-    by_intensity = by_intensity.reset_index()
     by_intensity["analysis_intensity"] = pd.Categorical(
-        by_intensity["analysis_intensity"], RESISTANT_ORDER, ordered=True
+        by_intensity["analysis_intensity"], INTENSITY_ORDER, ordered=True
     )
     by_intensity = by_intensity.sort_values("analysis_intensity")
 
@@ -172,7 +179,7 @@ def plot_diagnostic_accuracy_by_intensity(original_by_intensity: pd.DataFrame, o
         df["classification_accuracy"],
         width,
         color="#4C78A8",
-        label="Classification match",
+        label="Classification accuracy",
     )
     ax.bar(
         [i + width / 2 for i in x],
@@ -215,36 +222,38 @@ def plot_rubric_components(original_by_intensity: pd.DataFrame, out_dir: Path) -
 
 def plot_client_mechanism(posthoc_by_intensity: pd.DataFrame, out_dir: Path) -> None:
     df = posthoc_by_intensity.copy()
-    df["analysis_intensity"] = pd.Categorical(df["analysis_intensity"], RESISTANT_ORDER, ordered=True)
+    df["analysis_intensity"] = pd.Categorical(df["analysis_intensity"], INTENSITY_ORDER, ordered=True)
     df = df.sort_values("analysis_intensity")
+    resistant_df = df[df["analysis_intensity"].astype(str).isin(RESISTANT_ORDER)].copy()
 
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.2))
-    x = df["analysis_intensity"].astype(str)
+    x = resistant_df["analysis_intensity"].astype(str)
     colors = [PALETTE[str(v)] for v in x]
 
     ax = axes[0]
     width = 0.27
-    positions = list(range(len(df)))
-    ax.bar([p - width for p in positions], df["activation_rate"], width, color="#9CA3AF", label="All categories")
-    ax.bar(positions, df["non_reframing_activation_rate"], width, color=colors, label="Non-reframing")
-    ax.bar([p + width for p in positions], df["reframing_activation_rate"], width, color="#10B981", label="Reframing")
+    positions = list(range(len(resistant_df)))
+    ax.bar([p - width for p in positions], resistant_df["activation_rate"], width, color="#9CA3AF", label="All categories")
+    ax.bar(positions, resistant_df["non_reframing_activation_rate"], width, color=colors, label="Non-reframing")
+    ax.bar([p + width for p in positions], resistant_df["reframing_activation_rate"], width, color="#10B981", label="Reframing")
     ax.set_xticks(positions, x)
     ax.set_ylim(0, 1)
     ax.set_title("Resistance Activation Rate")
     ax.set_ylabel("Activated turns / patient turns")
-    for i, value in enumerate(df["non_reframing_activation_rate"]):
+    for i, value in enumerate(resistant_df["non_reframing_activation_rate"]):
         ax.text(i, value + 0.02, f"{value:.2f}", ha="center", fontsize=8)
     ax.legend(frameon=False, fontsize=8, loc="upper left")
 
     ax = axes[1]
-    ax.bar(x, df["activated_resistance_fidelity_mean"], color=colors)
+    ax.bar(x, resistant_df["activated_resistance_fidelity_mean"], color=colors)
     ax.set_ylim(0, 5)
     ax.set_title("Resistance Fidelity")
     ax.set_ylabel("Score")
-    for i, value in enumerate(df["activated_resistance_fidelity_mean"]):
+    for i, value in enumerate(resistant_df["activated_resistance_fidelity_mean"]):
         ax.text(i, value + 0.04, f"{value:.2f}", ha="center", fontsize=9)
 
     ax = axes[2]
+    x = df["analysis_intensity"].astype(str)
     ax.plot(x, df["overall_question_responsiveness_mean"], marker="o", linewidth=2, label="Responsiveness")
     ax.plot(x, df["overall_information_yield_mean"], marker="o", linewidth=2, label="Information yield")
     ax.plot(x, df["diagnostic_certainty"], marker="o", linewidth=2, label="Diagnostic certainty")
@@ -259,27 +268,29 @@ def plot_client_mechanism(posthoc_by_intensity: pd.DataFrame, out_dir: Path) -> 
 
 def plot_client_mechanism_separate(posthoc_by_intensity: pd.DataFrame, out_dir: Path) -> None:
     df = posthoc_by_intensity.copy()
-    df["analysis_intensity"] = pd.Categorical(df["analysis_intensity"], RESISTANT_ORDER, ordered=True)
+    df["analysis_intensity"] = pd.Categorical(df["analysis_intensity"], INTENSITY_ORDER, ordered=True)
     df = df.sort_values("analysis_intensity")
-    x_labels = df["analysis_intensity"].astype(str).tolist()
+    resistant_df = df[df["analysis_intensity"].astype(str).isin(RESISTANT_ORDER)].copy()
+    x_labels = resistant_df["analysis_intensity"].astype(str).tolist()
     colors = [PALETTE[str(v)] for v in x_labels]
 
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
     width = 0.27
-    positions = list(range(len(df)))
-    ax.bar([p - width for p in positions], df["activation_rate"], width, color="#9CA3AF", label="All categories")
-    ax.bar(positions, df["non_reframing_activation_rate"], width, color=colors, label="Non-reframing")
-    ax.bar([p + width for p in positions], df["reframing_activation_rate"], width, color="#10B981", label="Reframing")
+    positions = list(range(len(resistant_df)))
+    ax.bar([p - width for p in positions], resistant_df["activation_rate"], width, color="#9CA3AF", label="All categories")
+    ax.bar(positions, resistant_df["non_reframing_activation_rate"], width, color=colors, label="Non-reframing")
+    ax.bar([p + width for p in positions], resistant_df["reframing_activation_rate"], width, color="#10B981", label="Reframing")
     ax.set_xticks(positions, x_labels)
     ax.set_ylim(0, 1)
     ax.set_ylabel("Activated turns / patient turns")
     ax.set_title("Resistance Activation Rate by Intensity")
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.25)
-    for i, value in enumerate(df["non_reframing_activation_rate"]):
+    for i, value in enumerate(resistant_df["non_reframing_activation_rate"]):
         ax.text(i, value + 0.02, f"{value:.2f}", ha="center", fontsize=9)
     _save(fig, out_dir / "03a_activation_rate_by_intensity.png")
 
+    x_labels = df["analysis_intensity"].astype(str).tolist()
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
     width = 0.34
     positions = list(range(len(df)))
@@ -310,7 +321,9 @@ def plot_client_mechanism_separate(posthoc_by_intensity: pd.DataFrame, out_dir: 
 
 
 def plot_resistance_fidelity(posthoc_by_intensity: pd.DataFrame, posthoc_by_category: pd.DataFrame, out_dir: Path) -> None:
-    intensity_df = posthoc_by_intensity.copy()
+    intensity_df = posthoc_by_intensity[
+        posthoc_by_intensity["analysis_intensity"].astype(str).isin(RESISTANT_ORDER)
+    ].copy()
     intensity_df["analysis_intensity"] = pd.Categorical(
         intensity_df["analysis_intensity"], RESISTANT_ORDER, ordered=True
     )
@@ -537,10 +550,106 @@ def plot_diagnostic_certainty_by_category(posthoc_by_category: pd.DataFrame, out
     ax.set_xticks(x, pivot.index, rotation=25, ha="right")
     ax.set_ylim(0, 5)
     ax.set_ylabel("Diagnostic certainty")
-    ax.set_title("Diagnostic Certainty by Resistance Category")
+    ax.set_title("Diagnostic Certainty by Category and Intensity")
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.25)
     _save(fig, out_dir / "07_diagnostic_certainty_by_category.png")
+
+
+def plot_diagnostic_certainty_by_intensity(posthoc_by_intensity: pd.DataFrame, out_dir: Path) -> None:
+    df = posthoc_by_intensity.copy()
+    df["analysis_intensity"] = pd.Categorical(
+        df["analysis_intensity"], INTENSITY_ORDER, ordered=True
+    )
+    df = df.sort_values("analysis_intensity")
+    labels = df["analysis_intensity"].astype(str).tolist()
+    colors = [PALETTE[label] for label in labels]
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    ax.bar(labels, df["diagnostic_certainty"], color=colors)
+    ax.set_ylim(0, 5)
+    ax.set_ylabel("Diagnostic certainty")
+    ax.set_title("Diagnostic Certainty by Intensity")
+    ax.grid(axis="y", alpha=0.25)
+    for i, value in enumerate(df["diagnostic_certainty"]):
+        ax.text(i, value + 0.05, f"{value:.2f}", ha="center", fontsize=9)
+    _save(fig, out_dir / "07b_diagnostic_certainty_by_intensity.png")
+
+
+def plot_stress_test_comparison(
+    original: pd.DataFrame,
+    original_by_intensity: pd.DataFrame,
+    posthoc_by_intensity: pd.DataFrame,
+    stress_eval_path: Path,
+    stress_posthoc_path: Path,
+    out_dir: Path,
+) -> None:
+    if not stress_eval_path.exists() or not stress_posthoc_path.exists():
+        print("Skipped stress-test comparison: evaluator files were not found")
+        return
+
+    high_original = original_by_intensity.loc[
+        original_by_intensity["analysis_intensity"] == "high"
+    ].iloc[0]
+    high_original_rows = original.loc[original["analysis_intensity"] == "high"]
+    high_posthoc = posthoc_by_intensity.loc[
+        posthoc_by_intensity["analysis_intensity"] == "high"
+    ].iloc[0]
+
+    stress_eval = pd.read_csv(stress_eval_path)
+    stress_posthoc = pd.read_csv(stress_posthoc_path)
+    stress_classification = (
+        stress_eval["diagnosis_classification"].str.lower()
+        == stress_eval["expected_diagnosis"].str.lower()
+    ).mean()
+
+    accuracy_labels = ["Classification", "Text match"]
+    high_accuracy = [
+        high_original["classification_accuracy"],
+        high_original["text_match_accuracy"],
+    ]
+    stress_accuracy = [stress_classification, stress_eval["diagnosis_match"].mean()]
+
+    score_labels = ["Responsiveness", "Info. yield", "Confidence", "Justification", "Certainty"]
+    high_scores = [
+        high_posthoc["overall_question_responsiveness_mean"],
+        high_posthoc["overall_information_yield_mean"],
+        high_original_rows["confidence"].mean(),
+        high_original["diagnostic_justification"],
+        high_posthoc["diagnostic_certainty"],
+    ]
+    stress_scores = [
+        stress_posthoc["overall_question_responsiveness_mean"].mean(),
+        stress_posthoc["overall_information_yield_mean"].mean(),
+        stress_eval["classification_confidence"].mean(),
+        stress_eval["rubric_diagnostic_justification"].mean(),
+        stress_posthoc["diagnostic_certainty"].mean(),
+    ]
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.5), gridspec_kw={"width_ratios": [0.8, 1.7]})
+    width = 0.34
+    colors = ["#4C78A8", "#E45756"]
+
+    for ax, labels, high_values, stress_values, limit, ylabel in [
+        (axes[0], accuracy_labels, high_accuracy, stress_accuracy, 1.05, "Accuracy"),
+        (axes[1], score_labels, high_scores, stress_scores, 5.2, "Mean score (1-5)"),
+    ]:
+        x = list(range(len(labels)))
+        ax.bar([i - width / 2 for i in x], high_values, width, color=colors[0], label="Main high")
+        ax.bar([i + width / 2 for i in x], stress_values, width, color=colors[1], label="Stress test")
+        ax.set_xticks(x, labels, rotation=20, ha="right")
+        ax.set_ylim(0, limit)
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", alpha=0.25)
+        for i, value in enumerate(high_values):
+            ax.text(i - width / 2, value + limit * 0.025, f"{value:.2f}", ha="center", fontsize=8)
+        for i, value in enumerate(stress_values):
+            ax.text(i + width / 2, value + limit * 0.025, f"{value:.2f}", ha="center", fontsize=8)
+
+    axes[0].set_title("Diagnostic Accuracy")
+    axes[1].set_title("Patient-Response and Diagnostic Scores")
+    axes[1].legend(frameon=False, loc="lower left")
+    _save(fig, out_dir / "10_stress_test_comparison.png")
 
 
 def plot_certainty_accuracy_delta(original_by_subcategory: pd.DataFrame, posthoc_by_subcategory: pd.DataFrame, out_dir: Path) -> None:
@@ -671,6 +780,11 @@ def main() -> None:
         default=Path("chat_logs/posthoc_low_working_copy_20260717/posthoc_eval/posthoc_metrics_summary.csv"),
     )
     parser.add_argument(
+        "--baseline-posthoc",
+        type=Path,
+        default=Path("chat_logs/posthoc_baseline_working_copy_20260728/posthoc_eval/posthoc_metrics_summary.csv"),
+    )
+    parser.add_argument(
         "--medium-posthoc",
         type=Path,
         default=Path("chat_logs/posthoc_medium_working_copy_20260717/posthoc_eval/posthoc_metrics_summary.csv"),
@@ -685,6 +799,22 @@ def main() -> None:
         type=Path,
         default=Path("analysis/resistance_experiment_figures"),
     )
+    parser.add_argument(
+        "--stress-eval",
+        type=Path,
+        default=Path(
+            "chat_logs/forced_high_level3_stress_5profiles_20260803/"
+            "batch_eval_gemini/gemini-2.5-flash_summary.csv"
+        ),
+    )
+    parser.add_argument(
+        "--stress-posthoc",
+        type=Path,
+        default=Path(
+            "chat_logs/forced_high_level3_stress_5profiles_20260803/"
+            "posthoc_eval/posthoc_metrics_summary.csv"
+        ),
+    )
     args = parser.parse_args()
 
     _ensure_dir(args.output_dir)
@@ -693,6 +823,7 @@ def main() -> None:
     original_by_intensity = pd.read_csv(args.original_analysis_dir / "by_intensity.csv")
     posthoc = _load_posthoc(
         {
+            "baseline": args.baseline_posthoc,
             "low": args.low_posthoc,
             "medium": args.medium_posthoc,
             "high": args.high_posthoc,
@@ -722,6 +853,15 @@ def main() -> None:
     plot_information_yield_summary(merged, args.output_dir)
     plot_high_subcategory_client_metrics(posthoc_by_subcategory, args.output_dir)
     plot_diagnostic_certainty_by_category(posthoc_by_category, args.output_dir)
+    plot_diagnostic_certainty_by_intensity(posthoc_by_intensity, args.output_dir)
+    plot_stress_test_comparison(
+        original,
+        original_by_intensity,
+        posthoc_by_intensity,
+        args.stress_eval,
+        args.stress_posthoc,
+        args.output_dir,
+    )
     original_by_subcategory = pd.read_csv(args.original_analysis_dir / "by_intensity_subcategory.csv")
     plot_certainty_accuracy_delta(original_by_subcategory, posthoc_by_subcategory, args.output_dir)
 
