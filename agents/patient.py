@@ -3,15 +3,14 @@ import random
 import re
 import json
 from utils.llm_client_base import LLMClient
+from utils.resistance_config import (
+    REFRAMING_SUBCATEGORIES as SHARED_REFRAMING_SUBCATEGORIES,
+)
 
 class Patient:
     """Agent representing a patient with mental health concerns."""
 
-    REFRAMING_SUBCATEGORIES = {
-        "reframing_minimization",
-        "externalization_blaming",
-        "denial_dismissal",
-    }
+    REFRAMING_SUBCATEGORIES = SHARED_REFRAMING_SUBCATEGORIES
     RESISTANCE_ACTIVATION_RANGES = {
         "low": (0.15, 0.30),
         "medium": (0.40, 0.60),

@@ -3,26 +3,15 @@
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
 
 
-DEFAULT_SUBCATEGORIES = [
-    "vague_minimal_information",
-    "silence_nonresponse",
-    "topic_shift_inattention",
-    "irrelevant_verbosity",
-    "reframing_minimization",
-    "externalization_blaming",
-    "denial_dismissal",
-    "challenging_assessment_or_intent",
-    "dismissive_hostile_criticism",
-    "topic_blocking_conditional_engagement",
-    "agenda_redirection",
-    "demanding_immediate_diagnosis",
-]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from utils.resistance_config import DEFAULT_SUBCATEGORIES
 
 
 def read_condition_counts(logs_dir):

@@ -25,6 +25,8 @@ venv/
 env/
 ENV/
 .env
+/.deepeval
+/.deepeval_telemetry.txt
 .venv
 env.bak/
 venv.bak/
@@ -36,6 +38,7 @@ venv.bak/
 /analysis/
 /tmp_eval_test/
 /advisor_update_*/
+/artifacts/
 
 # Ollama model files (if stored locally)
 *.bin
@@ -66,14 +69,15 @@ venv.bak/
 /datasets/chat_logs/*
 !datasets/chat_logs/
 !datasets/chat_logs/README.md
-!datasets/chat_logs/resistance_experiment_5profiles_5runs/
-!datasets/chat_logs/resistance_experiment_5profiles_5runs/**
+!datasets/chat_logs/main_experiment/
+!datasets/chat_logs/main_experiment/**
 
 # Exclude pickle files from embeddings cache
 *.pkl
 
 # Exclude images and tex files
 *.png
+!/results/figures/*.png
 *.tex
 plot_confusion_matrices.py
 plot_metrics_bars.py

@@ -2,7 +2,6 @@
 
 import csv
 import json
-import os
 import re
 import time
 from datetime import datetime
@@ -12,13 +11,7 @@ from typing import Any, Dict, List, Optional
 from tqdm import tqdm
 
 from utils.llm_evaluator_factory import LLMEvaluatorFactory
-
-
-REFRAMING_SUBCATEGORIES = {
-    "reframing_minimization",
-    "externalization_blaming",
-    "denial_dismissal",
-}
+from utils.response_features import response_features
 
 
 class ResistancePosthocEvaluator:
@@ -35,6 +28,7 @@ class ResistancePosthocEvaluator:
         force: bool = False,
         dry_run: bool = False,
         limit: Optional[int] = None,
+        llm_evaluator: Optional[Any] = None,
     ):
         self.log_dir = Path(log_dir)
         self.provider = provider
@@ -49,14 +43,33 @@ class ResistancePosthocEvaluator:
         if not self.log_dir.is_dir():
             raise ValueError(f"Log directory not found: {self.log_dir}")
 
-        self.llm_evaluator = None
-        if not dry_run:
+        self.llm_evaluator = llm_evaluator
+        if self.llm_evaluator is None and not dry_run:
             self.llm_evaluator = LLMEvaluatorFactory.create_evaluator(
                 provider=provider,
                 model=model,
                 api_key=api_key,
                 api_url=api_url,
             )
+
+    def evaluate_diagnostic_certainty(self, log_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Score the certainty expressed by an existing diagnostic report."""
+        if self.llm_evaluator is None:
+            raise RuntimeError("LLM evaluator was not initialized")
+
+        turns = self._extract_patient_turns(log_data)
+        prompt = self._build_prompt(
+            log_data=log_data,
+            turns=turns,
+            evaluator_taxonomy=self._load_evaluator_taxonomy(),
+        )
+        response = self.llm_evaluator.client.generate(
+            model=self.llm_evaluator.model,
+            prompt=prompt,
+        )
+        parsed = self._parse_json_response(response.get("response", ""))
+        normalized = self._normalize_posthoc_result(parsed, turns)
+        return normalized.get("diagnosis_side", {})
 
     def evaluate_batch(self) -> Dict[str, Any]:
         log_paths = sorted(self.log_dir.glob("chat_*.json"))
@@ -313,7 +326,7 @@ The brief_note should explain the main reason for any score below 5. If all scor
 briefly state why the response worked well.
 {{
   "turn_scores": [
-    [1, null, 1, 1, "brief note"]
+    [1, 4, 2, 2, "brief note"]
   ],
   "diagnosis_side": {{
     "diagnostic_certainty": 3,
@@ -507,23 +520,7 @@ briefly state why the response worked well.
 
     def _add_text_features_to_turn(self, turn: Dict[str, Any]) -> None:
         answer = str(turn.get("answer", ""))
-        words = re.findall(r"[A-Za-z0-9']+", answer)
-        turn["word_count"] = len(words)
-        turn["char_count"] = len(answer.strip())
-        turn["is_short_answer"] = len(words) <= 3
-        turn["is_nonresponse"] = self._is_nonresponse(answer)
-
-    def _is_nonresponse(self, answer: str) -> bool:
-        text = answer.strip().lower()
-        if not text:
-            return True
-        if text in {"...", "…", "[silence]", "silence", "no comment"}:
-            return True
-        verbal = re.sub(r"\[[^\]]*\]|\([^)]*\)|\*[^*]*\*", " ", text)
-        verbal = re.sub(r"[^a-z0-9']+", " ", verbal).strip()
-        if not verbal:
-            return True
-        return verbal in {"huh", "uh", "um", "umm", "mmm", "mm", "nevermind"}
+        turn.update(response_features(answer))
 
     def _mean_text_feature(self, rows: List[Dict[str, Any]], key: str) -> Optional[float]:
         for row in rows:

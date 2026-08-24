@@ -1,58 +1,91 @@
 # Resistant Client Simulation for DSM5AgentFlow
 
-This repository contains my thesis extension of DSM5AgentFlow, based on the multi-agent mental health assessment workflow introduced in *Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explainable Mental Disorder Diagnosis*.
+This repository contains the code for a thesis extension of DSM5AgentFlow, the
+multi-agent workflow introduced in *Trustworthy AI Psychotherapy: Multi-Agent
+LLM Workflow for Counseling and Explainable Mental Disorder Diagnosis*.
 
-The main addition is profile-based resistant-client simulation. The goal is to study how different types and intensities of client resistance affect conversation quality, diagnostic quality, and basic dialogue features in simulated DSM-5 assessment conversations.
+The extension adds profile-based resistant-client simulation to the assessment
+workflow. It is used to study how resistance changes the information collected
+during a DSM-5 questionnaire and the diagnostic report produced afterwards.
 
-For the original upstream project documentation, see [README_UPSTREAM.md](README_UPSTREAM.md).
+The original project documentation is preserved in
+[README_UPSTREAM.md](README_UPSTREAM.md).
 
-## Project Focus
+## Main Additions
 
-The resistant-client experiment compares cooperative and resistant simulated clients under the same clinical profiles and DSM-5 Level 1 questionnaire workflow.
+- a resistance taxonomy with 12 subcategories;
+- low, medium, and high turn-level activation settings;
+- an extreme stress-test condition;
+- truth maps that restrict reframing to profile-positive questionnaire items;
+- turn-level activation and expression metadata;
+- Gemini support for conversation generation and evaluation;
+- resumable experiment runners;
+- RAG-based diagnosis regeneration from existing conversations;
+- additional metrics for resistance fidelity, responsiveness, information
+  yield, and diagnostic certainty;
+- scripts for the thesis figures and statistical analyses.
 
-The main research questions are:
-
-- How does profile-based client resistance affect overall conversation quality?
-- How does client resistance affect diagnostic quality?
-- What is the association between conversation quality and diagnostic quality?
-- How does resistance change conversation characteristics such as responsiveness, information yield, silence, redirection, and verbosity?
-
-## What This Fork Adds
-
-This fork adds:
-
-- profile-based resistant-client simulation in the patient agent;
-- resistance dimensions, categories, subcategories, and intensities;
-- low, medium, and high resistance activation control;
-- truth-map support for reframing-style resistance;
-- per-turn resistance metadata in generated logs;
-- Gemini provider support for generation and evaluation;
-- a batch runner that can resume interrupted experiments;
-- a post-hoc client-side evaluator;
-- plotting scripts for report figures;
-- the cleaned resistant-client experiment logs used for the current analysis.
-
-## Resistance Profile Structure
-
-Resistance is represented separately from the clinical profile. Each resistant run can specify:
-
-- `resistance_dimension`: `content` or `interaction`;
-- `resistance_category`: for example `withholding`, `diverting`, `reframing`, `contesting`, or `controlling`;
-- `resistance_subcategory`: the concrete resistance behavior;
-- `resistance_intensity`: `low`, `medium`, or `high`.
-
-Resistance profiles are stored in:
+## Repository Structure
 
 ```text
-datasets/resistance_profiles/
+agents/
+    patient.py                         resistant-client generation
+    mental_health_assistant.py         assessment and diagnosis generation
+datasets/
+    documents/                         APA DSM-5 documents and questionnaire
+    profiles/                          clinical profiles
+    profile_truth_maps/                truth maps used by reframing
+    resistance_profiles/               taxonomy, prompts, and intensity settings
+    chat_logs/                         versioned conversation logs
+results/
+    metrics/                           conversation-level and grouped results
+    statistics/                        statistical test outputs
+    figures/                           figures generated from the final data
+scripts/
+    run_experiment_matrix.py           low/medium/high batch generation
+    run_extreme_experiment.py           extreme stress-test generation
+    rerun_diagnosis_with_rag.py        diagnosis regeneration with retrieval
+    evaluate_diagnosis_only.py         diagnosis-only evaluator
+    build_thesis_results.py            final tables and figures
+    analyze_thesis_statistics.py       inferential analyses
+    draw_thesis_workflow.py            workflow figure
+evaluate_resistance_posthoc.py         client-side evaluation CLI
+main.py                                main conversation CLI
 ```
 
-The taxonomy is organized around two broad dimensions:
+## Setup
 
-- `content`: resistance that changes, withholds, reframes, or redirects clinical information;
-- `interaction`: resistance that challenges, controls, or disrupts the assessment interaction.
+Create a Python environment and install the dependencies:
 
-Current resistance categories include:
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+For Gemini runs, set the API key in the shell:
+
+```bash
+export GEMINI_API_KEY="your-key"
+```
+
+Diagnosis retrieval uses an Ollama embedding model:
+
+```bash
+ollama serve
+ollama pull nomic-embed-text
+```
+
+The questionnaire and APA documents are loaded from:
+
+```text
+datasets/documents/
+```
+
+## Resistance Configuration
+
+Resistance is stored separately from the clinical profile. A resistant run
+selects one subcategory and one intensity setting. The available categories are:
 
 - `withholding`
 - `diverting`
@@ -60,53 +93,48 @@ Current resistance categories include:
 - `contesting`
 - `controlling`
 
-Subcategory prompts are stored in:
+Subcategory prompts are in:
 
 ```text
 datasets/resistance_profiles/subcategories/
 ```
 
-Intensity profiles are stored in:
+The low, medium, and high intensity settings are in:
 
 ```text
 datasets/resistance_profiles/intensity/
 ```
 
-Truth maps for reframing-related resistance are stored in:
+Reframing eligibility is read from:
 
 ```text
 datasets/profile_truth_maps/
 ```
 
-The shorter taxonomy used by the post-hoc evaluator is stored in:
+## Data Used in the Thesis
+
+The final experiment contains 1,225 conversations:
 
 ```text
-datasets/resistance_profiles/evaluator_taxonomy.txt
-```
-
-## Data
-
-This fork does not include the upstream DSM5AgentFlow paper logs, so they are not mixed with the resistant-client experiment data.
-
-The cleaned logs for this experiment are stored in:
-
-```text
-datasets/chat_logs/resistance_experiment_5profiles_5runs/
-```
-
-Current structure:
-
-```text
-baseline/   25 conversations
+baseline/    25 conversations
 low/        300 conversations
 medium/     300 conversations
 high/       300 conversations
+extreme/    300 conversations
 ```
 
+The dataset in `datasets/chat_logs/main_experiment/` contains the 925
+baseline-to-high conversation logs. The final submission data package also
+contains the 300 extreme conversations and the RAG-reprocessed diagnosis and
+evaluation fields used for the reported results.
 
-## Running a Single Conversation
+The compact tables and figures used in the thesis are available in
+[`results/`](results/).
 
-Example:
+The analysis scripts expect the final data to use the five-condition directory
+structure shown above. Input paths are provided explicitly on the command line.
+
+## Generate One Conversation
 
 ```bash
 python main.py \
@@ -119,17 +147,9 @@ python main.py \
   --resistance_intensity medium
 ```
 
-Available resistance intensities:
+## Generate Low, Medium, or High Batches
 
-```text
-low
-medium
-high
-```
-
-## Running Experiment Batches
-
-Use the batch runner:
+Run one probabilistic intensity at a time:
 
 ```bash
 python scripts/run_experiment_matrix.py \
@@ -140,119 +160,114 @@ python scripts/run_experiment_matrix.py \
   --assistant-model gemini-2.5-flash \
   --patient-provider gemini \
   --patient-model gemini-2.5-flash \
-  --logs-dir chat_logs/my_resistance_run
+  --logs-dir chat_logs/medium
 ```
 
-The runner skips matching logs that already exist, so interrupted runs can be started again.
-To run all three intensities, run the same command separately with `--intensity low`, `--intensity medium`, and `--intensity high`.
+The runner counts matching logs already present in the output directory, so the
+same command can resume an interrupted batch.
+
+## Generate the Extreme Stress Test
+
+The thesis extreme condition activates resistance on every eligible turn and
+uses Level 3 expression guidance. Reframing remains restricted by the truth map.
+
+```bash
+python scripts/run_extreme_experiment.py \
+  --profiles depression anxiety ptsd bipolar schizophrenia \
+  --reframing-mode truthmap_only \
+  --target-runs 5 \
+  --logs-dir chat_logs/extreme
+```
+
+Use `--dry-run` to inspect the planned jobs without calling a model.
+
+## Regenerate Diagnoses with RAG
+
+Existing conversations can be kept fixed while their diagnostic reports are
+regenerated with retrieved APA documents:
+
+```bash
+python scripts/rerun_diagnosis_with_rag.py \
+  chat_logs/high \
+  --output-dir chat_logs/rag/high \
+  --provider gemini \
+  --evaluate
+```
+
+Run the command once for each condition directory. Existing output logs are
+skipped unless `--force` is supplied.
 
 ## Evaluation
 
-This project uses two evaluation layers.
-
-### Original DSM5AgentFlow Evaluator
-
-The original evaluator measures conversation and diagnostic quality, including:
-
-- DSM coverage;
-- clinical relevance;
-- consistency;
-- diagnostic justification;
-- empathy;
-- diagnosis classification accuracy;
-- text-match diagnosis accuracy.
-
-Run the original evaluator on a folder of chat logs:
+### Conversation and Diagnostic Evaluation
 
 ```bash
 python utils/batch_evaluator.py \
-  chat_logs/my_resistance_run \
+  chat_logs/rag/high \
   --provider gemini \
   --model gemini-2.5-flash
 ```
 
-### Post-Hoc Client-Side Evaluator
-
-The added post-hoc evaluator measures resistant-client behavior in logs that have already been generated.
-
-Added metrics:
-
-- `resistance_fidelity`: whether the response matches the intended resistance type;
-- `question_responsiveness`: how directly the client answers the clinician question;
-- `information_yield`: how much useful clinical information the response provides;
-- `diagnostic_certainty`: how confident or tentative the final diagnostic text appears.
-
-Run post-hoc evaluation:
+### Resistance and Additional Evaluation
 
 ```bash
 python evaluate_resistance_posthoc.py \
-  chat_logs/my_resistance_run \
+  chat_logs/rag/high \
   --provider gemini \
   --model gemini-2.5-flash
 ```
 
-Useful options:
+The added metrics are:
+
+- `resistance_fidelity`
+- `question_responsiveness`
+- `information_yield`
+- `diagnostic_certainty`
+
+Useful options are:
 
 ```text
---limit N     evaluate only the first N eligible logs
---force       recompute logs that already contain posthoc_evaluation
+--limit N     evaluate the first N eligible logs
+--force       recompute existing post-hoc results
 --dry-run     write prompt previews without calling an LLM
 ```
 
-Outputs are written to:
+## Reproduce Thesis Tables and Figures
 
-```text
-chat_logs/my_resistance_run/posthoc_eval/
-```
-
-Each evaluated log also receives a `posthoc_evaluation` field.
-
-## Plotting Figures
-
-Generate report figures after the original evaluator and post-hoc evaluator outputs are available:
+First build the conversation-level dataset and descriptive outputs:
 
 ```bash
-python scripts/plot_final_report_figures.py
+python scripts/build_thesis_results.py \
+  --logs-dir /path/to/final_logs \
+  --output-dir artifacts/thesis_results
 ```
 
-The plotting script uses the default result folders created by the experiment scripts. If result folders are moved or renamed, update the input paths in the plotting command.
+Then run the inferential analyses:
 
-Default output:
-
-```text
-analysis/resistance_experiment_figures/
+```bash
+python scripts/analyze_thesis_statistics.py \
+  --input artifacts/thesis_results/conversation_level_metrics.csv \
+  --output-dir artifacts/thesis_statistics
 ```
 
-The plotting script produces intensity-level, category-level, subcategory-level, and combined evaluator figures.
-These figures are analysis outputs and may still need selection, renaming, or formatting before being used as final thesis figures.
+The statistical script produces the omnibus tests, pairwise comparisons,
+confidence intervals, RQ3 association models, and the RQ4 reframing comparison
+reported in the thesis.
 
-## Key Files
+Generate the workflow figure with:
 
-```text
-agents/patient.py                         resistant-client simulation
-agents/mental_health_assistant.py         assistant and diagnosis flow
-main.py                                   CLI entry point
-evaluate_resistance_posthoc.py            post-hoc evaluator CLI
-utils/resistance_posthoc_evaluator.py     post-hoc evaluator implementation
-scripts/run_experiment_matrix.py          batch runner for experiment matrices
-scripts/plot_final_report_figures.py      report figure generation
-datasets/resistance_profiles/             resistance prompts and taxonomy
-datasets/profile_truth_maps/              symptom truth maps
-datasets/chat_logs/resistance_experiment_5profiles_5runs/
+```bash
+python scripts/draw_thesis_workflow.py \
+  --output-dir artifacts/thesis_workflow
 ```
 
-## Local Outputs
+## Tests
 
-Large generated outputs are not uploaded by default, including temporary chat logs, evaluator outputs, draft figures, and test folders:
-
-```text
-chat_logs/
-analysis/
-tmp_eval_test/
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
-Final selected logs, summaries, and figures can be added when they are used in the thesis. The cleaned resistant-client log set currently included with this fork is stored under:
-
-```text
-datasets/chat_logs/resistance_experiment_5profiles_5runs/
-```
+Exploratory logs, intermediate evaluator outputs, and slide-rendering files are
+kept out of version control. The selected final tables and figures are included
+under `results/`; the complete data package is submitted separately with the
+thesis.

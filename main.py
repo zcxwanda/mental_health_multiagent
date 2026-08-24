@@ -16,7 +16,8 @@ from utils.batch_processor import BatchProcessor
 
 # Define default paths
 DEFAULT_DOCS_DIR = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), 
+    os.path.dirname(os.path.abspath(__file__)),
+    "datasets",
     "documents"
 )
 DEFAULT_QUESTIONNAIRES_DIR = os.path.join(DEFAULT_DOCS_DIR, "questionnaires")
@@ -121,9 +122,8 @@ def run_conversation(pdf_path, patient_profile=None, assistant_provider="ollama"
         print("Initializing RAG engine...")
     
     debug_log("About to initialize RAG engine")
-    # Determine project root and set up RAG engine
-    project_root = os.path.dirname(os.path.abspath(__file__))
-    docs_dir = os.path.join(project_root, "documents")
+    # Use the shared reference-document directory.
+    docs_dir = DEFAULT_DOCS_DIR
     
     try:
         if disable_rag:
@@ -431,9 +431,7 @@ def process_batch_with_optimization(batch_size, questions, questionnaire_name, p
         from utils.rag_engine import RAGEngine
         debug_log("Initializing shared RAG engine for batch")
         try:
-            project_root = os.path.dirname(os.path.abspath(__file__))
-            docs_dir = os.path.join(project_root, "documents")
-            rag_engine = RAGEngine(docs_dir)
+            rag_engine = RAGEngine(DEFAULT_DOCS_DIR)
             debug_log("Shared RAG engine initialized successfully")
         except Exception as e:
             debug_log(f"ERROR initializing shared RAG engine: {str(e)}")
