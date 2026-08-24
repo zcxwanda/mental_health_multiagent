@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the resistant-client workflow as publication-ready vector artwork."""
+"""Generate the resistant-client workflow figure."""
 
 from __future__ import annotations
 

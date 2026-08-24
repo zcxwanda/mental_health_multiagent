@@ -188,12 +188,18 @@ def process_log(input_path, output_path, args, rag_engine, logger, options):
         output_data["conversation"]
     )
     output_data["metadata"] = dict(output_data.get("metadata") or {})
+    docs_dir = Path(args.docs_dir).resolve()
+    try:
+        stored_docs_dir = docs_dir.relative_to(PROJECT_ROOT)
+    except ValueError:
+        stored_docs_dir = Path(docs_dir.name)
+
     output_data["metadata"].update(
         {
             "diagnosis_reprocessed_with_rag": True,
             "diagnosis_provider": args.provider,
             "diagnosis_model": model,
-            "rag_documents_dir": str(Path(args.docs_dir).resolve()),
+            "rag_documents_dir": str(stored_docs_dir),
             "diagnosis_reprocessed_at": datetime.datetime.now().isoformat(),
             "diagnosis_evaluation_pending": True,
         }

@@ -48,7 +48,7 @@ scripts/
     evaluate_diagnosis_only.py         diagnosis-only evaluator
     build_thesis_results.py            final tables and figures
     analyze_thesis_statistics.py       inferential analyses
-    draw_thesis_workflow.py            workflow figure
+    draw_workflow.py                   workflow figure
 evaluate_resistance_posthoc.py         client-side evaluation CLI
 main.py                                main conversation CLI
 ```
@@ -258,7 +258,7 @@ reported in the thesis.
 Generate the workflow figure with:
 
 ```bash
-python scripts/draw_thesis_workflow.py \
+python scripts/draw_workflow.py \
   --output-dir artifacts/thesis_workflow
 ```
 
