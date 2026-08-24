@@ -8,8 +8,10 @@ high, and extreme conditions.
 - `statistics/` contains the statistical test outputs.
 - `figures/` contains the final result figures in PNG format.
 
-The complete conversation logs are part of the thesis data package. To rebuild
-these files from that package, run:
+The complete conversation logs are available under
+`datasets/chat_logs/main_experiment/`. The CSV files here are the final outputs
+reported in the thesis. To rebuild the same files from logs containing the
+post-hoc evaluation fields, run:
 
 ```bash
 python scripts/build_thesis_results.py \

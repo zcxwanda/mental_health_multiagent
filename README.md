@@ -123,10 +123,11 @@ high/       300 conversations
 extreme/    300 conversations
 ```
 
-The dataset in `datasets/chat_logs/main_experiment/` contains the 925
-baseline-to-high conversation logs. The final submission data package also
-contains the 300 extreme conversations and the RAG-reprocessed diagnosis and
-evaluation fields used for the reported results.
+The complete conversation dataset is available in
+`datasets/chat_logs/main_experiment/`. It contains all 1,225 conversations,
+including the 300 extreme stress-test conversations and their RAG-reprocessed
+diagnostic outputs. The final metric tables and statistical outputs are
+available under `results/`.
 
 The compact tables and figures used in the thesis are available in
 [`results/`](results/).
@@ -268,6 +269,6 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
 Exploratory logs, intermediate evaluator outputs, and slide-rendering files are
-kept out of version control. The selected final tables and figures are included
-under `results/`; the complete data package is submitted separately with the
-thesis.
+kept out of version control. The final conversation logs are included under
+`datasets/chat_logs/main_experiment/`, and the selected tables and figures are
+included under `results/`.

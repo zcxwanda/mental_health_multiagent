@@ -9,10 +9,10 @@ The versioned dataset is stored in:
 datasets/chat_logs/main_experiment/
 ```
 
-It contains 925 generated conversations: 25 cooperative baselines and 300
-conversations for each of the low, medium, and high resistance conditions.
+It contains all 1,225 conversations used in the final thesis analysis: 25
+cooperative baselines and 300 conversations for each of the low, medium, high,
+and extreme resistance conditions. The logs include the RAG-reprocessed
+diagnostic outputs. The final derived metrics are stored separately under
+`results/`.
 
-The final thesis analysis also uses 300 extreme stress-test conversations and
-RAG-reprocessed diagnostic outputs. Those larger data and result packages are
-submitted separately with the thesis. Local exploratory runs remain under the
-ignored `chat_logs/` directory.
+Local exploratory runs remain under the ignored `chat_logs/` directory.

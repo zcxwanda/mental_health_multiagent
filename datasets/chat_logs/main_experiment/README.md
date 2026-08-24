@@ -9,6 +9,7 @@ Structure:
 - `low/`: low-intensity resistant-client logs.
 - `medium/`: medium-intensity resistant-client logs.
 - `high/`: high-intensity resistant-client logs.
+- `extreme/`: extreme stress-test logs.
 
 Expected counts for this version:
 
@@ -16,5 +17,8 @@ Expected counts for this version:
 - low: 300 conversations
 - medium: 300 conversations
 - high: 300 conversations
+- extreme: 300 conversations
 
-The local exploratory `chat_logs/` directory is not part of this released dataset.
+The logs contain the RAG-reprocessed diagnostic outputs. Final metric tables
+and statistical outputs are stored under `results/`. The local exploratory
+`chat_logs/` directory is not part of this dataset.
