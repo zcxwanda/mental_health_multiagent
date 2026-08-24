@@ -123,11 +123,11 @@ high/       300 conversations
 extreme/    300 conversations
 ```
 
-The complete conversation dataset is available in
+The complete evaluated dataset is available in
 `datasets/chat_logs/main_experiment/`. It contains all 1,225 conversations,
-including the 300 extreme stress-test conversations and their RAG-reprocessed
-diagnostic outputs. The final metric tables and statistical outputs are
-available under `results/`.
+including the 300 extreme stress-test conversations, RAG-reprocessed diagnostic
+outputs, and the evaluation fields used for the reported results. The final
+metric tables and statistical outputs are available under `results/`.
 
 The compact tables and figures used in the thesis are available in
 [`results/`](results/).

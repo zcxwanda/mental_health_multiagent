@@ -19,6 +19,7 @@ Expected counts for this version:
 - high: 300 conversations
 - extreme: 300 conversations
 
-The logs contain the RAG-reprocessed diagnostic outputs. Final metric tables
-and statistical outputs are stored under `results/`. The local exploratory
-`chat_logs/` directory is not part of this dataset.
+The logs contain the RAG-reprocessed diagnostic outputs and final evaluation
+fields used in the thesis. Final metric tables and statistical outputs are
+stored under `results/`. The local exploratory `chat_logs/` directory is not
+part of this dataset.
